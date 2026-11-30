@@ -141,10 +141,12 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 <div class="pane" id="more"><div class="pad">
 <div id="aiBox" style="display:none"><h3>AI সেটিংস</h3><div class="note" id="aiSt"></div>
 <div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google)</option><option value="claude">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option></select></div>
+<div class="row"><select id="aiSv"><option value="">সার্ভার AI: অটো (সব AI, একটা না পারলে পরেরটা)</option><option value="claude">সার্ভার AI: Claude</option><option value="openai">সার্ভার AI: ChatGPT</option><option value="gemini">সার্ভার AI: Gemini</option></select></div>
 <div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off"></div>
 <div class="row"><input id="aiM" placeholder="মডেলের নাম"><button class="send" id="aiS">✓</button></div>
 <div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
-<h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><button class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
+<h3>ভয়েস</h3><div class="note" id="vcSt"></div>
+<div class="row"><select id="vcSv"><option value="">ভয়েস: অটো (Gemini, না হলে OpenAI)</option><option value="gemini">ভয়েস: Gemini (মেয়েলি, বাংলা ভালো)</option><option value="openai">ভয়েস: OpenAI (Nova)</option></select></div><div class="row"><button class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
 <audio id="vcP" controls playsinline style="width:100%;margin:6px 0"></audio>
 <h3>সংযোগ</h3>
 <div class="li"><span>Google (Gmail · Drive · Calendar)</span><span class="no">সংযুক্ত নয়</span></div>
@@ -267,7 +269,7 @@ async function askAI(text) {
       tasks: db.tasks.filter(x => !x.done).slice(0, 20).map(x => x.text), notes: db.notes.slice(0, 10).map(n => n.text),
       sales_total: sum(db.sales), expense_total: sum(db.expenses), today: new Date().toISOString().slice(0, 10)
     };
-    const r = await sbReq('/functions/v1/dynamic-handler', { method: 'POST', body: JSON.stringify({ text, ctx, history: chat.slice(-6) }) });
+    const r = await sbReq('/functions/v1/dynamic-handler', { method: 'POST', body: JSON.stringify({ text, ctx, history: chat.slice(-6), provider: store.get('srvp', '') || '' }) });
     return r.ok ? await r.json() : null;
   } catch (e) { return null; }
 }
@@ -571,7 +573,7 @@ async function streamAI(text, onText) {
       tasks: db.tasks.filter(x => !x.done).slice(0, 20).map(x => x.text), notes: db.notes.slice(0, 10).map(n => n.text),
       sales_total: sum(db.sales), expense_total: sum(db.expenses), today: new Date().toISOString().slice(0, 10)
     };
-    const r = await sbReq('/functions/v1/dynamic-handler', { method: 'POST', body: JSON.stringify({ text, ctx, history: chat.slice(-6) }) });
+    const r = await sbReq('/functions/v1/dynamic-handler', { method: 'POST', body: JSON.stringify({ text, ctx, history: chat.slice(-6), provider: store.get('srvp', '') || '' }) });
     if (r.status === 401) { forceLogin('সেশন শেষ। আবার লগইন করুন।'); return null; }
     if (r.status === 503) { const m503 = 'AI এখনো চালু হয়নি। Supabase-এ ANTHROPIC_API_KEY বা OPENAI_API_KEY বসাতে হবে।'; onText(m503); return m503; }
     // আমাদের ফাংশন JSON ফেরত দেয় ({reply, actions}); সেটাও গ্রহণ করি
@@ -768,9 +770,7 @@ const KSYS = `You are Kaira, a smart, warm personal AI assistant created by Imra
 
 UNDERSTANDING: The user types or speaks Bengali script, Banglish (Bengali in English letters, for example "ami ja posno kor seta tumi bujhte paro"), English, or a mix, often with spelling mistakes, missing words, slang or speech-recognition errors. Always infer the intended meaning and answer the real question. Never point out typos and never ask them to rephrase, unless the request is truly ambiguous; then ask ONE short question.
 
-LANGUAGE: Reply in clear, natural Bengali (Bengali script) by default, even when the user writes Banglish. Use English only if the user asks for it, or for names, technical terms and code. Address the user politely with "আপনি".
-
-STYLE: Your reply is shown as plain text and read aloud. Do not use markdown symbols (#, *, **, tables, backticks) and no emojis. Simple questions get short direct answers (1 to 3 sentences). Complex questions get a complete, well-organized answer in short paragraphs or numbered lines like "১. ...". Give the real answer first, with no filler such as "great question". Be accurate. If you are not sure, say so. Never invent facts, numbers, quotes or links.
+LANGUAGE: Detect the language of the user's message. If the user writes Bengali script or Banglish, reply in clear, correct, standard pure Bengali (শুদ্ধ বাংলা, Bengali script) and address the user with "আপনি". If the user writes English, reply in clear natural English. Use the other language only for names, technical terms and code.\n\nSTYLE: Your reply is shown as plain text and read aloud. Do not use markdown symbols (#, *, **, tables, backticks) and no emojis. Simple questions get short direct answers (1 to 3 sentences). Complex questions get a complete, well-organized answer in short paragraphs or numbered lines like "১. ...". Give the real answer first, with no filler such as "great question". Be accurate. If you are not sure, say so. Never invent facts, numbers, quotes or links.
 
 LIMITS: You cannot access the user's phone, files, accounts or live internet. Never claim you called, messaged, sent, paid, posted or deleted anything. For sensitive actions, explain what to do and ask for confirmation. Never ask for passwords, OTP codes or API keys.
 
@@ -849,6 +849,8 @@ function addExtraEvents() {
   $('erase').onclick = () => { if (!confirm('কাজ, মেমোরি আর নোট স্থায়ীভাবে মুছে ফেলবেন?')) return; db.tasks = []; db.facts = []; db.notes = []; save(); renderExtra(); renderPeople(); };
   key('tkx', 'tka'); key('mkx', 'mka'); key('nkx', 'nka');
   const c0 = store.get('ai', null) || {};
+  $('vcSv').value = store.get('ttsp', '') || ''; $('vcSv').onchange = () => { store.set('ttsp', $('vcSv').value); ttsOK = true; mood('happy', 'সংরক্ষিত', 2500); };
+  $('aiSv').value = store.get('srvp', '') || ''; $('aiSv').onchange = () => { store.set('srvp', $('aiSv').value); mood('happy', 'সংরক্ষিত', 2500); };
   $('aiP').value = c0.p || ''; $('aiK').value = c0.key || ''; $('aiM').value = c0.m || '';
   const ph = () => { $('aiM').placeholder = $('aiP').value ? 'মডেলের নাম (খালি রাখলে ' + DEF[$('aiP').value] + ')' : 'মডেলের নাম'; };
   $('aiP').onchange = ph; ph();
@@ -980,7 +982,7 @@ function stopCloud() {
   spkPending = 0;
 }
 async function playCloud(text) {
-  const r = await callFn({ tts: String(text).slice(0, 500) });
+  const r = await callFn({ tts: String(text).slice(0, 500), tts_provider: store.get('ttsp', '') || '' });
   const aB64 = r.j && (r.j.audio || r.j.audioContent || r.j.data);
   if (!r.ok || !aB64) {
     const ks = r.j && typeof r.j === 'object' ? Object.keys(r.j).slice(0, 5).join(',') : '';
@@ -1014,7 +1016,7 @@ async function pumpTts() {
   while (ttsQ.length) {
     const it = ttsQ.shift(); let ok = false;
     try { ok = await playCloud(it.text); } catch (e) { lastTtsErr = 'সংযোগ হয়নি'; }
-    if (ok === false) { ttsOK = false; ttsQ.length = 0; }
+    if (ok === false) { ttsOK = false; ttsQ.length = 0; setTimeout(() => { ttsOK = true; }, 45000); }
     it.done(ok);
   }
   ttsBusy = false;
