@@ -213,7 +213,7 @@ async function setSess(r) {
 const authPost = (grant, body) => fetch(SB.url + '/auth/v1/token?grant_type=' + grant, { method: 'POST', headers: { apikey: SB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const sbLogin = (email, password) => authPost('password', { email, password }).then(setSess);
 const sbRefresh = () => authPost('refresh_token', { refresh_token: sess.refresh_token }).then(setSess);
-const FN_NAMES = ['dynamic-handler', 'dynamic-processor', 'smooth-api'];
+const FN_NAMES = ['dynamic-handler', 'hyper-action', 'dynamic-processor', 'smooth-api'];
 let fnIdx = 0;
 async function sbReq(path, opt = {}, retry = true) {
   const h = Object.assign({ apikey: SB.key, 'Content-Type': 'application/json' }, opt.headers || {});
