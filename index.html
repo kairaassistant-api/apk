@@ -87,6 +87,8 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .m video,.m img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:6px;background:#000}
 
 /* fixes: status text clipping + cramped input bar */
+#aiBox{display:none!important}
+#vcK{display:none!important}
 .st{max-height:5.6em;overflow-y:auto;line-height:1.35;scrollbar-width:none}.st::-webkit-scrollbar{display:none}
 .bar{gap:6px;padding:6px 10px 12px}
 .bar .send{width:38px;height:38px;font-size:16px}
@@ -450,7 +452,7 @@ function heard(text, mode) {
   if (m) {
     const cmd = (text.slice(0, m.index) + ' ' + text.slice(m.index + m[0].length)).trim();
     if (cmd) run(cmd);
-    else { armedUntil = Date.now() + 8000; say(L('জি, বলুন।', 'Yes, tell me.')); }
+    else { armedUntil = Date.now() + 8000; say(L('জি বস, বলুন।', 'Yes boss, tell me.')); }
   } else if (Date.now() < armedUntil) { armedUntil = 0; run(text); }
 }
 
@@ -497,7 +499,7 @@ function run(raw) {
   if (t.length < 40 && /(তুমি|আপনি|tumi|apni)\s*(কি|কী|ki)?\s*(আছ|আছো|আছেন|ace|aco|acho|achen)(\s|$|\?|।)|(শুনতে পাচ্ছ|শুনতে পাচ্ছেন|শুনছ|শুনছো|shunteso|shunteco)|are you (there|listening)/i.test(t))
     return say('জি, আমি আছি। বলুন, আপনার জন্য কী করতে পারি?', null, 'happy');
   // সম্ভাষণ
-  if (t.length < 20 && (/^(hi|hello|hey)\b/.test(lo) || /^(হ্যালো|হাই|হেই)/.test(t))) return say('জি, বলুন। আমি শুনছি।', null, 'happy');
+  if (t.length < 20 && (/^(hi|hello|hey)\b/.test(lo) || /^(হ্যালো|হাই|হেই)/.test(t))) return say('জি বস, বলুন। আমি শুনছি।', null, 'happy');
   if (t.length < 25 && /^(আসসালামু|সালাম|নমস্কার|assalam|salam)/i.test(t)) return say('ওয়ালাইকুম আসসালাম। বলুন, আজ আপনার জন্য কী করতে পারি?', null, 'happy');
   if (t.length < 30 && /কেমন আছ|kemon ach|how are you/i.test(t)) return say('আমি ভালো আছি। আপনি কেমন আছেন?', null, 'happy');
   if (t.length < 30 && /thank|ধন্যবাদ|শুকরিয়া/i.test(t)) return say('আপনাকেও ধন্যবাদ। আর কিছু লাগলে বলবেন।', null, 'happy');
@@ -1030,7 +1032,7 @@ async function ttsGemini(text, key) {
   for (const m of TTS_MODELS) {
     try {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: 'Say this in clear, standard Bengali with correct pronunciation, calmly and at a steady pace: ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } } } }) });
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'Say in a soft, gentle, misty, warm and graceful female voice, at a calm unhurried pace. Pronounce Bengali in pure standard form and English words clearly: ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Achernar' } } } } }) });
       const j = await r.json().catch(() => ({}));
       const a = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts[0].inlineData;
       if (r.ok && a) return { ok: true, status: 200, j: { audio: a.data, rate: 24000 } };
