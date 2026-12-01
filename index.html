@@ -1086,7 +1086,11 @@ async function pumpTts() {
   while (ttsQ.length) {
     const it = ttsQ.shift(); let ok = false;
     try { ok = await playCloud(it.text); } catch (e) { lastTtsErr = 'সংযোগ হয়নি'; }
-    if (ok === false) { ttsOK = false; ttsQ.length = 0; }
+    if (ok === false) { try { ok = await playCloud(it.text); } catch (e) { ok = false; } } // একবার আবার চেষ্টা
+    if (ok === false) {
+      ttsOK = false; setTimeout(() => { ttsOK = true; }, 20000); // ২০ সেকেন্ড পরে ক্লাউড ভয়েস আবার চালু
+      const rest = ttsQ.splice(0); it.done(false); rest.forEach(r => r.done(false)); continue;
+    }
     it.done(ok);
   }
   ttsBusy = false;
