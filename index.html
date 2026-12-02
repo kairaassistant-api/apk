@@ -455,7 +455,7 @@ async function cloudListen() {
       const rms = Math.sqrt(s / d.length), now = Date.now();
       if (rms > 0.02) { spoke = true; lastVoice = now; }
       chunks.push(d); if (!spoke && chunks.length > 3) chunks.shift();
-      if (spoke && now - lastVoice > 1300) finish(true);
+      if (spoke && now - lastVoice > 850) finish(true);
       else if (!spoke && now - t0 > 7000) finish(false);
       else if (now - t0 > 25000) finish(spoke);
     };
@@ -1138,8 +1138,8 @@ async function ttsFetch(text) {
   else { if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
   return callFn({ tts: text });
 }
-async function playCloud(text) {
-  const r = await ttsFetch(String(text).slice(0, 500));
+async function playCloud(text, pre) {
+  const r = await (pre || ttsFetch(String(text).slice(0, 500)));
   if (!r.ok || !r.j.audio) { lastTtsErr = r.status === 404 ? 'সার্ভার ফাংশন নেই, "আরও" ট্যাবে Gemini key দিন' : shortErr((r.j && r.j.error) || ('কোড ' + r.status)); return false; }
   const bin = atob(r.j.audio), n = bin.length, pcm = new Uint8Array(n);
   for (let i = 0; i < n; i++) pcm[i] = bin.charCodeAt(i);
@@ -1165,7 +1165,7 @@ async function pumpTts() {
   if (ttsBusy) return; ttsBusy = true;
   while (ttsQ.length) {
     const it = ttsQ.shift(); let ok = false;
-    try { ok = await playCloud(it.text); } catch (e) { lastTtsErr = 'সংযোগ হয়নি'; }
+    try { ok = await playCloud(it.text, it.pre); } catch (e) { lastTtsErr = 'সংযোগ হয়নি'; }
     if (ok === false) { try { ok = await playCloud(it.text); } catch (e) { ok = false; } } // একবার আবার চেষ্টা
     if (ok === false) {
       ttsOK = false; setTimeout(() => { ttsOK = true; }, 20000); // ২০ সেকেন্ড পরে ক্লাউড ভয়েস আবার চালু
@@ -1180,15 +1180,29 @@ function speak(text) { if (muteVoice()) { talking = false; mood('', L('শান
   if (!cloudOn()) return speakBrowser(text);
   const spoken = cleanSpoken(text); if (!spoken) return;
   stopRec(); stopCloud(); talking = true; mood('speak', L('বলছি', 'Speaking'));
-  ttsQ.push({ text: spoken, done: ok => {
-    if (ok === null) return;
-    talking = false;
-    if (!ok) return speakBrowser(text);
-    armedUntil = Date.now() + 10000; mood('', L('শান্ত', 'Calm'));
-    if (afterSpeech()) return;
-    if (wakeOn) listen('wake');
-  } });
+  const chunks = chunkSpoken(spoken), pres = chunks.map(c => { const p = ttsFetch(c.slice(0, 500)); p.catch(() => {}); return p; });
+  let failed = false;
+  chunks.forEach((c, i) => {
+    const last = i === chunks.length - 1;
+    ttsQ.push({ text: c, pre: pres[i], done: ok => {
+      if (ok === null || failed) return;
+      if (!ok) { failed = true; talking = false; return speakBrowser(chunks.slice(i).join(' ')); }
+      if (!last) return;
+      talking = false;
+      armedUntil = Date.now() + 10000; mood('', L('শান্ত', 'Calm'));
+      if (afterSpeech()) return;
+      if (wakeOn) listen('wake');
+    } });
+  });
   pumpTts();
+}
+// reply ke choto angsho (max 3) kore bhage, jate prothom ongsho druto shuru hoy
+function chunkSpoken(s) {
+  const sents = s.match(/[^।.!?\n]+[।.!?]*/g) || [s];
+  const out = []; let cur = '';
+  for (const x of sents) { cur = cur ? cur + ' ' + x.trim() : x.trim(); if (cur.length >= 35 && out.length < 2) { out.push(cur); cur = ''; } }
+  if (cur) out.push(cur);
+  return out.length ? out : [s];
 }
 function speakPart(text) {
   if (!cloudOn()) return speakPartBrowser(text);
