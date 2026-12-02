@@ -406,7 +406,85 @@ function say(text, action, m) {
 let rec = null, convo = false, bnRec = 'bn-BD';
 function afterSpeech() { if (!convo) return false; setTimeout(() => { if (convo && !talking && !rec) listen('manual'); }, 450); return true; }
 function stopRec() { const r = rec; rec = null; if (r) { try { r.abort(); } catch (e) {} } $('mic').classList.remove('on'); }
-function listen(mode) {
+/* ---------- cloud speech-to-text: works on iPhone, laptop, any browser ---------- */
+let cloudFail = 0, cloudCtx = null, cloudStreamObj = null, cloudNode = null;
+const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && cloudFail < 2;
+function wavB64(f32, inRate) {
+  const outRate = 16000, ratio = inRate / outRate, n = Math.floor(f32.length / ratio);
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, outRate, true); v.setUint32(28, outRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) {
+    const s0 = Math.floor(i * ratio), s1 = Math.min(f32.length, Math.floor((i + 1) * ratio));
+    let sum = 0; for (let k = s0; k < s1; k++) sum += f32[k];
+    const x = Math.max(-1, Math.min(1, sum / Math.max(1, s1 - s0)));
+    v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+  }
+  const u8 = new Uint8Array(buf); let bin = '';
+  for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function closeCloudMic() {
+  try { if (cloudNode) { cloudNode.onaudioprocess = null; cloudNode.disconnect(); } } catch (e) {}
+  cloudNode = null;
+  try { if (cloudStreamObj) cloudStreamObj.getTracks().forEach(t => t.stop()); } catch (e) {}
+  cloudStreamObj = null;
+}
+// returns true when handled, false to fall back to the browser's own speech recognition
+async function cloudListen() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const handle = { aborted: false, fin: null, abort() { this.aborted = true; if (this.fin) this.fin(false); } };
+  rec = handle; $('mic').classList.add('on'); mood('listen', L('শুনছি', 'Listening'));
+  try {
+    if (!cloudCtx || cloudCtx.state === 'closed') cloudCtx = new AC();
+    if (cloudCtx.state === 'suspended') await cloudCtx.resume();
+    cloudStreamObj = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+  } catch (e) { if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic(); return false; }
+  if (handle.aborted) { closeCloudMic(); return true; }
+  const ctx = cloudCtx, src = ctx.createMediaStreamSource(cloudStreamObj), node = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain();
+  mute.gain.value = 0; src.connect(node); node.connect(mute); mute.connect(ctx.destination); cloudNode = node;
+  const chunks = []; let spoke = false, lastVoice = 0; const t0 = Date.now();
+  const got = await new Promise(done => {
+    let over = false;
+    const finish = take => { if (over) return; over = true; done(take); };
+    handle.fin = finish;
+    node.onaudioprocess = e => {
+      const d = new Float32Array(e.inputBuffer.getChannelData(0));
+      let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i];
+      const rms = Math.sqrt(s / d.length), now = Date.now();
+      if (rms > 0.02) { spoke = true; lastVoice = now; }
+      chunks.push(d); if (!spoke && chunks.length > 3) chunks.shift();
+      if (spoke && now - lastVoice > 1300) finish(true);
+      else if (!spoke && now - t0 > 7000) finish(false);
+      else if (now - t0 > 25000) finish(spoke);
+    };
+  });
+  closeCloudMic();
+  if (rec === handle) rec = null; $('mic').classList.remove('on');
+  if (handle.aborted) return true;
+  if (!got) { convo = false; setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); mood('', L('শান্ত', 'Calm')); return true; }
+  let total = 0; chunks.forEach(c => total += c.length);
+  const all = new Float32Array(total); let off = 0; chunks.forEach(c => { all.set(c, off); off += c.length; });
+  setStatus(L('বুঝছি…', 'Understanding…'));
+  let r;
+  try { r = await callFn({ stt: { mime: 'audio/wav', data: wavB64(all, ctx.sampleRate) } }); }
+  catch (e) { cloudFail++; setStatus(L('কথা বোঝা যায়নি (সংযোগ)।', 'Could not reach the server.')); return false; }
+  if (!r.ok) { cloudFail++; setStatus(L('কথা বোঝা যায়নি: ', 'Speech failed: ') + String(r.j.error || r.status).slice(0, 80)); return false; }
+  cloudFail = 0;
+  const text = String(r.j.text || '').trim();
+  if (!text) { convo = false; setStatus(L('কিছু বুঝতে পারিনি। আবার বলুন।', 'I could not understand. Please say it again.')); mood('', L('শান্ত', 'Calm')); return true; }
+  heard(text, 'manual');
+  return true;
+}
+
+function listen(mode, forceSR) {
+  if (mode === 'manual' && !forceSR && canCloudStt()) {
+    if (talking) return;
+    stopRec();
+    cloudListen().then(ok => { if (!ok) listen('manual', true); }).catch(() => listen('manual', true));
+    return;
+  }
   if (!SR) { if (mode === 'manual') say(L('এই ব্রাউজারে ভয়েস চলে না। Chrome ব্যবহার করুন, অথবা লিখে বলুন।', 'Voice is not supported in this browser. Use Chrome, or type.'), null, 'concern'); return; }
   if (!window.isSecureContext) {
     wakeOn = false; store.set('wake', false); renderStatic();
