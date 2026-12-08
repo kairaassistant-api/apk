@@ -501,7 +501,7 @@ async function sttDirectGemini(b64wav, key) {
   }
   return last;
 }
-const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && Date.now() > cloudDownUntil && (!SR || cloudForced || (isIOS && !!sttGeminiKey()));
+const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && Date.now() > cloudDownUntil && (!SR || cloudForced || isIOS);
 function wavB64(f32, inRate) {
   const outRate = 16000, ratio = inRate / outRate, n = Math.floor(f32.length / ratio);
   const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
@@ -611,7 +611,7 @@ function listen(mode, forceSR) {
       if (e.results[i].isFinal) { got = true; heard(e.results[i][0].transcript.trim(), mode); }
   };
   let started = false; me.onstart = () => { started = true; };
-  if (mode === 'manual') setTimeout(() => { if (rec === me && !started) { setStatus('মাইক শুরু হয়নি। পেজ https লিংকে খুলেছেন তো? Facebook/Messenger-এর ভেতরের ব্রাউজারে নয়, Chrome বা Safari-তে খুলুন।'); } }, 4000);
+  if (mode === 'manual') setTimeout(() => { if (rec === me && !started && isIOS && Date.now() > cloudDownUntil) { cloudForced = true; stopRec(); listen('manual'); } else if (rec === me && !started) { setStatus('মাইক শুরু হয়নি। পেজ https লিংকে খুলেছেন তো? Facebook/Messenger-এর ভেতরের ব্রাউজারে নয়, Chrome বা Safari-তে খুলুন।'); } }, 4000);
   me.onerror = e => {
     if (mode === 'manual' && !['no-speech', 'aborted'].includes(e.error)) setStatus(e.error === 'service-not-allowed' ? 'iPhone-এ Settings → General → Keyboard → Enable Dictation চালু করুন (Siri ও চালু থাকতে হবে)। অথবা "আরও" ট্যাবে Gemini key দিন।' : 'মাইক সমস্যা: ' + e.error);
     if (e.error === 'not-allowed' || (e.error === 'service-not-allowed' && mode !== 'manual')) {
