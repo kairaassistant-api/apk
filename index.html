@@ -533,7 +533,12 @@ async function cloudListen() {
     if (!cloudCtx || cloudCtx.state === 'closed') cloudCtx = new AC();
     if (cloudCtx.state === 'suspended') await cloudCtx.resume();
     cloudStreamObj = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
-  } catch (e) { if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic(); return false; }
+  } catch (e) {
+    if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic();
+    const n = (e && e.name) || 'error';
+    setStatus(n === 'NotAllowedError' || n === 'SecurityError' ? 'মাইক ব্লক করা আছে। ব্রাউজারের ঠিকানার পাশের 🔒 চিহ্নে চেপে Microphone → Allow করুন, তারপর পেজ রিলোড দিন।' : n === 'NotFoundError' ? 'এই ডিভাইসে মাইক্রোফোন পাওয়া যায়নি।' : n === 'NotReadableError' ? 'মাইক অন্য অ্যাপ ব্যবহার করছে। অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন। (' + n + ')' : 'মাইক চালু করা যায়নি (' + n + ')');
+    return false;
+  }
   if (handle.aborted) { closeCloudMic(); return true; }
   const ctx = cloudCtx, src = ctx.createMediaStreamSource(cloudStreamObj), node = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain();
   mute.gain.value = 0; src.connect(node); node.connect(mute); mute.connect(ctx.destination); cloudNode = node;
@@ -605,7 +610,10 @@ function listen(mode, forceSR) {
     for (let i = e.resultIndex; i < e.results.length; i++)
       if (e.results[i].isFinal) { got = true; heard(e.results[i][0].transcript.trim(), mode); }
   };
+  let started = false; me.onstart = () => { started = true; };
+  if (mode === 'manual') setTimeout(() => { if (rec === me && !started) { setStatus('মাইক শুরু হয়নি। পেজ https লিংকে খুলেছেন তো? Facebook/Messenger-এর ভেতরের ব্রাউজারে নয়, Chrome বা Safari-তে খুলুন।'); } }, 4000);
   me.onerror = e => {
+    if (mode === 'manual' && !['no-speech', 'aborted'].includes(e.error)) setStatus('মাইক সমস্যা: ' + e.error);
     if (e.error === 'not-allowed' || (e.error === 'service-not-allowed' && mode !== 'manual')) {
       convo = false; wakeOn = false; store.set('wake', false); renderStatic();
       setStatus(L('মাইক্রোফোনের অনুমতি দিন (ব্রাউজারের সেটিংসে মাইক চালু করুন)', 'Please allow microphone access'));
