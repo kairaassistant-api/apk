@@ -302,12 +302,8 @@ const sbRefresh = () => authPost('refresh_token', { refresh_token: sess.refresh_
 async function sbReq(path, opt = {}, retry = true) {
   const h = Object.assign({ apikey: SB.key, 'Content-Type': 'application/json' }, opt.headers || {});
   if (sess) h.Authorization = 'Bearer ' + sess.access_token;
-  let r;
-  try { r = await fetch(SB.url + path, Object.assign({}, opt, { headers: h })); }
-  catch (e) { if (retry) { await new Promise(z => setTimeout(z, 800)); return sbReq(path, opt, false); } throw e; }
+  const r = await fetch(SB.url + path, Object.assign({}, opt, { headers: h }));
   if (r.status === 401 && retry && sess && sess.refresh_token && await sbRefresh()) return sbReq(path, opt, false);
-  // 502/503/504 = Supabase function cold start or temporary failure: retry once
-  if (retry && (r.status === 502 || r.status === 503 || r.status === 504)) { await new Promise(z => setTimeout(z, 900)); return sbReq(path, opt, false); }
   return r;
 }
 function push() { if (!sbReady() || !sess) return; clearTimeout(pushT); pushT = setTimeout(doPush, 1500); }
@@ -478,30 +474,8 @@ let rec = null, convo = false, bnRec = 'bn-BD';
 function afterSpeech() { if (!convo) return false; setTimeout(() => { if (convo && !talking && !rec) listen('manual'); }, 450); return true; }
 function stopRec() { const r = rec; rec = null; if (r) { try { r.abort(); } catch (e) {} } $('mic').classList.remove('on'); }
 /* ---------- cloud speech-to-text: works on iPhone, laptop, any browser ---------- */
-let cloudForced = false, cloudFail = 0, cloudDownUntil = 0, cloudCtx = null, cloudStreamObj = null, cloudNode = null;
-const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-function sttGeminiKey() {
-  const c = store.get('ai', null), pv = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
-  if (c && c.key && c.p === 'gemini') return c.key;
-  if (vk && pv !== 'openai') return vk;
-  return '';
-}
-async function sttDirectGemini(b64wav, key) {
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
-  let last = { ok: false, status: 0, j: { error: 'stt' } };
-  for (const m of models) {
-    try {
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: b64wav } }, { text: 'Transcribe this speech exactly. The language is Bengali (Bangla), possibly mixed with English words. Output only the transcript text in Bengali script (keep English words in English). If there is no clear speech, output nothing.' }] }] }) });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok) { const tx = ((j.candidates || [{}])[0].content || { parts: [] }).parts.map(x => x.text || '').join('').trim(); return { ok: true, status: 200, j: { text: tx } }; }
-      last = { ok: false, status: r.status, j: { error: (j.error && j.error.message) || 'stt' } };
-      if (r.status === 401 || r.status === 403 || r.status === 429) break;
-    } catch (e) { return { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
-  }
-  return last;
-}
-const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && Date.now() > cloudDownUntil && (!SR || cloudForced || isIOS);
+let cloudFail = 0, cloudCtx = null, cloudStreamObj = null, cloudNode = null;
+const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && cloudFail < 2;
 function wavB64(f32, inRate) {
   const outRate = 16000, ratio = inRate / outRate, n = Math.floor(f32.length / ratio);
   const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
@@ -533,16 +507,11 @@ async function cloudListen() {
     if (!cloudCtx || cloudCtx.state === 'closed') cloudCtx = new AC();
     if (cloudCtx.state === 'suspended') await cloudCtx.resume();
     cloudStreamObj = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
-  } catch (e) {
-    if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic();
-    const n = (e && e.name) || 'error';
-    setStatus(n === 'NotAllowedError' || n === 'SecurityError' ? 'মাইক ব্লক করা আছে। ব্রাউজারের ঠিকানার পাশের 🔒 চিহ্নে চেপে Microphone → Allow করুন, তারপর পেজ রিলোড দিন।' : n === 'NotFoundError' ? 'এই ডিভাইসে মাইক্রোফোন পাওয়া যায়নি।' : n === 'NotReadableError' ? 'মাইক অন্য অ্যাপ ব্যবহার করছে। অন্য অ্যাপ বন্ধ করে আবার চেষ্টা করুন। (' + n + ')' : 'মাইক চালু করা যায়নি (' + n + ')');
-    return false;
-  }
+  } catch (e) { if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic(); return false; }
   if (handle.aborted) { closeCloudMic(); return true; }
   const ctx = cloudCtx, src = ctx.createMediaStreamSource(cloudStreamObj), node = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain();
   mute.gain.value = 0; src.connect(node); node.connect(mute); mute.connect(ctx.destination); cloudNode = node;
-  const chunks = []; let spoke = false, lastVoice = 0, noise = 0, nN = 0, thr = 0.012; const t0 = Date.now();
+  const chunks = []; let spoke = false, lastVoice = 0; const t0 = Date.now();
   const got = await new Promise(done => {
     let over = false;
     const finish = take => { if (over) return; over = true; done(take); };
@@ -551,12 +520,10 @@ async function cloudListen() {
       const d = new Float32Array(e.inputBuffer.getChannelData(0));
       let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i];
       const rms = Math.sqrt(s / d.length), now = Date.now();
-      // adaptive: first ~0.4s measures background noise, voice must be clearly above it (works on quiet phone mics)
-      if (now - t0 < 400 && !spoke) { noise += rms; nN++; if (nN >= 2) thr = Math.min(0.03, Math.max(0.006, (noise / nN) * 3.2)); }
-      if (rms > thr) { spoke = true; lastVoice = now; }
-      chunks.push(d); if (!spoke && chunks.length > 4) chunks.shift();
-      if (spoke && now - lastVoice > 1000) finish(true);
-      else if (!spoke && now - t0 > 9000) finish(false);
+      if (rms > 0.02) { spoke = true; lastVoice = now; }
+      chunks.push(d); if (!spoke && chunks.length > 3) chunks.shift();
+      if (spoke && now - lastVoice > 850) finish(true);
+      else if (!spoke && now - t0 > 7000) finish(false);
       else if (now - t0 > 25000) finish(spoke);
     };
   });
@@ -567,17 +534,10 @@ async function cloudListen() {
   let total = 0; chunks.forEach(c => total += c.length);
   const all = new Float32Array(total); let off = 0; chunks.forEach(c => { all.set(c, off); off += c.length; });
   setStatus(L('বুঝছি…', 'Understanding…'));
-  let r; const wb = wavB64(all, ctx.sampleRate), gk = sttGeminiKey();
-  try { r = gk ? await sttDirectGemini(wb, gk) : await callFn({ stt: { mime: 'audio/wav', data: wb } }); }
-  catch (e) { r = { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
-  if (gk && !r.ok && sess) { try { r = await callFn({ stt: { mime: 'audio/wav', data: wb } }); } catch (e) {} }
-  if (!r.ok) {
-    cloudFail++; cloudDownUntil = Date.now() + 120000; // 2 min: use browser speech meanwhile
-    const why = r.status === 502 || r.status === 503 || r.status === 504 ? 'সার্ভার ফাংশন (Supabase ' + r.status + ') কাজ করছে না। "আরও" ট্যাবে নিজের Gemini key দিন।' : String((r.j && r.j.error) || r.status || '').slice(0, 80);
-    setStatus(L('কথা বোঝা যায়নি: ', 'Speech failed: ') + why);
-    if (!SR) addMsg('a', L('ভয়েস বোঝার সার্ভিস এখন চালু নেই (' + why + ')। আপাতত লিখে বলুন।', 'Voice service is down. Please type.'));
-    return false;
-  }
+  let r;
+  try { r = await callFn({ stt: { mime: 'audio/wav', data: wavB64(all, ctx.sampleRate) } }); }
+  catch (e) { cloudFail++; setStatus(L('কথা বোঝা যায়নি (সংযোগ)।', 'Could not reach the server.')); return false; }
+  if (!r.ok) { cloudFail++; setStatus(L('কথা বোঝা যায়নি: ', 'Speech failed: ') + String(r.j.error || r.status).slice(0, 80)); return false; }
   cloudFail = 0;
   const text = String(r.j.text || '').trim();
   if (!text) { convo = false; setStatus(L('কিছু বুঝতে পারিনি। আবার বলুন।', 'I could not understand. Please say it again.')); mood('', L('শান্ত', 'Calm')); return true; }
@@ -589,7 +549,7 @@ function listen(mode, forceSR) {
   if (mode === 'manual' && !forceSR && canCloudStt()) {
     if (talking) return;
     stopRec();
-    cloudListen().then(ok => { if (!ok && SR) listen('manual', true); }).catch(() => { if (SR) listen('manual', true); });
+    cloudListen().then(ok => { if (!ok) listen('manual', true); }).catch(() => listen('manual', true));
     return;
   }
   if (!SR) { if (mode === 'manual') say(L('এই ব্রাউজারে ভয়েস চলে না। Chrome ব্যবহার করুন, অথবা লিখে বলুন।', 'Voice is not supported in this browser. Use Chrome, or type.'), null, 'concern'); return; }
@@ -610,17 +570,12 @@ function listen(mode, forceSR) {
     for (let i = e.resultIndex; i < e.results.length; i++)
       if (e.results[i].isFinal) { got = true; heard(e.results[i][0].transcript.trim(), mode); }
   };
-  let started = false; me.onstart = () => { started = true; };
-  if (mode === 'manual') setTimeout(() => { if (rec === me && !started && isIOS && Date.now() > cloudDownUntil) { cloudForced = true; stopRec(); listen('manual'); } else if (rec === me && !started) { setStatus('মাইক শুরু হয়নি। পেজ https লিংকে খুলেছেন তো? Facebook/Messenger-এর ভেতরের ব্রাউজারে নয়, Chrome বা Safari-তে খুলুন।'); } }, 4000);
   me.onerror = e => {
-    if (mode === 'manual' && !['no-speech', 'aborted'].includes(e.error)) setStatus(e.error === 'service-not-allowed' ? 'iPhone-এ Settings → General → Keyboard → Enable Dictation চালু করুন (Siri ও চালু থাকতে হবে)। অথবা "আরও" ট্যাবে Gemini key দিন।' : 'মাইক সমস্যা: ' + e.error);
-    if (e.error === 'not-allowed' || (e.error === 'service-not-allowed' && mode !== 'manual')) {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
       convo = false; wakeOn = false; store.set('wake', false); renderStatic();
       setStatus(L('মাইক্রোফোনের অনুমতি দিন (ব্রাউজারের সেটিংসে মাইক চালু করুন)', 'Please allow microphone access'));
     } else if (e.error === 'language-not-supported' && bnRec === 'bn-BD') {
       bnRec = 'bn-IN'; if (rec === me) rec = null; setTimeout(() => listen(mode), 200);
-    } else if ((e.error === 'network' || e.error === 'service-not-allowed') && mode === 'manual' && Date.now() > cloudDownUntil && navigator.mediaDevices && window.isSecureContext) {
-      cloudForced = true; if (rec === me) rec = null; setTimeout(() => listen('manual'), 150);
     } else if (e.error === 'no-speech') { setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); }
     else if (e.error === 'audio-capture') { convo = false; setStatus(L('মাইক্রোফোন পাওয়া যায়নি।', 'No microphone found.')); }
   };
@@ -817,7 +772,7 @@ async function streamAI(text, onText) {
     }
     if (!r.ok || !r.body) {
       let d = ''; try { const j = await r.json(); d = j.error || j.message || j.msg || ''; } catch (e) {}
-      const em = 'AI সংযোগে সমস্যা (কোড ' + r.status + ')' + (r.status === 404 ? ': ফাংশন পাওয়া যায়নি, Supabase-এ dynamic-handler Deploy করুন' : r.status >= 500 ? ': Supabase ফাংশন সাড়া দিচ্ছে না। "আরও" ট্যাবে নিজের Gemini/Claude/ChatGPT key দিলে সার্ভার ছাড়াই চলবে' : '') + (d ? ' — ' + d : '') + '।';
+      const em = 'AI সংযোগে সমস্যা (কোড ' + r.status + ')' + (r.status === 404 ? ': ফাংশন পাওয়া যায়নি, Supabase-এ dynamic-handler Deploy করুন' : r.status >= 500 ? ': ফাংশনে ত্রুটি, Supabase Logs দেখুন' : '') + (d ? ' — ' + d : '') + '।';
       onText(em); return em;
     }
     const rd = r.body.getReader(), dec = new TextDecoder();
@@ -1150,7 +1105,7 @@ let isAdmin = false, myEmail = '';
 function showLogin(msg) { $('login').classList.add('on'); $('lgM').textContent = msg || ''; try { speechSynthesis.cancel(); } catch (e) {} }
 function applyRole() {
   $('admTab').style.display = isAdmin ? '' : 'none';
-  $('aiBox').style.display = ''; // key box always visible (stored only on this device); needed when Supabase is down
+  $('aiBox').style.display = isAdmin ? '' : 'none';
   if (!isAdmin && $('adm').classList.contains('on')) document.querySelector('.tabs button[data-p="talk"]').click();
 }
 function forceLogin(msg) { sess = null; store.set('sess', null); isAdmin = false; myEmail = ''; applyRole(); showLogin(msg); }
