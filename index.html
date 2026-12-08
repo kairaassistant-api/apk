@@ -186,16 +186,7 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 <div class="row"><input id="stCf" type="number" inputmode="decimal" placeholder="কত সেকেন্ড থেকে (ঐচ্ছিক)"><input id="stCt" type="number" inputmode="decimal" placeholder="কত সেকেন্ড পর্যন্ত"></div>
 <div class="lb"><span>কাট (সেকেন্ড) ও ফিল্টার</span></div>
 <div class="row"><input id="stA" type="number" inputmode="decimal" placeholder="শুরু"><input id="stB" type="number" inputmode="decimal" placeholder="শেষ"></div>
-<select id="stFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড রঙ</option><option value="sepia">সেপিয়া</option><option value="vintage">ভিন্টেজ</option></select>
-<div class="lb"><span>গানের বেসের সাথে ভিডিও ইফেক্ট</span></div>
-<select id="stFx"><option value="mix">বেস মিক্স (জুম + ফ্ল্যাশ + গ্লো) — সেরা</option><option value="zoom">শুধু জুম পাল্স</option><option value="flash">শুধু ফ্ল্যাশ</option><option value="shake">শেক</option><option value="none">ইফেক্ট নেই</option></select>
-<div class="lb"><span>ইফেক্টের জোর</span></div><input type="range" id="stFxI" min="10" max="100" step="5">
-<label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="stEnd" style="flex:none;width:20px;height:20px;padding:0"> ভিডিওর শেষে স্লো মোশন (গানও ধীর হবে)</label>
-<div class="row"><input id="stEndT" type="number" inputmode="decimal" placeholder="শেষের কত সেকেন্ড স্লো হবে (২)"></div>
-<div class="lb"><span>গানের কপিরাইট</span></div>
-<div class="row"><button class="sm" id="stCr">🔎 গানের কপিরাইট চেক</button></div>
-<div class="row"><input id="stAk" type="password" placeholder="AudD token (ঐচ্ছিক, গান চিনতে)" autocomplete="off"></div>
-<div class="note" id="stCrR">গান বাছাই করে চেক চাপুন।</div>
+<select id="stFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড রঙ</option></select>
 <div class="lb"><span>প্রফেশনাল কোয়ালিটি</span></div>
 <select id="stQ"><option value="1080">HD ১০৮০p (সেরা, প্রস্তাবিত)</option><option value="720">HD ৭২০p (ছোট ফাইল)</option><option value="orig">মূল রেজোলিউশন (৪K পর্যন্ত)</option></select>
 <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="stPro" style="flex:none;width:20px;height:20px;padding:0"> প্রফেশনাল লুক: অটো কালার, ফেড ইন/আউট</label>
@@ -206,22 +197,13 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 </div>
 
 <div class="blk" id="st_p">
-<div class="note">যা খুশি বলুন, কাইরা করে দেবে। যেমন: "একটু উজ্জ্বল করো", "সাদা কালো করে শার্প করো", "স্কিন মসৃণ করো", "স্কোয়ার ক্রপ করো", "লেখা যোগ করো: শুভ জন্মদিন, লাল, বড়", "আগের অবস্থায় ফেরাও"।</div>
 <div class="row"><button class="sm" id="pPick">🖼 ছবি বাছাই</button><button class="sm" id="pRot">⟳ ঘোরান</button><button class="sm" id="pReset">রিসেট</button></div>
 <input type="file" id="pF" accept="image/*" hidden>
 <canvas id="stCv" width="0" height="0"></canvas>
 <div class="lb"><span>উজ্জ্বলতা</span></div><input type="range" id="pB" min="-100" max="100" value="0">
 <div class="lb"><span>কনট্রাস্ট</span></div><input type="range" id="pC" min="-100" max="100" value="0">
 <div class="lb"><span>রঙের গাঢ়তা</span></div><input type="range" id="pS" min="-100" max="100" value="0">
-<div class="lb"><span>উষ্ণতা (ঠান্ডা ↔ গরম)</span></div><input type="range" id="pW" min="-100" max="100" value="0">
-<div class="lb"><span>শার্পনেস (ছবি স্পষ্ট)</span></div><input type="range" id="pSh" min="0" max="100" value="0">
-<div class="lb"><span>মসৃণ / স্কিন স্মুথ</span></div><input type="range" id="pSm" min="0" max="100" value="0">
-<div class="lb"><span>ভিনিয়েট (কিনারা কালো)</span></div><input type="range" id="pVg" min="0" max="100" value="0">
-<div class="lb"><span>ব্লার</span></div><input type="range" id="pBl" min="0" max="12" value="0">
-<div class="row"><button class="sm" id="pAu">✨ অটো ঠিক করো</button><button class="sm" id="pFl">⇋ আয়না</button><button class="sm" id="pUn">↶ আগের অবস্থা</button></div>
-<label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pBd" style="flex:none;width:20px;height:20px;padding:0"> সাদা বর্ডার / ফ্রেম</label>
-<div class="row"><select id="pFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড</option><option value="sepia">সেপিয়া</option><option value="vintage">ভিন্টেজ</option></select><select id="pCrop"><option value="orig">মূল মাপ</option><option value="1:1">স্কোয়ার ১:১</option><option value="4:5">৪:৫</option><option value="16:9">১৬:৯</option><option value="9:16">৯:১৬ রিলস</option></select></div>
-<div class="row"><select id="pCol"><option value="#ffffff">সাদা লেখা</option><option value="#000000">কালো</option><option value="#ff3b3b">লাল</option><option value="#ffd600">হলুদ</option><option value="#2f7bff">নীল</option><option value="#2ecc71">সবুজ</option><option value="#ff69b4">গোলাপি</option></select><select id="pSz"><option value="0.7">ছোট</option><option value="1">মাঝারি</option><option value="1.6">বড়</option></select></div>
+<div class="row"><select id="pFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড</option></select><select id="pCrop"><option value="orig">মূল মাপ</option><option value="1:1">স্কোয়ার ১:১</option><option value="4:5">৪:৫</option><option value="16:9">১৬:৯</option><option value="9:16">৯:১৬ রিলস</option></select></div>
 <div class="row"><input id="pTx" placeholder="ছবিতে লেখা"><select id="pPos" style="flex:none;width:96px"><option value="bottom">নিচে</option><option value="middle">মাঝে</option><option value="top">উপরে</option></select></div>
 <button class="big" id="pExp">💾 ছবি তৈরি করুন</button>
 </div>
@@ -320,8 +302,12 @@ const sbRefresh = () => authPost('refresh_token', { refresh_token: sess.refresh_
 async function sbReq(path, opt = {}, retry = true) {
   const h = Object.assign({ apikey: SB.key, 'Content-Type': 'application/json' }, opt.headers || {});
   if (sess) h.Authorization = 'Bearer ' + sess.access_token;
-  const r = await fetch(SB.url + path, Object.assign({}, opt, { headers: h }));
+  let r;
+  try { r = await fetch(SB.url + path, Object.assign({}, opt, { headers: h })); }
+  catch (e) { if (retry) { await new Promise(z => setTimeout(z, 800)); return sbReq(path, opt, false); } throw e; }
   if (r.status === 401 && retry && sess && sess.refresh_token && await sbRefresh()) return sbReq(path, opt, false);
+  // 502/503/504 = Supabase function cold start or temporary failure: retry once
+  if (retry && (r.status === 502 || r.status === 503 || r.status === 504)) { await new Promise(z => setTimeout(z, 900)); return sbReq(path, opt, false); }
   return r;
 }
 function push() { if (!sbReady() || !sess) return; clearTimeout(pushT); pushT = setTimeout(doPush, 1500); }
@@ -492,8 +478,30 @@ let rec = null, convo = false, bnRec = 'bn-BD';
 function afterSpeech() { if (!convo) return false; setTimeout(() => { if (convo && !talking && !rec) listen('manual'); }, 450); return true; }
 function stopRec() { const r = rec; rec = null; if (r) { try { r.abort(); } catch (e) {} } $('mic').classList.remove('on'); }
 /* ---------- cloud speech-to-text: works on iPhone, laptop, any browser ---------- */
-let cloudFail = 0, cloudCtx = null, cloudStreamObj = null, cloudNode = null;
-const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && cloudFail < 2;
+let cloudForced = false, cloudFail = 0, cloudDownUntil = 0, cloudCtx = null, cloudStreamObj = null, cloudNode = null;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function sttGeminiKey() {
+  const c = store.get('ai', null), pv = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
+  if (c && c.key && c.p === 'gemini') return c.key;
+  if (vk && pv !== 'openai') return vk;
+  return '';
+}
+async function sttDirectGemini(b64wav, key) {
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  let last = { ok: false, status: 0, j: { error: 'stt' } };
+  for (const m of models) {
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: b64wav } }, { text: 'Transcribe this speech exactly. The language is Bengali (Bangla), possibly mixed with English words. Output only the transcript text in Bengali script (keep English words in English). If there is no clear speech, output nothing.' }] }] }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { const tx = ((j.candidates || [{}])[0].content || { parts: [] }).parts.map(x => x.text || '').join('').trim(); return { ok: true, status: 200, j: { text: tx } }; }
+      last = { ok: false, status: r.status, j: { error: (j.error && j.error.message) || 'stt' } };
+      if (r.status === 401 || r.status === 403 || r.status === 429) break;
+    } catch (e) { return { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
+  }
+  return last;
+}
+const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && Date.now() > cloudDownUntil && (isIOS || !SR || cloudForced);
 function wavB64(f32, inRate) {
   const outRate = 16000, ratio = inRate / outRate, n = Math.floor(f32.length / ratio);
   const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
@@ -529,7 +537,7 @@ async function cloudListen() {
   if (handle.aborted) { closeCloudMic(); return true; }
   const ctx = cloudCtx, src = ctx.createMediaStreamSource(cloudStreamObj), node = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain();
   mute.gain.value = 0; src.connect(node); node.connect(mute); mute.connect(ctx.destination); cloudNode = node;
-  const chunks = []; let spoke = false, lastVoice = 0; const t0 = Date.now();
+  const chunks = []; let spoke = false, lastVoice = 0, noise = 0, nN = 0, thr = 0.012; const t0 = Date.now();
   const got = await new Promise(done => {
     let over = false;
     const finish = take => { if (over) return; over = true; done(take); };
@@ -538,10 +546,12 @@ async function cloudListen() {
       const d = new Float32Array(e.inputBuffer.getChannelData(0));
       let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i];
       const rms = Math.sqrt(s / d.length), now = Date.now();
-      if (rms > 0.02) { spoke = true; lastVoice = now; }
-      chunks.push(d); if (!spoke && chunks.length > 3) chunks.shift();
-      if (spoke && now - lastVoice > 850) finish(true);
-      else if (!spoke && now - t0 > 7000) finish(false);
+      // adaptive: first ~0.4s measures background noise, voice must be clearly above it (works on quiet phone mics)
+      if (now - t0 < 400 && !spoke) { noise += rms; nN++; if (nN >= 2) thr = Math.min(0.03, Math.max(0.006, (noise / nN) * 3.2)); }
+      if (rms > thr) { spoke = true; lastVoice = now; }
+      chunks.push(d); if (!spoke && chunks.length > 4) chunks.shift();
+      if (spoke && now - lastVoice > 1000) finish(true);
+      else if (!spoke && now - t0 > 9000) finish(false);
       else if (now - t0 > 25000) finish(spoke);
     };
   });
@@ -552,10 +562,17 @@ async function cloudListen() {
   let total = 0; chunks.forEach(c => total += c.length);
   const all = new Float32Array(total); let off = 0; chunks.forEach(c => { all.set(c, off); off += c.length; });
   setStatus(L('বুঝছি…', 'Understanding…'));
-  let r;
-  try { r = await callFn({ stt: { mime: 'audio/wav', data: wavB64(all, ctx.sampleRate) } }); }
-  catch (e) { cloudFail++; setStatus(L('কথা বোঝা যায়নি (সংযোগ)।', 'Could not reach the server.')); return false; }
-  if (!r.ok) { cloudFail++; setStatus(L('কথা বোঝা যায়নি: ', 'Speech failed: ') + String(r.j.error || r.status).slice(0, 80)); return false; }
+  let r; const wb = wavB64(all, ctx.sampleRate), gk = sttGeminiKey();
+  try { r = gk ? await sttDirectGemini(wb, gk) : await callFn({ stt: { mime: 'audio/wav', data: wb } }); }
+  catch (e) { r = { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
+  if (gk && !r.ok && sess) { try { r = await callFn({ stt: { mime: 'audio/wav', data: wb } }); } catch (e) {} }
+  if (!r.ok) {
+    cloudFail++; cloudDownUntil = Date.now() + 120000; // 2 min: use browser speech meanwhile
+    const why = r.status === 502 || r.status === 503 || r.status === 504 ? 'সার্ভার ফাংশন (Supabase ' + r.status + ') কাজ করছে না। "আরও" ট্যাবে নিজের Gemini key দিন।' : String((r.j && r.j.error) || r.status || '').slice(0, 80);
+    setStatus(L('কথা বোঝা যায়নি: ', 'Speech failed: ') + why);
+    if (!SR) addMsg('a', L('ভয়েস বোঝার সার্ভিস এখন চালু নেই (' + why + ')। আপাতত লিখে বলুন।', 'Voice service is down. Please type.'));
+    return false;
+  }
   cloudFail = 0;
   const text = String(r.j.text || '').trim();
   if (!text) { convo = false; setStatus(L('কিছু বুঝতে পারিনি। আবার বলুন।', 'I could not understand. Please say it again.')); mood('', L('শান্ত', 'Calm')); return true; }
@@ -589,11 +606,13 @@ function listen(mode, forceSR) {
       if (e.results[i].isFinal) { got = true; heard(e.results[i][0].transcript.trim(), mode); }
   };
   me.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+    if (e.error === 'not-allowed' || (e.error === 'service-not-allowed' && mode !== 'manual')) {
       convo = false; wakeOn = false; store.set('wake', false); renderStatic();
       setStatus(L('মাইক্রোফোনের অনুমতি দিন (ব্রাউজারের সেটিংসে মাইক চালু করুন)', 'Please allow microphone access'));
     } else if (e.error === 'language-not-supported' && bnRec === 'bn-BD') {
       bnRec = 'bn-IN'; if (rec === me) rec = null; setTimeout(() => listen(mode), 200);
+    } else if ((e.error === 'network' || e.error === 'service-not-allowed') && mode === 'manual' && Date.now() > cloudDownUntil && navigator.mediaDevices && window.isSecureContext) {
+      cloudForced = true; if (rec === me) rec = null; setTimeout(() => listen('manual'), 150);
     } else if (e.error === 'no-speech') { setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); }
     else if (e.error === 'audio-capture') { convo = false; setStatus(L('মাইক্রোফোন পাওয়া যায়নি।', 'No microphone found.')); }
   };
@@ -790,7 +809,7 @@ async function streamAI(text, onText) {
     }
     if (!r.ok || !r.body) {
       let d = ''; try { const j = await r.json(); d = j.error || j.message || j.msg || ''; } catch (e) {}
-      const em = 'AI সংযোগে সমস্যা (কোড ' + r.status + ')' + (r.status === 404 ? ': ফাংশন পাওয়া যায়নি, Supabase-এ dynamic-handler Deploy করুন' : r.status >= 500 ? ': ফাংশনে ত্রুটি, Supabase Logs দেখুন' : '') + (d ? ' — ' + d : '') + '।';
+      const em = 'AI সংযোগে সমস্যা (কোড ' + r.status + ')' + (r.status === 404 ? ': ফাংশন পাওয়া যায়নি, Supabase-এ dynamic-handler Deploy করুন' : r.status >= 500 ? ': Supabase ফাংশন সাড়া দিচ্ছে না। "আরও" ট্যাবে নিজের Gemini/Claude/ChatGPT key দিলে সার্ভার ছাড়াই চলবে' : '') + (d ? ' — ' + d : '') + '।';
       onText(em); return em;
     }
     const rd = r.body.getReader(), dec = new TextDecoder();
@@ -1512,14 +1531,6 @@ async function planEdit(cmd, kind, meta, imgB64) {
   const m = String(acc).match(/\{[\s\S]*\}/); if (!m) throw new Error('json');
   return JSON.parse(m[0]);
 }
-window.KairaPlan = async prompt => {
-  const cfg = store.get('ai', null); let acc = '';
-  if (cfg && cfg.key && cfg.p) acc = await directChat(prompt, () => {}, cfg, true);
-  else await streamAI(prompt, t => { acc = t; });
-  const m = String(acc).match(/\{[\s\S]*\}/); if (!m) throw new Error('json');
-  return JSON.parse(m[0]);
-};
-window.KairaSay = t => say(t, null, 'happy');
 async function mediaRun(raw) {
   const f = pending; pending = null; showPending();
   if (busyMedia) return; busyMedia = true;
@@ -1691,21 +1702,16 @@ function parseCmd(raw) {
     if (pm) { c = c.slice(0, pm.index).trim(); capPos = /উপরে|top/i.test(pm[1]) ? 'top' : /নিচে|bottom/i.test(pm[1]) ? 'bottom' : 'middle'; }
     if (c.length > 1 && !/^(?:যোগ|অ্যাড|add)$/i.test(c)) { capTxt = c; t = t.replace(whole, ' '); }
   }
-  let lo = t.toLowerCase();
-  const ES = /শেষে[^,।]*?(?:স্লো\s*মোশন|স্লো|slow)|(?:স্লো\s*মোশন|স্লো|slow)[^,।]*?শেষে|end\s*slow/;
-  const endSlow = ES.test(lo); if (endSlow) lo = lo.replace(ES, ' ');
+  const lo = t.toLowerCase();
   if (capTxt) acts.push({ k: 'cap', v: capTxt });
   if (capPos) acts.push({ k: 'pos', v: capPos });
-  if (endSlow) acts.push({ k: 'endslow' });
-  if (/বেস|bass|ইফেক্ট|এফেক্ট|effect/.test(lo)) acts.push({ k: 'fx', v: /বন্ধ|নেই|off|ছাড়া/.test(lo) ? 'none' : /শেক|shake/.test(lo) ? 'shake' : /ফ্ল্যাশ|flash/.test(lo) ? 'flash' : /জুম|zoom/.test(lo) ? 'zoom' : 'mix' });
-  if (/কপিরাইট|copyright/.test(lo)) acts.push({ k: 'crcheck' });
   if (/খুব\s*(?:বেশি\s*)?স্লো|ultra\s*slow|0\.25|quarter/.test(lo)) acts.push({ k: 'speed', v: 0.25 });
   else if (/স্লো|slow|ধীর/.test(lo)) acts.push({ k: 'speed', v: 0.5 });
   else if (/ফাস্ট|fast|দ্রুত|টাইমল্যাপস|timelapse/.test(lo)) acts.push({ k: 'speed', v: 2 });
   else if (/নরমাল|স্বাভাবিক|normal speed/.test(lo)) acts.push({ k: 'speed', v: 1 });
   if (/(?:গান|মিউজিক|music|song|বিট).*(?:জোরে|বাড়া|বেশি|louder)/.test(lo)) acts.push({ k: 'music', v: 20 });
   else if (/(?:গান|মিউজিক|music|song).*(?:আস্তে|কমা|কম\b|lower|softer)/.test(lo)) acts.push({ k: 'music', v: -20 });
-  else if (/(?:গান|মিউজিক|music|song)/.test(lo) && /(?:বসা|যোগ|অ্যাড|এড|add|দাও|লাগা|দিয়ে|চাই|put)/.test(lo)) acts.push({ k: 'musicpick' });
+  else if (/(?:গান|মিউজিক|music|song|বিট)/.test(lo) && /(?:বসা|যোগ|অ্যাড|এড|add|দাও|লাগা|দিয়ে|চাই|put)/.test(lo)) acts.push({ k: 'musicpick' });
   if (/(?:ভয়েস|voice|কণ্ঠ|কাস্টমার|customer).*(?:বন্ধ|mute|off|মিউট)/.test(lo)) acts.push({ k: 'voice', v: 0 });
   else if (/(?:ভয়েস|voice|কণ্ঠ|কাস্টমার|customer)/.test(lo)) acts.push({ k: 'voice', v: 100 });
   if (/সাদা\s*কালো|ব্ল্যাক|ব্লাক|black|b&w|mono/.test(lo)) acts.push({ k: 'filter', v: 'bw' });
@@ -1714,26 +1720,6 @@ function parseCmd(raw) {
   else if (/ভিভিড|উজ্জ্বল\s*রঙ|vivid|রঙিন|colorful/.test(lo)) acts.push({ k: 'filter', v: 'vivid' });
   else if (/ফিল্টার\s*(?:বন্ধ|সরাও)|no filter|অরিজিনাল|original/.test(lo)) acts.push({ k: 'filter', v: 'none' });
   if (/প্রফেশনাল|professional|সুন্দর\s*করে|এইচডি|\bhd\b|ভালো\s*কোয়ালিটি/.test(lo)) acts.push({ k: 'pro' });
-  if (/রঙ\s*(?:বাড়|গাঢ়|ফুটিয়ে|বেশি)|সেচুরেশন|saturation|কালার\s*বাড়/.test(lo)) acts.push({ k: 'sat', v: 20 });
-  else if (/রঙ\s*(?:কমা|হালকা)|desaturate|কালার\s*কমা/.test(lo)) acts.push({ k: 'sat', v: -20 });
-  if (/ঝাপসা.*(?:ঠিক|দূর|কমা|সরাও)|শার্প|ধার\s*দাও|sharp|স্পষ্ট\s*কর|ক্লিয়ার|clear\s*কর/.test(lo)) acts.push({ k: 'sharp' });
-  else if (/ব্লার|blur|ঝাপসা/.test(lo)) acts.push({ k: 'blur' });
-  if (/মসৃণ|স্মুথ|smooth|স্কিন|skin|বিউটি|beauty|ব্রণ|দাগ/.test(lo)) acts.push({ k: 'smooth' });
-  if (/ভিনিয়েট|vignette|কিনারা\s*কালো/.test(lo)) acts.push({ k: 'vign' });
-  if (/ফ্লিপ|flip|উল্টা|আয়না|mirror/.test(lo)) acts.push({ k: 'flip' });
-  if (/নেগেটিভ|invert|উল্টো\s*রঙ/.test(lo)) acts.push({ k: 'invert' });
-  if (/বর্ডার|ফ্রেম|border|frame/.test(lo)) acts.push({ k: 'border' });
-  if (/অটো|\bauto\b|এনহ্যান্স|enhance/.test(lo)) acts.push({ k: 'auto' });
-  if (/আগের\s*(?:অবস্থা|মতো|টা)|undo|ফিরিয়ে|ফেরাও|ভুল\s*হয়েছে/.test(lo)) acts.push({ k: 'undo' });
-  if (/রিসেট|reset|সব\s*বাতিল/.test(lo)) acts.push({ k: 'reset' });
-  if (/ব্যাকগ্রাউন্ড|ব্যাক\s*গ্রাউন্ড|background/.test(lo)) acts.push({ k: 'nobg' });
-  if (/উজ্জ্বল\s*(?:কর|বাড়)|ফর্সা|brighter|lighter/.test(lo)) acts.push({ k: 'bright', v: 15 });
-  else if (/ডার্ক\s*কর|অন্ধকার\s*কর|darker|গাঢ়\s*কর/.test(lo)) acts.push({ k: 'bright', v: -15 });
-  if (/(?:লেখা|ক্যাপশন|text|caption|টেক্সট)/.test(raw.toLowerCase())) {
-    const tc = lo.match(/লাল|হলুদ|নীল|সবুজ|গোলাপি|\bred\b|yellow|\bblue\b|green|pink/);
-    if (tc) acts.push({ k: 'tcol', v: /লাল|red/.test(tc[0]) ? '#ff3b3b' : /হলুদ|yellow/.test(tc[0]) ? '#ffd600' : /নীল|blue/.test(tc[0]) ? '#2f7bff' : /সবুজ|green/.test(tc[0]) ? '#2ecc71' : '#ff69b4' });
-    if (/বড়|large|\bbig\b/.test(lo)) acts.push({ k: 'tsz', v: 1.6 }); else if (/ছোট|small/.test(lo)) acts.push({ k: 'tsz', v: 0.7 });
-  }
   if (/ব্রাইটনেস|brightness|আলো|উজ্জ্বলতা/.test(lo)) acts.push({ k: 'bright', v: /কমা|কম\b|dark|less/.test(lo) ? -15 : 15 });
   if (/কনট্রাস্ট|contrast/.test(lo)) acts.push({ k: 'contrast', v: /কমা|কম\b|less/.test(lo) ? -15 : 15 });
   if (/ঘোরা|রোটেট|rotate|ঘুরিয়ে/.test(lo)) acts.push({ k: 'rotate' });
@@ -1750,21 +1736,17 @@ function parseCmd(raw) {
   else if (/তৈরি\s*কর|বানাও|বানিয়ে|এক্সপোর্ট|export|render|সেভ\s*কর|শেষ\s*কর|ফাইনাল|generate|প্রসেস/.test(lo)) acts.push({ k: 'export' });
   let mode = null;
   if (/ছবি/.test(lo) && !/ভিডিও/.test(lo)) mode = 'p'; else if (/ভিডিও|video/.test(lo)) mode = 'v';
-  const words = /কপিরাইট|copyright|ইফেক্ট|এফেক্ট|effect|প্রফেশনাল|professional|ভিডিও|video|এডিট|edit|স্লো\s*মোশন|slow\s*motion|ক্যাপশন|caption|স্টুডিও|studio|ছবি.*(?:ফিল্টার|ক্রপ|সাদা|কালো|উজ্জ্বল|শার্প|ব্লার|মসৃণ|ঘোরা|লেখা|রঙ)/.test(lo);
-  const mag = /একটু|সামান্য|হালকা|slight/.test(lo) ? 0.5 : /অনেক|খুব|বেশি|জোরে|much|very|extra/.test(lo) ? 1.6 : 1;
-  return { acts, mode, words, mag };
+  const words = /প্রফেশনাল|professional|ভিডিও|video|এডিট|edit|স্লো\s*মোশন|slow\s*motion|ক্যাপশন|caption|স্টুডিও|studio|ছবি.*(?:ফিল্টার|ক্রপ|সাদা|কালো)/.test(lo);
+  return { acts, mode, words };
 }
 /*PARSE_END*/
 
-const S = { vf: null, vurl: '', mf: null, speed: 1, voice: 100, music: 60, duck: true, filter: 'none', cap: '', pos: 'bottom', cf: '', ct: '', a: 0, b: 0, dur: 0, pro: true, clean: true, q: '1080', fx: 'mix', fxi: 60, end: true, endT: 2 };
-const P0 = () => ({ b: 0, c: 0, s: 0, w: 0, sh: 0, bl: 0, sm: 0, vg: 0, filter: 'none', rot: 0, fh: false, fv: false, crop: 'orig', text: '', pos: 'bottom', tcol: '#ffffff', tsz: 1, border: false, inv: false });
-const P = Object.assign({ img: null }, P0()); const hist = [];
-const snap = () => { const o = Object.assign({}, P); delete o.img; return o; };
-const pushHist = () => { hist.push(snap()); if (hist.length > 25) hist.shift(); };
+const S = { vf: null, vurl: '', mf: null, speed: 1, voice: 100, music: 60, duck: true, filter: 'none', cap: '', pos: 'bottom', cf: '', ct: '', a: 0, b: 0, dur: 0, pro: true, clean: true, q: '1080' };
+const P = { img: null, b: 0, c: 0, s: 0, filter: 'none', rot: 0, crop: 'orig', text: '', pos: 'bottom' };
 const outbox = []; let busy = false, mode = 'v', pa = null;
 const msg = t => { $('stMsg').textContent = t || ''; };
 const flash = id => { const e = $(id); if (!e) return; e.classList.remove('pulse'); void e.offsetWidth; e.classList.add('pulse'); };
-const FIL = { none: 'none', bw: 'grayscale(1)', warm: 'sepia(.45) saturate(1.2)', cool: 'hue-rotate(-12deg) saturate(1.1) brightness(1.03)', vivid: 'saturate(1.5) contrast(1.08)', sepia: 'sepia(1)', vintage: 'sepia(.35) contrast(.95) saturate(.9) brightness(1.05)' };
+const FIL = { none: 'none', bw: 'grayscale(1)', warm: 'sepia(.45) saturate(1.2)', cool: 'hue-rotate(-12deg) saturate(1.1) brightness(1.03)', vivid: 'saturate(1.5) contrast(1.08)' };
 const canFilter = (() => { try { return 'filter' in CanvasRenderingContext2D.prototype; } catch (e) { return false; } })();
 const ts = () => new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
 const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -1782,16 +1764,15 @@ const openTab = () => { const b = document.querySelector('.tabs button[data-p="s
 function sync() {
   $('stSpd').value = String(S.speed); $('stVol').value = S.voice; $('stMus').value = S.music; $('stDuck').checked = S.duck;
   $('stFil').value = S.filter; $('stCap').value = S.cap; $('stPos').value = S.pos; $('stCf').value = S.cf; $('stCt').value = S.ct;
-  $('stFx').value = S.fx; $('stFxI').value = S.fxi; $('stEnd').checked = S.end; $('stEndT').value = S.endT; $('stPro').checked = S.pro; $('stClean').checked = S.clean; $('stQ').value = S.q; $('stA').value = S.a || 0; $('stB').value = S.b || 0; $('stVolL').textContent = S.voice + '%'; $('stMusL').textContent = S.music + '%';
+  $('stPro').checked = S.pro; $('stClean').checked = S.clean; $('stQ').value = S.q; $('stA').value = S.a || 0; $('stB').value = S.b || 0; $('stVolL').textContent = S.voice + '%'; $('stMusL').textContent = S.music + '%';
   $('stMn').textContent = (S.vf ? '📹 ' + S.vf.name : 'ভিডিও নেই') + (S.mf ? ' · 🎵 ' + S.mf.name : ' · গান নেই');
   $('pFil').value = P.filter; $('pCrop').value = P.crop; $('pTx').value = P.text; $('pPos').value = P.pos;
-  $('pB').value = P.b; $('pC').value = P.c; $('pS').value = P.s; $('pW').value = P.w; $('pSh').value = P.sh; $('pSm').value = P.sm; $('pVg').value = P.vg; $('pBl').value = P.bl; $('pCol').value = P.tcol; $('pSz').value = String(P.tsz); $('pBd').checked = P.border;
+  $('pB').value = P.b; $('pC').value = P.c; $('pS').value = P.s;
 }
 const num = (id, f) => $(id).oninput = () => { f(Number($(id).value)); sync(); };
 $('stSpd').onchange = () => { S.speed = Number($('stSpd').value); $('stVid').playbackRate = S.speed; };
 num('stVol', v => S.voice = v); num('stMus', v => S.music = v);
 $('stDuck').onchange = () => S.duck = $('stDuck').checked;
-$('stFx').onchange = () => S.fx = $('stFx').value; $('stFxI').oninput = () => S.fxi = Number($('stFxI').value); $('stEnd').onchange = () => S.end = $('stEnd').checked; $('stEndT').oninput = () => S.endT = Math.max(0.5, Number($('stEndT').value) || 2);
 $('stPro').onchange = () => S.pro = $('stPro').checked; $('stClean').onchange = () => S.clean = $('stClean').checked; $('stQ').onchange = () => S.q = $('stQ').value;
 $('stFil').onchange = () => { S.filter = $('stFil').value; $('stVid').style.filter = canFilter ? FIL[S.filter] : 'none'; };
 $('stCap').oninput = () => S.cap = $('stCap').value; $('stPos').onchange = () => S.pos = $('stPos').value;
@@ -1824,10 +1805,9 @@ $('stPrev').onclick = () => {
 $('stVid').onpause = () => { if (pa) { try { pa.pause(); } catch (e) {} } };
 
 /* ---------- caption drawing (shared) ---------- */
-function drawText(g, w, h, text, pos, col, mult) {
-  col = col || '#ffffff'; mult = mult || 1;
+function drawText(g, w, h, text, pos) {
   if (!text) return;
-  const fs = Math.max(16, Math.round(Math.min(w, h * 1.2) * 0.065 * mult));
+  const fs = Math.max(16, Math.round(Math.min(w, h * 1.2) * 0.065));
   g.font = '700 ' + fs + 'px "Noto Sans Bengali", system-ui, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   const words = text.split(/\s+/), lines = []; let cur = '';
@@ -1835,7 +1815,7 @@ function drawText(g, w, h, text, pos, col, mult) {
   if (cur) lines.push(cur);
   const lh = fs * 1.3, blk = lines.length * lh;
   let y0 = pos === 'top' ? h * 0.08 + lh / 2 : pos === 'middle' ? (h - blk) / 2 + lh / 2 : h - h * 0.08 - blk + lh / 2;
-  lines.forEach((ln, i) => { const y = y0 + i * lh; g.lineWidth = fs * 0.22; const dk = (parseInt(col.slice(1, 3), 16) * .299 + parseInt(col.slice(3, 5), 16) * .587 + parseInt(col.slice(5, 7), 16) * .114) < 100; g.strokeStyle = dk ? 'rgba(255,255,255,.9)' : 'rgba(0,0,0,.85)'; g.strokeText(ln, w / 2, y); g.fillStyle = col; g.fillText(ln, w / 2, y); });
+  lines.forEach((ln, i) => { const y = y0 + i * lh; g.lineWidth = fs * 0.22; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(ln, w / 2, y); g.fillStyle = '#fff'; g.fillText(ln, w / 2, y); });
 }
 
 /* ---------- video export ---------- */
@@ -1883,32 +1863,13 @@ async function exportVideo() {
     const stopped = new Promise(ok => rec.onstop = ok);
     if (Math.abs(v.currentTime - a) > 0.05) { v.currentTime = a; await new Promise(ok => v.onseeked = ok); }
     v.playbackRate = S.speed; try { v.preservesPitch = true; } catch (e) {}
-    const f = canFilter ? ((S.filter === 'none' ? '' : FIL[S.filter] + ' ') + (S.pro ? 'contrast(1.06) saturate(1.1) brightness(1.02)' : '')).trim() || 'none' : 'none', cf = parseFloat(S.cf), ct = parseFloat(S.ct);
-    const endT = S.end ? Math.min(S.endT || 2, (b - a) / 2) : 0, VW = v.videoWidth, VH = v.videoHeight;
-    const ma = ac.createAnalyser(); ma.fftSize = 1024; ma.smoothingTimeConstant = 0.4; if (msrc) msrc.connect(ma);
-    const fq = new Uint8Array(ma.frequencyBinCount); let slow = 0, pulse = 0, t0 = 0;
+    const f = canFilter ? ((S.filter === 'none' ? '' : FIL[S.filter] + ' ') + (S.pro ? 'contrast(1.06) saturate(1.1) brightness(1.02)' : '')).trim() || 'none' : 'none', total = (b - a) / S.speed, cf = parseFloat(S.cf), ct = parseFloat(S.ct);
     const frame = () => {
-      const t = (performance.now() - t0) / 1000, srcRem = Math.max(0, b - v.currentTime);
-      let rate = S.speed, u = 1;
-      if (endT && srcRem < endT) { u = srcRem / endT; rate = Math.max(0.25, 0.25 + (S.speed - 0.25) * u); }
-      if (Math.abs(v.playbackRate - rate) > 0.02) v.playbackRate = rate;
-      const rem = srcRem / Math.max(0.25, rate);
-      let z = 1, sx = 0, sy = 0, flash = 0, glow = 0;
-      if (msrc && S.fx !== 'none') {
-        ma.getByteFrequencyData(fq); const bass = (fq[1] + fq[2] + fq[3] + fq[4]) / 4 / 255, k = S.fxi / 100;
-        slow = slow * 0.95 + bass * 0.05; if (bass > slow * 1.2 && bass > 0.45) pulse = 1; else pulse *= 0.86;
-        if (S.fx === 'zoom' || S.fx === 'mix') z = 1 + 0.07 * k * pulse + 0.02 * k * bass;
-        if (S.fx === 'flash' || S.fx === 'mix') flash = 0.2 * k * pulse;
-        if (S.fx === 'mix') glow = 0.4 * k * pulse;
-        if (S.fx === 'shake') { z = 1.04; sx = (Math.random() - 0.5) * W * 0.025 * k * pulse; sy = (Math.random() - 0.5) * H * 0.025 * k * pulse; }
-      }
-      const cw = VW / z, ch = VH / z;
-      g.save(); g.filter = f; g.translate(sx, sy); g.drawImage(v, (VW - cw) / 2, (VH - ch) / 2, cw, ch, 0, 0, W, H); g.restore(); g.filter = 'none';
-      if (glow > 0.01) { const gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.7); gr.addColorStop(0, 'rgba(176,76,255,0)'); gr.addColorStop(1, 'rgba(176,76,255,' + glow + ')'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-      if (flash > 0.01) { g.fillStyle = 'rgba(255,255,255,' + flash + ')'; g.fillRect(0, 0, W, H); }
+      g.filter = f; g.drawImage(v, 0, 0, W, H); g.filter = 'none';
+      const t = (v.currentTime - a) / S.speed;
       if (S.cap && (isNaN(cf) || t >= cf) && (isNaN(ct) || t <= ct)) drawText(g, W, H, S.cap, S.pos);
       an.getByteTimeDomainData(buf); let sm = 0; for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; sm += x * x; }
-      const rms = Math.sqrt(sm / buf.length);
+      const rms = Math.sqrt(sm / buf.length), rem = total - t;
       if (S.clean) gt.gain.setTargetAtTime(rms < 0.008 ? 0.35 : 1, ac.currentTime, 0.08);
       if (S.pro) {
         const fv = Math.max(0, Math.min(1, t / 0.4, rem / 0.4));
@@ -1918,11 +1879,10 @@ async function exportVideo() {
       if (mg) {
         const talk = rms > 0.03 && S.voice > 0, fade = rem < 1.5 ? Math.max(0, rem / 1.5) : 1;
         mg.gain.setTargetAtTime((S.music / 100) * (S.duck && talk ? 0.3 : 1) * fade, ac.currentTime, 0.12);
-        msrc.playbackRate.setTargetAtTime(endT && srcRem < endT ? 0.5 + 0.5 * u : 1, ac.currentTime, 0.1);
       }
-      const pr = Math.min(1, Math.max(0, (v.currentTime - a) / (b - a))); prog(pr, Math.round(pr * 100) + '%');
+      prog(Math.min(1, Math.max(0, t / total)), Math.round(Math.min(100, Math.max(0, t / total * 100))) + '%');
     };
-    t0 = performance.now(); rec.start(500); if (msrc) msrc.start(); await v.play(); t0 = performance.now();
+    rec.start(500); if (msrc) msrc.start(); await v.play();
     await new Promise(ok => { v.onended = ok; timer = setInterval(() => { frame(); if (v.currentTime >= b - 0.04) ok(); }, 33); });
     clearInterval(timer); v.pause(); try { if (msrc) msrc.stop(); } catch (e) {}
     rec.stop(); await stopped;
@@ -1948,52 +1908,6 @@ function showResult(file) {
     el('div', { className: 'row' }, [el('button', { className: 'sm', textContent: '📤 পাঠান', onclick: () => share([file]) }), el('button', { className: 'sm', textContent: '⬇ সেভ', onclick: () => download(file) })]));
 }
 $('stExp').onclick = exportVideo;
-/* ---------- song copyright helper ---------- */
-function decTxt(b, enc) {
-  try {
-    if (enc === 1) { const be = b[0] === 0xFE && b[1] === 0xFF; return new TextDecoder(be ? 'utf-16be' : 'utf-16le').decode(b).replace(/\0/g, '').trim(); }
-    if (enc === 2) return new TextDecoder('utf-16be').decode(b).replace(/\0/g, '').trim();
-    return new TextDecoder(enc === 3 ? 'utf-8' : 'iso-8859-1').decode(b).replace(/\0/g, '').trim();
-  } catch (e) { return ''; }
-}
-async function readTags(file) {
-  const b = new Uint8Array(await file.slice(0, 524288).arrayBuffer()), tags = {};
-  if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) {
-    const ver = b[3], end = Math.min(b.length, 10 + (((b[6] & 127) << 21) | ((b[7] & 127) << 14) | ((b[8] & 127) << 7) | (b[9] & 127))); let q = 10;
-    while (q + 10 < end) {
-      const id = String.fromCharCode(b[q], b[q + 1], b[q + 2], b[q + 3]); if (!/^[A-Z0-9]{4}$/.test(id)) break;
-      const sz = ver === 4 ? ((b[q + 4] & 127) << 21) | ((b[q + 5] & 127) << 14) | ((b[q + 6] & 127) << 7) | (b[q + 7] & 127) : (b[q + 4] * 16777216 + (b[q + 5] << 16) + (b[q + 6] << 8) + b[q + 7]);
-      if (sz <= 1 || q + 10 + sz > b.length) break;
-      if (['TIT2', 'TPE1', 'TALB', 'TCOP', 'TPUB', 'TSRC'].includes(id)) tags[id] = decTxt(b.subarray(q + 11, q + 10 + sz), b[q + 10]);
-      q += 10 + sz;
-    }
-  }
-  return tags;
-}
-async function crCheck() {
-  const box = $('stCrR');
-  if (!S.mf) { flash('stPickM'); box.textContent = 'আগে 🎵 গান বাছাই করুন।'; msg('আগে গান বাছাই করুন।'); return; }
-  box.textContent = 'দেখছি…'; const L = [], tg = await readTags(S.mf);
-  L.push('ফাইল: ' + S.mf.name);
-  if (tg.TIT2 || tg.TPE1) L.push('গান: ' + (tg.TIT2 || '?') + ' — ' + (tg.TPE1 || '?'));
-  if (tg.TPUB) L.push('লেবেল/পাবলিশার: ' + tg.TPUB); if (tg.TCOP) L.push('কপিরাইট নোট: ' + tg.TCOP); if (tg.TSRC) L.push('ISRC কোড: ' + tg.TSRC);
-  let commercial = !!(tg.TSRC || tg.TCOP || tg.TPUB);
-  let ak = ''; try { ak = $('stAk').value.trim() || localStorage.getItem('kaira_audd') || ''; if ($('stAk').value.trim()) localStorage.setItem('kaira_audd', ak); } catch (e) { ak = $('stAk').value.trim(); }
-  if (ak) {
-    try {
-      const fd = new FormData(); fd.append('api_token', ak); fd.append('file', S.mf.slice(0, 1048576), S.mf.name);
-      const r = await fetch('https://api.audd.io/', { method: 'POST', body: fd }), j = await r.json();
-      if (j && j.result) { commercial = true; L.push('AudD চিনেছে: ' + j.result.title + ' — ' + j.result.artist + (j.result.label ? ' (' + j.result.label + ')' : '')); }
-      else L.push('AudD গানটা চিনতে পারেনি' + (j && j.error ? ' (' + (j.error.error_message || 'ত্রুটি') + ')' : '') + '।');
-    } catch (e) { L.push('AudD-তে সংযোগ হয়নি।'); }
-  }
-  L.push(commercial ? '⚠️ এটা সম্ভবত প্রকাশিত/কপিরাইটযুক্ত গান। ব্যবসার বা কাস্টমারের ভিডিওতে ব্যবহারে অনুমতি লাগতে পারে, আপলোডে মিউট বা ক্লেইম আসতে পারে।'
-    : 'ফাইল থেকে কিছু জানা গেল না। এর মানে কপিরাইট-মুক্ত নয়। জনপ্রিয় গান হলে ক্লেইম আসবেই।');
-  L.push('নিশ্চিত চেক শুধু YouTube/Facebook-এ আপলোডের সময় হয়। নিরাপদ থাকতে YouTube Audio Library, Pixabay Music বা লাইসেন্স কেনা গান ব্যবহার করুন।');
-  box.textContent = L.join('\n'); box.style.whiteSpace = 'pre-wrap'; msg('কপিরাইট চেক শেষ, নিচে দেখুন।');
-}
-$('stCr').onclick = crCheck;
-
 
 /* ---------- photo editor ---------- */
 $('pPick').onclick = () => $('pF').click();
@@ -2001,37 +1915,16 @@ $('pF').onchange = () => {
   const f = $('pF').files[0]; if (!f) return; const im = new Image(), u = URL.createObjectURL(f);
   im.onload = () => { P.img = im; P.rot = 0; renderPhoto(); URL.revokeObjectURL(u); }; im.onerror = () => msg('ছবি পড়া যায়নি'); im.src = u; $('pF').value = '';
 };
-function boxBlur(src, w, h, r) {
-  const out = new Uint8ClampedArray(src.length), tmp = new Uint8ClampedArray(src.length);
-  const pass = (A, B, hz) => {
-    const n = hz ? w : h, m = hz ? h : w, st = hz ? 4 : 4 * w, os = hz ? 4 * w : 4, k = 2 * r + 1;
-    for (let line = 0; line < m; line++) { const base = line * os;
-      for (let c = 0; c < 3; c++) { let sum = 0;
-        for (let i = -r; i <= r; i++) sum += A[base + Math.min(n - 1, Math.max(0, i)) * st + c];
-        for (let i = 0; i < n; i++) { B[base + i * st + c] = sum / k; sum += A[base + Math.min(n - 1, i + r + 1) * st + c] - A[base + Math.max(0, i - r) * st + c]; } } }
-  };
-  pass(src, tmp, true); pass(tmp, out, false); for (let i = 3; i < out.length; i += 4) out[i] = 255; return out;
-}
 function pix(g, w, h) {
-  if (!(P.b || P.c || P.s || P.w || P.sh || P.bl || P.sm || P.inv || P.filter !== 'none')) return;
-  const im = g.getImageData(0, 0, w, h), d = im.data, f = P.filter; let s = 1 + P.s / 100, c = 1 + P.c / 100; const br = P.b * 2.55, wm = P.w * 0.6;
-  if (f === 'bw') s = 0; if (f === 'vivid') { s *= 1.5; c *= 1.08; } if (f === 'vintage') { s *= 0.8; c *= 0.95; }
-  if (P.b || P.c || P.s || P.w || P.inv || f !== 'none') for (let i = 0; i < d.length; i += 4) {
+  if (!(P.b || P.c || P.s || P.filter !== 'none')) return;
+  const im = g.getImageData(0, 0, w, h), d = im.data, f = P.filter; let s = 1 + P.s / 100, c = 1 + P.c / 100; const br = P.b * 2.55;
+  if (f === 'bw') s = 0; if (f === 'vivid') { s *= 1.5; c *= 1.08; }
+  for (let i = 0; i < d.length; i += 4) {
     let r = d[i], gg = d[i + 1], b = d[i + 2];
     if (f === 'warm') { r = r * 1.06 + 8; b = b * 0.9; } else if (f === 'cool') { r *= 0.94; b = b * 1.08 + 6; }
-    else if (f === 'sepia') { const nr = .393 * r + .769 * gg + .189 * b, ng = .349 * r + .686 * gg + .168 * b, nb = .272 * r + .534 * gg + .131 * b; r = nr; gg = ng; b = nb; }
-    else if (f === 'vintage') { r = r * 1.05 + 14; gg = gg + 6; b = b * 0.88 + 8; }
-    r += wm; b -= wm;
     const y = .299 * r + .587 * gg + .114 * b; r = y + (r - y) * s; gg = y + (gg - y) * s; b = y + (b - y) * s;
-    r = (r - 128) * c + 128 + br; gg = (gg - 128) * c + 128 + br; b = (b - 128) * c + 128 + br;
-    if (P.inv) { r = 255 - r; gg = 255 - gg; b = 255 - b; }
-    d[i] = r; d[i + 1] = gg; d[i + 2] = b;
+    d[i] = (r - 128) * c + 128 + br; d[i + 1] = (gg - 128) * c + 128 + br; d[i + 2] = (b - 128) * c + 128 + br;
   }
-  const rb = Math.max(1, Math.round(Math.max(w, h) / 400)); let cur = d;
-  if (P.sm) { const bl = boxBlur(cur, w, h, rb * 2), a = P.sm / 100 * 0.85, o = new Uint8ClampedArray(cur.length); for (let i = 0; i < o.length; i += 4) { o[i] = cur[i] * (1 - a) + bl[i] * a; o[i + 1] = cur[i + 1] * (1 - a) + bl[i + 1] * a; o[i + 2] = cur[i + 2] * (1 - a) + bl[i + 2] * a; o[i + 3] = 255; } cur = o; }
-  if (P.sh) { const bl = boxBlur(cur, w, h, rb), k = P.sh / 100 * 1.6, o = new Uint8ClampedArray(cur.length); for (let i = 0; i < o.length; i += 4) { o[i] = cur[i] + (cur[i] - bl[i]) * k; o[i + 1] = cur[i + 1] + (cur[i + 1] - bl[i + 1]) * k; o[i + 2] = cur[i + 2] + (cur[i + 2] - bl[i + 2]) * k; o[i + 3] = 255; } cur = o; }
-  if (P.bl) cur = boxBlur(cur, w, h, Math.max(1, Math.round(P.bl * rb * 0.8)));
-  if (cur !== d) d.set(cur);
   g.putImageData(im, 0, 0);
 }
 function renderPhoto() {
@@ -2040,27 +1933,15 @@ function renderPhoto() {
   if (P.crop !== 'orig') { const [x, y] = P.crop.split(':').map(Number), r = x / y; if (sw / sh > r) { const nw = sh * r; sx = (sw - nw) / 2; sw = nw; } else { const nh = sw / r; sy = (sh - nh) / 2; sh = nh; } }
   const k = Math.min(1, 1600 / Math.max(sw, sh)), w = Math.round(sw * k), h = Math.round(sh * k), rot = ((P.rot % 360) + 360) % 360, sp = rot === 90 || rot === 270;
   cv.width = sp ? h : w; cv.height = sp ? w : h; const g = cv.getContext('2d', { willReadFrequently: true });
-  g.save(); g.translate(cv.width / 2, cv.height / 2); g.rotate(rot * Math.PI / 180); g.scale(P.fh ? -1 : 1, P.fv ? -1 : 1); g.drawImage(P.img, sx, sy, sw, sh, -w / 2, -h / 2, w, h); g.restore();
-  pix(g, cv.width, cv.height);
-  if (P.vg) { const W = cv.width, H = cv.height, gr = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,' + (P.vg / 100 * 0.85) + ')'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-  drawText(g, cv.width, cv.height, P.text, P.pos, P.tcol, P.tsz);
-  if (P.border) { const bw = Math.round(Math.min(cv.width, cv.height) * 0.03); g.strokeStyle = '#fff'; g.lineWidth = bw * 2; g.strokeRect(0, 0, cv.width, cv.height); }
-}
-function autoEnhance() {
-  if (!P.img) return; const c = el('canvas'); c.width = c.height = 48; const g = c.getContext('2d'); g.drawImage(P.img, 0, 0, 48, 48);
-  const d = g.getImageData(0, 0, 48, 48).data; let sum = 0; for (let i = 0; i < d.length; i += 4) sum += .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2];
-  const m = sum / (d.length / 4); P.b = m < 100 ? 18 : m < 125 ? 8 : m > 170 ? -10 : 0; P.c = 12; P.s = 15; P.sh = 30;
+  g.save(); g.translate(cv.width / 2, cv.height / 2); g.rotate(rot * Math.PI / 180); g.drawImage(P.img, sx, sy, sw, sh, -w / 2, -h / 2, w, h); g.restore();
+  pix(g, cv.width, cv.height); drawText(g, cv.width, cv.height, P.text, P.pos);
 }
 let rq = 0; const rr = () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(renderPhoto); };
 $('pB').oninput = () => { P.b = +$('pB').value; rr(); }; $('pC').oninput = () => { P.c = +$('pC').value; rr(); }; $('pS').oninput = () => { P.s = +$('pS').value; rr(); };
 $('pFil').onchange = () => { P.filter = $('pFil').value; rr(); }; $('pCrop').onchange = () => { P.crop = $('pCrop').value; rr(); };
 $('pTx').oninput = () => { P.text = $('pTx').value; rr(); }; $('pPos').onchange = () => { P.pos = $('pPos').value; rr(); };
-$('pRot').onclick = () => { pushHist(); P.rot += 90; renderPhoto(); };
-$('pReset').onclick = () => { pushHist(); Object.assign(P, P0()); sync(); renderPhoto(); };
-[['pW', 'w'], ['pSh', 'sh'], ['pSm', 'sm'], ['pVg', 'vg'], ['pBl', 'bl']].forEach(([id, k]) => $(id).oninput = () => { P[k] = +$(id).value; rr(); });
-$('pCol').onchange = () => { P.tcol = $('pCol').value; rr(); }; $('pSz').onchange = () => { P.tsz = +$('pSz').value; rr(); }; $('pBd').onchange = () => { P.border = $('pBd').checked; rr(); };
-$('pAu').onclick = () => { pushHist(); autoEnhance(); sync(); renderPhoto(); }; $('pFl').onclick = () => { pushHist(); P.fh = !P.fh; renderPhoto(); };
-$('pUn').onclick = () => { if (hist.length) { Object.assign(P, hist.pop()); sync(); renderPhoto(); } };
+$('pRot').onclick = () => { P.rot += 90; renderPhoto(); };
+$('pReset').onclick = () => { Object.assign(P, { b: 0, c: 0, s: 0, filter: 'none', rot: 0, crop: 'orig', text: '', pos: 'bottom' }); sync(); renderPhoto(); };
 function exportPhoto() {
   if (!P.img) { flash('pPick'); msg('আগে ছবি বাছাই করুন।'); return Promise.resolve(); }
   return new Promise(ok => $('stCv').toBlob(b => {
@@ -2099,44 +1980,13 @@ $('stAF').onchange = () => { [...$('stAF').files].forEach(addOut); $('stAF').val
 $('stShare').onclick = () => share(outbox.filter(o => o.sel).map(o => o.file));
 $('stClr').onclick = () => { outbox.length = 0; renderOut(); };
 
-/* ---------- free-form photo commands via AI ---------- */
-function applyEdit(e) {
-  if (!e || typeof e !== 'object') return false; const n = (v, a, b) => Math.max(a, Math.min(b, Number(v) || 0));
-  if (e.reset) Object.assign(P, P0());
-  if ('brightness' in e) P.b = n(e.brightness, -100, 100); if ('contrast' in e) P.c = n(e.contrast, -100, 100); if ('saturation' in e) P.s = n(e.saturation, -100, 100);
-  if ('warmth' in e) P.w = n(e.warmth, -100, 100); if ('sharpen' in e) P.sh = n(e.sharpen, 0, 100); if ('blur' in e) P.bl = n(e.blur, 0, 12);
-  if ('smooth' in e) P.sm = n(e.smooth, 0, 100); if ('vignette' in e) P.vg = n(e.vignette, 0, 100);
-  if (['none', 'bw', 'warm', 'cool', 'vivid', 'sepia', 'vintage'].includes(e.filter)) P.filter = e.filter;
-  if (e.rotate) P.rot += Math.round((Number(e.rotate) || 0) / 90) * 90;
-  if ('flipH' in e) P.fh = !!e.flipH; if ('flipV' in e) P.fv = !!e.flipV; if ('invert' in e) P.inv = !!e.invert; if ('border' in e) P.border = !!e.border;
-  if (['orig', '1:1', '4:5', '16:9', '9:16'].includes(e.crop)) P.crop = e.crop;
-  if (typeof e.text === 'string') P.text = e.text.slice(0, 120);
-  if (['top', 'middle', 'bottom'].includes(e.textPos)) P.pos = e.textPos;
-  if (/^#[0-9a-f]{6}$/i.test(e.textColor || '')) P.tcol = e.textColor;
-  if (e.textSize === 'small') P.tsz = 0.7; else if (e.textSize === 'medium') P.tsz = 1; else if (e.textSize === 'large') P.tsz = 1.6;
-  if (e.auto) autoEnhance();
-  return true;
-}
-async function aiPhoto(raw) {
-  const say = m => { msg(m); if (window.KairaSay) window.KairaSay(m); };
-  if (!window.KairaPlan) return say('এই কমান্ড বুঝতে AI লাগে। More ট্যাবে AI সেটিংস দিন।');
-  const cur = JSON.stringify({ brightness: P.b, contrast: P.c, saturation: P.s, warmth: P.w, sharpen: P.sh, blur: P.bl, smooth: P.sm, vignette: P.vg, filter: P.filter, rotate: P.rot, flipH: P.fh, crop: P.crop, text: P.text, border: P.border });
-  const prompt = 'You are the photo-edit planner of the assistant Kaira. The user command (Bengali, Banglish or English, may have typos) is: "' + String(raw).replace(/"/g, "'") + '". Current photo settings: ' + cur + '. Reply with ONLY a JSON object, no markdown: {"reply":"short warm reply in Bengali script saying what you did","edit":{"brightness":0,"contrast":0,"saturation":0,"warmth":0,"sharpen":0,"blur":0,"smooth":0,"vignette":0,"filter":"none|bw|warm|cool|vivid|sepia|vintage","rotate":0,"flipH":false,"flipV":false,"crop":"orig|1:1|4:5|16:9|9:16","text":"","textPos":"top|middle|bottom","textColor":"#ffffff","textSize":"small|medium|large","border":false,"invert":false,"auto":false,"reset":false}}. Use absolute values (brightness, contrast, saturation, warmth -100..100; sharpen, smooth, vignette 0..100; blur 0..12; rotate = extra degrees in multiples of 90). Include only the keys the user asked to change. If the user asks for something this editor cannot do (removing or blurring only the background, removing objects, changing faces or body, adding people or AI-generated content), set edit to null and explain honestly in the reply.';
-  try {
-    const j = await window.KairaPlan(prompt); pushHist();
-    const ok = j && j.edit ? applyEdit(j.edit) : false; sync(); renderPhoto();
-    say(j && j.reply ? String(j.reply).slice(0, 300) : ok ? 'করে দিয়েছি।' : 'এটা করা যায়নি।');
-  } catch (e) { say('বুঝতে পারিনি। সহজ করে বলুন, যেমন "সাদা কালো করো", "একটু উজ্জ্বল করো" বা "স্কোয়ার ক্রপ করো"।'); }
-}
 /* ---------- commands (voice or text) ---------- */
 function command(raw) {
   const r = parseCmd(raw), active = $('studio').classList.contains('on');
   const acts = r.acts.filter(a => a.k !== 'share' || active || r.words);
-  const force = active && ((mode === 'p' && P.img) || (mode === 'v' && S.vf)) && String(raw || '').trim().length > 2;
-  if (!(r.words || force || (active && acts.length))) return null;
+  if (!(r.words || (active && acts.length))) return null;
   openTab(); if (r.mode) setMode(r.mode);
-  if (r.mode === 'p' || (mode === 'p' && P.img)) pushHist();
-  const out = []; let doExp = false, doShare = false; const mg = r.mag, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const out = []; let doExp = false, doShare = false;
   for (const a of acts) {
     if (a.k === 'speed') { S.speed = a.v; out.push(a.v < 1 ? 'স্লো মোশন ' + a.v + 'x' : a.v > 1 ? 'স্পিড ' + a.v + 'x' : 'স্বাভাবিক গতি'); }
     else if (a.k === 'cap') { if (mode === 'p') P.text = a.v; else S.cap = a.v; out.push('লেখা যোগ: ' + a.v); }
@@ -2145,29 +1995,11 @@ function command(raw) {
     else if (a.k === 'music') { S.music = Math.max(0, Math.min(150, S.music + a.v)); out.push('গানের ভলিউম ' + S.music + '%'); }
     else if (a.k === 'voice') { S.voice = a.v; out.push(a.v ? 'আসল ভয়েস চালু' : 'আসল ভয়েস বন্ধ'); }
     else if (a.k === 'filter') { if (mode === 'p') P.filter = a.v; else S.filter = a.v; out.push('ফিল্টার: ' + a.v); }
-    else if (a.k === 'bright') { P.b = cl(Math.round(P.b + a.v * mg), -100, 100); out.push(a.v > 0 ? 'ছবি উজ্জ্বল করেছি' : 'ছবি গাঢ় করেছি'); }
-    else if (a.k === 'contrast') { P.c = cl(Math.round(P.c + a.v * mg), -100, 100); out.push('কনট্রাস্ট ঠিক করেছি'); }
-    else if (a.k === 'sat') { P.s = cl(Math.round(P.s + a.v * mg), -100, 100); out.push(a.v > 0 ? 'রঙ গাঢ় করেছি' : 'রঙ হালকা করেছি'); }
-    else if (a.k === 'sharp') { P.sh = cl(Math.round(P.sh + 40 * mg), 0, 100); out.push('ছবি শার্প করেছি'); }
-    else if (a.k === 'blur') { P.bl = cl(Math.round((P.bl + 5 * mg) * 10) / 10, 0, 12); out.push('ব্লার দিয়েছি'); }
-    else if (a.k === 'smooth') { P.sm = cl(Math.round(P.sm + 50 * mg), 0, 100); out.push('মসৃণ করেছি (পুরো ছবিতে)'); }
-    else if (a.k === 'vign') { P.vg = cl(Math.round(P.vg + 45 * mg), 0, 100); out.push('কিনারা গাঢ় করেছি'); }
-    else if (a.k === 'flip') { P.fh = !P.fh; out.push('আয়নার মতো উল্টে দিয়েছি'); }
-    else if (a.k === 'invert') { P.inv = !P.inv; out.push('নেগেটিভ করেছি'); }
-    else if (a.k === 'border') { P.border = !P.border; out.push('বর্ডার দিয়েছি'); }
-    else if (a.k === 'auto') { autoEnhance(); out.push('অটো ঠিক করেছি'); }
-    else if (a.k === 'tcol') { P.tcol = a.v; out.push('লেখার রঙ বদলেছি'); }
-    else if (a.k === 'tsz') { P.tsz = a.v; out.push('লেখার মাপ বদলেছি'); }
-    else if (a.k === 'undo') { hist.pop(); if (hist.length) { Object.assign(P, hist.pop()); out.push('আগের অবস্থায় ফিরিয়েছি'); } else out.push('ফেরানোর মতো কিছু নেই'); }
-    else if (a.k === 'reset') { Object.assign(P, P0()); out.push('ছবি আসল অবস্থায় এনেছি'); }
-    else if (a.k === 'nobg') { out.push('ব্যাকগ্রাউন্ড মোছা বা আলাদা ব্লার এই ভার্সনে করা যায় না। পুরো ছবি ব্লার করতে পারি'); }
+    else if (a.k === 'bright') { P.b = Math.max(-100, Math.min(100, P.b + a.v)); out.push('উজ্জ্বলতা ' + P.b); }
+    else if (a.k === 'contrast') { P.c = Math.max(-100, Math.min(100, P.c + a.v)); out.push('কনট্রাস্ট ' + P.c); }
     else if (a.k === 'rotate') { P.rot += 90; out.push('ছবি ঘোরানো হয়েছে'); }
     else if (a.k === 'crop') { P.crop = a.v; out.push('ক্রপ ' + a.v); }
     else if (a.k === 'trim') { S.a = a.v[0]; S.b = a.v[1]; out.push('কাট: ' + a.v[0] + 's – ' + a.v[1] + 's'); }
-    else if (a.k === 'endslow') { S.end = true; out.push('ভিডিওর শেষে স্লো মোশন চালু'); }
-    else if (a.k === 'fx') { S.fx = a.v; out.push(a.v === 'none' ? 'বেস ইফেক্ট বন্ধ' : 'গানের বেসের সাথে ইফেক্ট চালু'); }
-    else if (a.k === 'crcheck') { crCheck(); out.push('গানের কপিরাইট চেক করছি'); }
-    else if (a.k === 'pro' && mode === 'p') { autoEnhance(); out.push('ছবি অটো ঠিক করেছি'); }
     else if (a.k === 'pro') { S.pro = true; S.clean = true; S.q = '1080'; out.push('প্রফেশনাল মোড চালু: HD ১০৮০p, পরিষ্কার ভয়েস, অটো কালার'); }
     else if (a.k === 'export') doExp = true; else if (a.k === 'share') doShare = true;
   }
@@ -2177,8 +2009,6 @@ function command(raw) {
   if (doShare) { setMode('o'); out.push('পাঠানোর তালিকা খুলেছি, "সব পাঠান" চাপুন'); }
   else if (doExp && acts.some(a => a.k === 'musicpick') && !S.mf) { out.push('গান বাছাই হলে আবার বলুন "ভিডিও তৈরি করো"'); }
   else if (doExp) { if ((mode === 'v' && S.vf) || (mode === 'p' && P.img)) { (mode === 'p' ? exportPhoto : exportVideo)(); out.push(mode === 'p' ? 'ছবি তৈরি করছি' : 'ভিডিও তৈরি শুরু করছি'); } }
-  const handled = out.length > 0 || doExp || doShare;
-  if (!handled && force && mode === 'p' && P.img) { aiPhoto(raw); const w = 'বুঝে দেখছি, একটু অপেক্ষা করুন।'; msg(w); return w; }
   const m = out.length ? out.join('। ') + '।' : 'স্টুডিও খুলেছি। বলুন কী করব।';
   msg(m); return m;
 }
