@@ -501,7 +501,7 @@ async function sttDirectGemini(b64wav, key) {
   }
   return last;
 }
-const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && Date.now() > cloudDownUntil && (isIOS || !SR || cloudForced);
+const canCloudStt = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)) && window.isSecureContext && Date.now() > cloudDownUntil && (!SR || cloudForced || (isIOS && !!sttGeminiKey()));
 function wavB64(f32, inRate) {
   const outRate = 16000, ratio = inRate / outRate, n = Math.floor(f32.length / ratio);
   const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
@@ -589,7 +589,7 @@ function listen(mode, forceSR) {
   if (mode === 'manual' && !forceSR && canCloudStt()) {
     if (talking) return;
     stopRec();
-    cloudListen().then(ok => { if (!ok) listen('manual', true); }).catch(() => listen('manual', true));
+    cloudListen().then(ok => { if (!ok && SR) listen('manual', true); }).catch(() => { if (SR) listen('manual', true); });
     return;
   }
   if (!SR) { if (mode === 'manual') say(L('এই ব্রাউজারে ভয়েস চলে না। Chrome ব্যবহার করুন, অথবা লিখে বলুন।', 'Voice is not supported in this browser. Use Chrome, or type.'), null, 'concern'); return; }
@@ -613,7 +613,7 @@ function listen(mode, forceSR) {
   let started = false; me.onstart = () => { started = true; };
   if (mode === 'manual') setTimeout(() => { if (rec === me && !started) { setStatus('মাইক শুরু হয়নি। পেজ https লিংকে খুলেছেন তো? Facebook/Messenger-এর ভেতরের ব্রাউজারে নয়, Chrome বা Safari-তে খুলুন।'); } }, 4000);
   me.onerror = e => {
-    if (mode === 'manual' && !['no-speech', 'aborted'].includes(e.error)) setStatus('মাইক সমস্যা: ' + e.error);
+    if (mode === 'manual' && !['no-speech', 'aborted'].includes(e.error)) setStatus(e.error === 'service-not-allowed' ? 'iPhone-এ Settings → General → Keyboard → Enable Dictation চালু করুন (Siri ও চালু থাকতে হবে)। অথবা "আরও" ট্যাবে Gemini key দিন।' : 'মাইক সমস্যা: ' + e.error);
     if (e.error === 'not-allowed' || (e.error === 'service-not-allowed' && mode !== 'manual')) {
       convo = false; wakeOn = false; store.set('wake', false); renderStatic();
       setStatus(L('মাইক্রোফোনের অনুমতি দিন (ব্রাউজারের সেটিংসে মাইক চালু করুন)', 'Please allow microphone access'));
@@ -1150,7 +1150,7 @@ let isAdmin = false, myEmail = '';
 function showLogin(msg) { $('login').classList.add('on'); $('lgM').textContent = msg || ''; try { speechSynthesis.cancel(); } catch (e) {} }
 function applyRole() {
   $('admTab').style.display = isAdmin ? '' : 'none';
-  $('aiBox').style.display = isAdmin ? '' : 'none';
+  $('aiBox').style.display = ''; // key box always visible (stored only on this device); needed when Supabase is down
   if (!isAdmin && $('adm').classList.contains('on')) document.querySelector('.tabs button[data-p="talk"]').click();
 }
 function forceLogin(msg) { sess = null; store.set('sess', null); isAdmin = false; myEmail = ''; applyRole(); showLogin(msg); }
