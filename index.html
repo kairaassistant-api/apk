@@ -109,6 +109,25 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .klogo{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:var(--kp) center/cover;box-shadow:0 0 18px #b04cff}
 .m.a{position:relative;padding-left:46px;min-height:44px}
 .m.a::before{content:'';position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--kp) center/cover;box-shadow:0 0 6px #b04cff}
+
+/* ---- Kaira v2: filter menu, subtitles, colors ---- */
+body.kon .greet,body.kon .st,body.kon #log{display:none}
+#kfp .greet,#kfp .st{display:block!important;color:#fff;text-shadow:none;padding:2px 4px;max-height:none}
+#kfp{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:60;max-width:500px;margin:0 auto;background:rgba(20,12,44,.84);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:12px;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+body.kmenu #kfp{display:block;animation:kpop .22s ease-out}@keyframes kpop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+#kfp .tabs{flex-wrap:wrap;overflow:visible;padding:8px 0 2px;gap:8px}
+#kfp .tabs button{flex:1 0 30%;border:0;color:#fff;font-weight:700;border-radius:16px;padding:11px 6px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#kfp .tabs button:nth-child(1){background:linear-gradient(135deg,#ff5fa2,#ff9a5a)}#kfp .tabs button:nth-child(2){background:linear-gradient(135deg,#17c3b2,#2b8cff)}#kfp .tabs button:nth-child(3){background:linear-gradient(135deg,#8a5cff,#ff5fd0)}#kfp .tabs button:nth-child(4){background:linear-gradient(135deg,#34d399,#14b8a6)}#kfp .tabs button:nth-child(5){background:linear-gradient(135deg,#f59e0b,#ef4444)}#kfp .tabs button:nth-child(6){background:linear-gradient(135deg,#38bdf8,#6366f1)}#kfp .tabs button:nth-child(7){background:linear-gradient(135deg,#fb7185,#f97316)}#kfp .tabs button:nth-child(8){background:linear-gradient(135deg,#a78bfa,#22d3ee)}#kfp .tabs button:nth-child(9){background:linear-gradient(135deg,#ec4899,#8b5cf6)}#kfp .tabs button:nth-child(10){background:linear-gradient(135deg,#64748b,#334155)}#kfp .tabs button:nth-child(11){background:linear-gradient(135deg,#ef4444,#7f1d1d)}
+#kfp .tabs .on{outline:3px solid #fff;color:#fff}
+#kfB{background:linear-gradient(135deg,#ff5fa2,#8a5cff);border:0;color:#fff;font-weight:700;padding:8px 14px;box-shadow:0 0 14px rgba(255,95,162,.6)}
+h1{background:linear-gradient(90deg,#ff9ecb,#6ee7ff,#ffd37a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important}h1 img{-webkit-text-fill-color:initial}
+.bar .send,.send{background:linear-gradient(135deg,#6ee7ff,#8a7bff);color:#06102e;box-shadow:0 4px 14px rgba(110,231,255,.35)}
+.mic{background:linear-gradient(135deg,#ff5d2e,#ff2e93);box-shadow:0 0 18px rgba(255,93,46,.55)}
+#ksub{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:5;max-width:490px;margin:0 auto;text-align:center;color:#fff;font-size:17px;line-height:1.5;font-weight:600;background:linear-gradient(135deg,rgba(255,95,162,.32),rgba(110,90,255,.34));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:11px 15px;max-height:32vh;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .35s;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#ksub.on{opacity:1;pointer-events:auto}#ksub .act{margin:6px 4px 0}
+#ksub.typing #ksT::after{content:"▍";margin-left:2px;animation:kcur .7s steps(2) infinite}@keyframes kcur{50%{opacity:0}}
+.kfl{position:fixed;right:14px;bottom:36vh;z-index:5;max-width:78%;color:#06102e;font-weight:700;font-size:16px;background:linear-gradient(135deg,#9ff0ff,#c9b8ff);border-radius:20px 20px 4px 20px;padding:9px 14px;box-shadow:0 0 22px rgba(110,231,255,.7);pointer-events:none;animation:kfl 4.6s ease-out forwards;word-break:break-word}
+@keyframes kfl{0%{opacity:0;transform:translateY(20px) scale(.9)}12%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.04)}}
 </style></head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
@@ -220,6 +239,30 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 </div>
 </div></div>
 
+<div class="pane" id="apps"><div class="pad">
+<div class="seg" id="kxSeg"><button class="on" data-m="chat">💬 Chat</button><button data-m="write">✍️ Writer</button><button data-m="char">🎭 Character</button></div>
+<div class="seg" id="kxSeg2"><button data-m="speak">🗣 Speak</button><button data-m="keys">⌨️ Keys</button><button data-m="mind">🧠 Mind</button></div>
+<div class="note" id="kxNote"></div>
+<div class="blk on" id="kx_chat"><div id="kxCL" style="display:flex;flex-direction:column;gap:6px;min-height:120px"></div>
+<div class="row"><input id="kxCI" placeholder="যেকোনো প্রশ্ন করুন…"><button class="send" id="kxCS">➤</button></div></div>
+<div class="blk" id="kx_write"><div class="row"><select id="kxWT"><option value="ইমেইল">ইমেইল</option><option value="সোশ্যাল মিডিয়া ক্যাপশন">ক্যাপশন</option><option value="ব্লগ পোস্ট">ব্লগ</option><option value="বিজ্ঞাপনের লেখা">বিজ্ঞাপন</option><option value="আরও ভালোভাবে নতুন করে লেখা (rewrite)">Rewrite</option><option value="ব্যাকরণ ঠিক করা">ব্যাকরণ ঠিক</option><option value="সারসংক্ষেপ">সারসংক্ষেপ</option></select><select id="kxWO"><option value="স্বাভাবিক">স্বাভাবিক</option><option value="ফরমাল">ফরমাল</option><option value="বন্ধুত্বপূর্ণ">বন্ধুত্বপূর্ণ</option><option value="প্রভাবশালী">প্রভাবশালী</option></select></div>
+<div class="row"><select id="kxWL"><option value="বাংলা">বাংলা</option><option value="English">English</option></select></div>
+<textarea id="kxWI" rows="4" placeholder="বিষয় বা আপনার লেখা দিন" style="width:100%;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px;font-size:16px;box-sizing:border-box"></textarea>
+<div class="row"><button class="sm" id="kxWG">✨ লিখুন</button><button class="sm" id="kxWC">📋 কপি</button></div><div class="note" id="kxWO2" style="white-space:pre-wrap;display:none"></div></div>
+<div class="blk" id="kx_char"><div class="row"><select id="kxCP"><option value="একজন বুদ্ধিমান শিক্ষক">👨‍🏫 শিক্ষক</option><option value="একজন মজার বন্ধু">😄 বন্ধু</option><option value="একজন ইতিহাসের রাজা">👑 রাজা</option><option value="একজন ডিটেকটিভ">🕵️ ডিটেকটিভ</option><option value="একজন ক্যারিয়ার কোচ">💼 কোচ</option><option value="custom">✏️ নিজের ক্যারেক্টার</option></select></div>
+<div class="row" id="kxCCR" style="display:none"><input id="kxCC" placeholder="ক্যারেক্টারের বর্ণনা লিখুন"></div>
+<div id="kxHL" style="display:flex;flex-direction:column;gap:6px;min-height:100px"></div>
+<div class="row"><input id="kxHI" placeholder="ক্যারেক্টারের সাথে কথা বলুন…"><button class="send" id="kxHS">➤</button><button class="sm" id="kxHR">↺</button></div></div>
+<div class="blk" id="kx_speak"><div class="note">ইংরেজি উচ্চারণ প্র্যাকটিস: বাক্য শুনুন, মাইকে বলুন, স্কোর দেখুন।</div>
+<div class="row"><select id="kxSP"></select><button class="sm" id="kxSN">⏭</button></div>
+<div class="li"><b id="kxST" style="font-size:18px;color:var(--tx)"></b></div>
+<div class="row"><button class="sm" id="kxSL">🔊 শুনুন</button><button class="sm" id="kxSM">🎤 বলুন</button></div><div class="note" id="kxSR" style="display:none"></div></div>
+<div class="blk" id="kx_keys"><div class="note">লিখতে লিখতে পরের শব্দের সাজেশন আসবে। আপনার লেখা থেকে ডিভাইসেই শেখে।</div>
+<textarea id="kxKI" rows="4" placeholder="এখানে লিখুন…" style="width:100%;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px;font-size:16px;box-sizing:border-box"></textarea>
+<div class="row" id="kxKS" style="flex-wrap:wrap"></div><div class="row"><button class="sm" id="kxKA">🤖 AI দিয়ে বাক্য শেষ করুন</button><button class="sm" id="kxKC">📋 কপি</button></div></div>
+<div class="blk" id="kx_mind"><div class="row"><input id="kxMI" placeholder="লিংক, আইডিয়া বা নোট সেভ করুন"><button class="send" id="kxMA">+</button></div>
+<div class="row"><input id="kxMQ" placeholder="🔎 সার্চ বা ট্যাগ"></div><div id="kxML"></div></div>
+</div></div>
 <div class="pane" id="more"><div class="pad">
 <div id="aiBox" style="display:none"><h3>AI সেটিংস</h3><div class="note" id="aiSt"></div>
 <div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google)</option><option value="claude">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option></select></div>
@@ -1627,7 +1670,7 @@ var c=cv.getContext('2d'),b=bg.getContext('2d'),W=cv.width,H=cv.height,BW=bg.wid
 var imgs=[],loaded=0;
 SRC.forEach(function(s,i){var m=new Image();m.onload=function(){if(++loaded===SRC.length)start();};m.src='data:image/jpeg;base64,'+s;imgs[i]=m;});
 var cur=0,prev=0,fade=1,fadeMs=140,fadeStart=0,queue=[],qUntil=0,last=null,nextIdle=0;
-var talkSet=[1,2,0,4,1,2,3,1];
+var talkSet=[1,2,0,1,2,0,4,1],blinkUntil=0,nextBlink=2000;
 var CL={
  smile:[[5,200],[6,200],[7,200],[8,1500],[0,300]],
  wink:[[9,200],[10,200],[11,200],[12,280],[13,220],[14,300],[0,250]],
@@ -1644,6 +1687,8 @@ function tick(t){
    if(m==='happy')queue=CL.happy.slice();
    else if(m==='concern')queue=CL.concern.slice();
    else if(m!=='speak'){show(0,250);nextIdle=t+3500;}}
+  if(!queue.length&&m!=='happy'&&m!=='concern'&&!blinkUntil&&t>=nextBlink){nextBlink=t+3000;blinkUntil=t+170;show(3,40);qUntil=Math.max(qUntil,blinkUntil);}
+  else if(blinkUntil&&t>=blinkUntil){blinkUntil=0;if(m!=='speak')show(0,70);}
   if(queue.length&&t>=qUntil){var s=queue.shift();show(s[0],120);qUntil=t+s[1];}
   else if(!queue.length){
    if(m==='speak'){if(t>=qUntil){show(talkSet[Math.random()*talkSet.length|0],80);qUntil=t+110+Math.random()*90;}}
@@ -2193,5 +2238,92 @@ window.KairaStudio = { command, share, addFile: addOut, parseCmd, note };
 sync(); renderOut(); renderPre(); setMode('v');
 })();
 
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),AI=()=>window.KairaAI;
+const S={get(k,d){try{const v=localStorage.getItem('kx_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kx_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function note(t){$('kxNote').textContent=t||'';$('kxNote').style.display=t?'block':'none'}
+async function ask(p){if(!AI()||!AI().has()){note('আগে More ট্যাবে AI সেটিংসে Gemini / ChatGPT / Claude এর key দিন।');throw new Error('noai')}note('⏳ ভাবছি…');try{const r=await AI().ask(p);note('');return String(r||'')}catch(e){note('AI সংযোগে সমস্যা: '+(e.message||e));throw e}}
+function bub(box,t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$(box).appendChild(d);d.scrollIntoView({block:'end'});return d}
+/* tabs */
+const tb=document.querySelector('.tabs'),b=document.createElement('button');b.dataset.p='apps';b.textContent='AI Apps';tb.insertBefore(b,tb.querySelector('[data-p=more]'));
+b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='apps'))};
+function setMode(m){document.querySelectorAll('#apps .blk').forEach(x=>x.classList.toggle('on',x.id==='kx_'+m));document.querySelectorAll('#kxSeg button,#kxSeg2 button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));note('')}
+document.querySelectorAll('#kxSeg button,#kxSeg2 button').forEach(x=>x.onclick=()=>setMode(x.dataset.m));
+if(!document.getElementById('kxCss')){const s=document.createElement('style');s.id='kxCss';s.textContent='#apps .blk{display:none}#apps .blk.on{display:block}#apps .seg button{font-size:13px}.kxch{background:var(--card);border:1px solid var(--bd);color:var(--ac);border-radius:14px;padding:6px 12px;font-size:14px}.ok{color:#5fd68a}.bad{color:#e66}';document.head.appendChild(s)}
+/* Chat (AI chatbot / Gemini / ChatGPT / Claude via configured provider) */
+let ch=[];
+async function chatGo(){const v=$('kxCI').value.trim();if(!v)return;$('kxCI').value='';bub('kxCL',v,'u');ch.push('User: '+v);try{const r=await ask('আগের কথোপকথন:\n'+ch.slice(-8).join('\n')+'\n\nবন্ধুত্বপূর্ণভাবে সরাসরি উত্তর দাও।');ch.push('AI: '+r);bub('kxCL',r,'a')}catch(e){}}
+$('kxCS').onclick=chatGo;$('kxCI').onkeydown=e=>{if(e.key==='Enter')chatGo()};
+/* Writer */
+$('kxWG').onclick=async()=>{const v=$('kxWI').value.trim();if(!v)return;try{const r=await ask('কাজ: '+$('kxWT').value+'। টোন: '+$('kxWO').value+'। ভাষা: '+$('kxWL').value+'। শুধু ফলাফল লেখাটি দাও, ব্যাখ্যা নয়।\n\nইনপুট:\n'+v);const o=$('kxWO2');o.style.display='block';o.textContent=r}catch(e){}};
+$('kxWC').onclick=()=>{const t=$('kxWO2').textContent;if(t)navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>note('✓ কপি হয়েছে'))};
+/* Character */
+let hist=[];
+$('kxCP').onchange=()=>{$('kxCCR').style.display=$('kxCP').value==='custom'?'flex':'none';hist=[];$('kxHL').innerHTML=''};
+$('kxHR').onclick=()=>{hist=[];$('kxHL').innerHTML=''};
+async function charGo(){const v=$('kxHI').value.trim();if(!v)return;const p=$('kxCP').value==='custom'?($('kxCC').value.trim()||'একটি মজার ক্যারেক্টার'):$('kxCP').value;$('kxHI').value='';bub('kxHL',v,'u');hist.push('User: '+v);try{const r=await ask('তুমি '+p+' হিসেবে রোলপ্লে করছ। সবসময় এই ক্যারেক্টারে থাকো, ছোট ও জীবন্ত উত্তর দাও।\n\n'+hist.slice(-10).join('\n'));hist.push('Character: '+r);bub('kxHL',r,'a')}catch(e){}}
+$('kxHS').onclick=charGo;$('kxHI').onkeydown=e=>{if(e.key==='Enter')charGo()};
+/* Speak (ELSA-style) */
+const SEN=['Hello, how are you today?','I would like a cup of coffee, please.','The weather is beautiful this morning.','Could you help me find the station?','Thank you very much for your help.','I am learning English every day.','She sells seashells by the seashore.','What time does the meeting start?'];
+$('kxSP').innerHTML=SEN.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('');
+const cur=()=>SEN[+$('kxSP').value];const showS=()=>{$('kxST').textContent=cur();$('kxSR').style.display='none'};$('kxSP').onchange=showS;$('kxSN').onclick=()=>{$('kxSP').value=(+$('kxSP').value+1)%SEN.length;showS()};showS();
+$('kxSL').onclick=()=>{if(!window.speechSynthesis)return note('এই ব্রাউজারে ভয়েস নেই');const u=new SpeechSynthesisUtterance(cur());u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
+const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,'').split(/\s+/).filter(Boolean);
+$('kxSM').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return note('এই ব্রাউজারে স্পিচ রিকগনিশন নেই, Chrome ব্যবহার করুন');const r=new SR();r.lang='en-US';r.interimResults=false;note('🎤 শুনছি… ইংরেজিতে বলুন');
+r.onresult=e=>{const heard=norm(e.results[0][0].transcript),tgt=norm(cur());let hit=0;const html=tgt.map(w=>{const ok=heard.includes(w);if(ok)hit++;return '<span class="'+(ok?'ok':'bad')+'">'+esc(w)+'</span>'}).join(' ');const sc=Math.round(hit/tgt.length*100);const o=$('kxSR');o.style.display='block';o.innerHTML='<b>স্কোর: '+sc+'%</b> '+(sc>=85?'🌟 দারুণ!':sc>=60?'👍 ভালো, আবার চেষ্টা করুন':'💪 আবার শুনে বলুন')+'<br>'+html+'<br><small>আপনি বলেছেন: '+esc(heard.join(' '))+'</small>';note('')};
+r.onerror=e=>note('মাইক সমস্যা: '+e.error);r.onend=()=>{};try{r.start()}catch(e){}};
+/* Keys (SwiftKey-style) */
+let bg=S.get('bg',{});const base='i am you are how are what is thank you very much good morning please help me do not can you will be have been going to want to need to'.split(' ');
+base.forEach((w,i)=>{if(i)bg[base[i-1]]=bg[base[i-1]]||{},bg[base[i-1]][w]=(bg[base[i-1]][w]||0)+1});
+function learn(t){const w=t.toLowerCase().split(/\s+/).filter(Boolean);for(let i=1;i<w.length;i++){(bg[w[i-1]]=bg[w[i-1]]||{})[w[i]]=((bg[w[i-1]]||{})[w[i]]||0)+1}S.set('bg',bg)}
+function sug(){const t=$('kxKI').value,w=t.trim().split(/\s+/),end=/\s$/.test(t);let last=(w[w.length-1]||'').toLowerCase(),prev=(w[w.length-2]||'').toLowerCase(),list=[];
+if(end){list=Object.entries(bg[last]||{})}else{const m=bg[prev]||{};list=Object.entries(m).filter(([k])=>k.startsWith(last))}
+list=list.sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);$('kxKS').innerHTML=list.map(x=>'<button class="kxch">'+esc(x)+'</button>').join('')||'<span class="note">সাজেশন নেই</span>';
+$('kxKS').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const v=$('kxKI').value;$('kxKI').value=(end?v:v.replace(/\S*$/,''))+bt.textContent+' ';$('kxKI').focus();sug()})}
+$('kxKI').oninput=sug;$('kxKI').onblur=()=>learn($('kxKI').value);sug();
+$('kxKA').onclick=async()=>{const v=$('kxKI').value.trim();if(!v)return;try{const r=await ask('এই লেখাটি স্বাভাবিকভাবে শেষ করো। শুধু বাকি অংশ দাও, একই ভাষায়:\n'+v);$('kxKI').value=v+' '+r.trim();sug()}catch(e){}};
+$('kxKC').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('kxKI').value).then(()=>note('✓ কপি হয়েছে'))};
+/* Mind (MyMind-style) */
+function mind(){const q=$('kxMQ').value.toLowerCase(),a=S.get('mind',[]).filter(x=>!q||(x.t+' '+x.g.join(' ')).toLowerCase().includes(q));
+$('kxML').innerHTML=a.map(x=>'<div class="li" style="align-items:flex-start"><span style="flex:1;word-break:break-word">'+(/^https?:\/\//.test(x.t)?'<a href="'+esc(x.t)+'" target="_blank" rel="noopener" style="color:var(--ac)">'+esc(x.t)+'</a>':esc(x.t))+'<br><small style="color:var(--mu)">'+x.g.map(g=>'#'+esc(g)).join(' ')+'</small></span><button data-i="'+x.id+'">✕</button></div>').join('')||'<div class="em">কিছু সেভ করা নেই</div>';
+$('kxML').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{S.set('mind',S.get('mind',[]).filter(x=>String(x.id)!==bt.dataset.i));mind()})}
+$('kxMA').onclick=async()=>{const t=$('kxMI').value.trim();if(!t)return;$('kxMI').value='';let g=[];if(AI()&&AI().has()){try{const r=await AI().ask('নিচের লেখার জন্য ২-৩টি ছোট ট্যাগ দাও, শুধু কমা দিয়ে আলাদা, # ছাড়া:\n'+t);g=String(r).split(/[,\n،]/).map(s=>s.replace(/[#*]/g,'').trim()).filter(s=>s&&s.length<24).slice(0,3)}catch(e){}}
+const a=S.get('mind',[]);a.unshift({id:Date.now(),t,g});S.set('mind',a);mind()};
+$('kxMQ').oninput=mind;mind();
+})();
+</script>
+<div id="kfp"></div><div id="ksub"><span id="ksT"></span><div id="ksA"></div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id),B=document.body;
+const ico={talk:'💬',biz:'💼',ppl:'👥',tasks:'✅',mem:'🧠',nts:'📝',docs:'📄',studio:'🎬',apps:'✨',more:'⚙️',adm:'🛡️'};
+const panel=$('kfp'),tabs=document.querySelector('.tabs');
+tabs.querySelectorAll('button').forEach(b=>{const e=ico[b.dataset.p];if(e&&!b.dataset.k){b.dataset.k=1;b.textContent=e+' '+b.textContent}b.addEventListener('click',()=>B.classList.remove('kmenu'))});
+panel.appendChild($('greet'));panel.appendChild($('st'));panel.appendChild(tabs);
+const hd=document.querySelector('header>div'),fb=document.createElement('button');fb.className='sm';fb.id='kfB';fb.textContent='🎛 ফিল্টার';hd.insertBefore(fb,hd.firstChild);
+fb.onclick=e=>{e.stopPropagation();B.classList.toggle('kmenu')};
+document.addEventListener('click',e=>{if(B.classList.contains('kmenu')&&!panel.contains(e.target)&&e.target!==fb)B.classList.remove('kmenu')});
+/* typed subtitle for Kaira, floating text for the user */
+const log=$('log'),sub=$('ksub'),T=$('ksT'),A=$('ksA');
+const seg=t=>window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(t),x=>x.segment):Array.from(t);
+let tgt=[],n=0,run=0,curEl=null,hideT,lastU=null,ready=false;setTimeout(()=>ready=true,1500);
+function loop(){if(n<tgt.length){n++;T.textContent=tgt.slice(0,n).join('');sub.scrollTop=sub.scrollHeight;setTimeout(loop,30)}else{run=0;sub.classList.remove('typing');clearTimeout(hideT);hideT=setTimeout(()=>sub.classList.remove('on'),9000)}}
+function upd(el){const t=(el.firstChild&&el.firstChild.nodeType===3?el.textContent:el.textContent).trim();if(!t)return;
+ if(el!==curEl){curEl=el;n=0;T.textContent=''}tgt=seg(t);if(n>tgt.length)n=0;
+ A.innerHTML='';el.querySelectorAll('.act').forEach(a=>A.appendChild(a.cloneNode(true)));
+ sub.classList.add('on','typing');clearTimeout(hideT);if(!run){run=1;loop()}}
+function fl(t){const d=document.createElement('div');d.className='kfl';d.textContent=t.slice(0,140);document.body.appendChild(d);setTimeout(()=>d.remove(),4700)}
+new MutationObserver(()=>{if(!ready)return;const ms=log.querySelectorAll(':scope > .m'),el=ms[ms.length-1];if(!el)return;
+ if(el.classList.contains('u')){if(el!==lastU){lastU=el;const t=el.textContent.trim();if(t)fl(t)}}else if(el.classList.contains('a'))upd(el)}).observe(log,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script>
+(function(){const adm=document.querySelector('#adm .pad'),ai=document.getElementById('aiBox'),out=document.getElementById('lgo2');
+if(!adm||!ai||document.getElementById('admHd'))return;
+const h=document.createElement('h3');h.id='admHd';h.textContent='🛡️ অ্যাডমিন প্যানেল (সব অ্যাডমিন কাজ শুধু এখানে)';adm.insertBefore(h,adm.firstChild);
+adm.insertBefore(ai,out);})();
 </script>
 </body></html>
