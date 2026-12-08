@@ -508,19 +508,29 @@ async function cloudListen() {
   rec = handle; $('mic').classList.add('on'); mood('listen', L('শুনছি', 'Listening'));
   try {
     if (!cloudCtx || cloudCtx.state === 'closed') cloudCtx = new AC();
-    if (cloudCtx.state !== 'running') await cloudCtx.resume();
+    try { cloudCtx.resume().catch(() => {}); } catch (e) {}
     cloudStreamObj = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
-  } catch (e) { if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic(); return false; }
-  try { if (cloudCtx.state !== 'running') await cloudCtx.resume(); } catch (e) {}
+  } catch (e) {
+    if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic(); mood('', L('শান্ত', 'Calm'));
+    const nm = e && e.name;
+    if (nm === 'NotAllowedError' || nm === 'SecurityError') { convo = false; setStatus(L('🎤 মাইকের অনুমতি বন্ধ। iPhone: Settings → Safari → Microphone → Allow। হোম-স্ক্রিন অ্যাপ হলে অ্যাপ খুলে "Allow" চাপুন।', 'Microphone is blocked. Allow it in the browser or site settings.')); return true; }
+    if (nm === 'NotFoundError') { convo = false; setStatus(L('🎤 মাইক্রোফোন পাওয়া যায়নি।', 'No microphone found.')); return true; }
+    if (nm === 'NotReadableError' || nm === 'AbortError') { convo = false; setStatus(L('🎤 মাইক এখন অন্য কিছু ব্যবহার করছে (কল, ভয়েস মেমো, ক্যামেরা)। সেটা বন্ধ করে আবার চাপুন।', 'The microphone is busy in another app.')); return true; }
+    return false;
+  }
+  try { if (cloudCtx.state !== 'running') await Promise.race([cloudCtx.resume(), new Promise(ok => setTimeout(ok, 1500))]); } catch (e) {}
   if (handle.aborted) { closeCloudMic(); return true; }
   const ctx = cloudCtx, src = ctx.createMediaStreamSource(cloudStreamObj), node = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain();
   mute.gain.value = 0; src.connect(node); node.connect(mute); mute.connect(ctx.destination); cloudNode = node;
   const chunks = []; let spoke = false, lastVoice = 0, floor = 0; const t0 = Date.now();
+  let noAudio = false, gotAudio = false;
   const got = await new Promise(done => {
     let over = false;
-    const finish = take => { if (over) return; over = true; done(take); };
+    const finish = take => { if (over) return; over = true; clearTimeout(wd); done(take); };
     handle.fin = finish;
+    const wd = setTimeout(() => { if (!gotAudio) { noAudio = true; finish(false); } }, 3000);
     node.onaudioprocess = e => {
+      gotAudio = true;
       const d = new Float32Array(e.inputBuffer.getChannelData(0));
       let s = 0; for (let i = 0; i < d.length; i++) s += d[i] * d[i];
       const rms = Math.sqrt(s / d.length), now = Date.now();
@@ -536,7 +546,7 @@ async function cloudListen() {
   closeCloudMic();
   if (rec === handle) rec = null; $('mic').classList.remove('on');
   if (handle.aborted) return true;
-  if (!got) { convo = false; setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); mood('', L('শান্ত', 'Calm')); return true; }
+  if (!got) { convo = false; setStatus(noAudio ? L('🎤 মাইক চালু হয়নি (অন্য অ্যাপ বা কল মাইক ধরে থাকলে এমন হয়)। একটু পরে আবার চাপুন, না হলে পেজ রিলোড করুন।', 'The microphone did not start. Try again or reload.') : L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); mood('', L('শান্ত', 'Calm')); return true; }
   let total = 0; chunks.forEach(c => total += c.length);
   const all = new Float32Array(total); let off = 0; chunks.forEach(c => { all.set(c, off); off += c.length; });
   setStatus(L('বুঝছি…', 'Understanding…'));
