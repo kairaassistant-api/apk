@@ -176,6 +176,8 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 <div class="note" id="stMn"></div>
 <video id="stVid" controls playsinline style="max-height:34vh"></video>
 <div class="row" style="margin-top:8px"><button class="sm" id="stPrev">▶ গানসহ প্রিভিউ</button></div>
+<div class="lb"><span>সেভ করা স্টাইল (নতুন ভিডিওতে একই এডিট)</span></div>
+<div class="row"><select id="stPre"></select><button class="sm" id="stPreUse">প্রয়োগ</button><button class="sm" id="stPreSave">💾 সেভ</button><button class="sm" id="stPreDef" title="ডিফল্ট">⭐</button><button class="sm" id="stPreDel">✕</button></div>
 <div class="lb"><span>গতি (স্লো মোশন)</span></div>
 <select id="stSpd"><option value="0.25">০.২৫x খুব স্লো</option><option value="0.5">০.৫x স্লো মোশন</option><option value="0.75">০.৭৫x</option><option value="1">১x স্বাভাবিক</option><option value="1.5">১.৫x দ্রুত</option><option value="2">২x ফাস্ট</option></select>
 <div class="lb"><span>আসল ভয়েস (কাস্টমার/ভিডিওর শব্দ)</span><b id="stVolL"></b></div><input type="range" id="stVol" min="0" max="100" step="5">
@@ -186,11 +188,12 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 <div class="row"><input id="stCf" type="number" inputmode="decimal" placeholder="কত সেকেন্ড থেকে (ঐচ্ছিক)"><input id="stCt" type="number" inputmode="decimal" placeholder="কত সেকেন্ড পর্যন্ত"></div>
 <div class="lb"><span>কাট (সেকেন্ড) ও ফিল্টার</span></div>
 <div class="row"><input id="stA" type="number" inputmode="decimal" placeholder="শুরু"><input id="stB" type="number" inputmode="decimal" placeholder="শেষ"></div>
-<select id="stFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড রঙ</option><option value="cine">সিনেমাটিক</option><option value="drama">ড্রামাটিক</option><option value="soft">সফট</option></select>
+<select id="stFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড রঙ</option><option value="cine">সিনেমাটিক</option><option value="drama">ড্রামাটিক</option><option value="soft">সফট</option><option value="reel">রিল (গরম + ভিভিড)</option></select>
 <div class="lb"><span>প্রফেশনাল কোয়ালিটি</span></div>
 <select id="stQ"><option value="1080">HD ১০৮০p (সেরা, প্রস্তাবিত)</option><option value="720">HD ৭২০p (ছোট ফাইল)</option><option value="orig">মূল রেজোলিউশন (৪K পর্যন্ত)</option></select>
 <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="stPro" style="flex:none;width:20px;height:20px;padding:0"> প্রফেশনাল লুক: অটো কালার, ফেড ইন/আউট</label>
 <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="stClean" style="flex:none;width:20px;height:20px;padding:0"> ভয়েস পরিষ্কার: ব্যাকগ্রাউন্ড শব্দ কমানো, কথা স্পষ্ট ও সমান জোরে</label>
+<label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="stLeak" style="flex:none;width:20px;height:20px;padding:0"> লাইট-লিক ফ্লেয়ার: ফিল্মি লাল/হলুদ আলোর ঝলক (ভিডিও তৈরির সময় যোগ হয়)</label>
 <button class="big" id="stExp">🎬 ভিডিও তৈরি করুন</button>
 <div id="stPW" style="display:none"><div class="prog"><i id="stPB"></i></div><div class="note" id="stPT"></div></div>
 <div id="stOut"></div>
@@ -203,7 +206,7 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 <div class="lb"><span>উজ্জ্বলতা</span></div><input type="range" id="pB" min="-100" max="100" value="0">
 <div class="lb"><span>কনট্রাস্ট</span></div><input type="range" id="pC" min="-100" max="100" value="0">
 <div class="lb"><span>রঙের গাঢ়তা</span></div><input type="range" id="pS" min="-100" max="100" value="0">
-<div class="row"><select id="pFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড</option><option value="cine">সিনেমাটিক</option><option value="drama">ড্রামাটিক</option><option value="soft">সফট</option></select><select id="pCrop"><option value="orig">মূল মাপ</option><option value="1:1">স্কোয়ার ১:১</option><option value="4:5">৪:৫</option><option value="16:9">১৬:৯</option><option value="9:16">৯:১৬ রিলস</option></select></div>
+<div class="row"><select id="pFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড</option><option value="cine">সিনেমাটিক</option><option value="drama">ড্রামাটিক</option><option value="soft">সফট</option><option value="reel">রিল (গরম + ভিভিড)</option></select><select id="pCrop"><option value="orig">মূল মাপ</option><option value="1:1">স্কোয়ার ১:১</option><option value="4:5">৪:৫</option><option value="16:9">১৬:৯</option><option value="9:16">৯:১৬ রিলস</option></select></div>
 <div class="row"><input id="pTx" placeholder="ছবিতে লেখা"><select id="pPos" style="flex:none;width:96px"><option value="bottom">নিচে</option><option value="middle">মাঝে</option><option value="top">উপরে</option></select></div>
 <button class="big" id="pExp">💾 ছবি তৈরি করুন</button>
 </div>
@@ -1660,12 +1663,12 @@ const bnd = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫�
 const NOMUS = /(?:গান|মিউজিক|music|song).*(?:বাদ|সরাও|সরিয়ে|মুছ|বন্ধ|remove|off)|(?:বাদ|সরাও|মুছ|remove).*(?:গান|মিউজিক|music|song)/i;
 const RESET = /(?:সব|সবকিছু|এডিট)\s*(?:রিসেট|মুছ|বাদ)|রিসেট\s*কর|\breset\b|নতুন\s*করে\s*শুরু/i;
 function parseCmd(raw) {
-  let t = bnd(raw).trim(); const acts = []; let capTxt = null, capPos = null;
+  let t = bnd(raw).trim(); const T0 = t, LO0 = t.toLowerCase(); const acts = []; let capTxt = null, capPos = null;
   const KW = '(?:লেখা|লেখো|লিখো|টেক্সট|ক্যাপশন|কথা(?=\\s*(?:যোগ|অ্যাড|এড|বসাও|লিখ|:))|text|caption|title)';
   const VB = '(?:\\s*(?:যোগ\\s*কর(?:ো|ুন)?|যোগ\\s*দাও|অ্যাড\\s*কর(?:ো|ুন)?|এড\\s*কর(?:ো|ুন)?|বসাও|দাও|add))?';
   let m = t.match(new RegExp(KW + VB + '\\s*[:：-]?\\s*["“‘\']?([^"”’\'\\n,।]+)', 'i'));
   if (m) {
-    let c = m[1].split(/\s+(?:তারপর|এরপর|এর পর|then|and then|ভিডিও\s*(?:তৈরি|বানাও|এক্সপোর্ট)|তৈরি\s*কর|বানিয়ে\s*দাও|বানাও|এক্সপোর্ট|export|সেভ\s*কর|পাঠাও|পাঠিয়ে)/i)[0];
+    let c = m[1].split(/\s+(?:এই\s*স্টাইল|সেভ\s*কর|স্টাইল|save\s*(?:this|style)|তারপর|এরপর|এর পর|then|and then|ভিডিও\s*(?:তৈরি|বানাও|এক্সপোর্ট)|তৈরি\s*কর|বানিয়ে\s*দাও|বানাও|এক্সপোর্ট|export|সেভ\s*কর|পাঠাও|পাঠিয়ে)/i)[0];
     const whole = c;
     c = c.replace(/\s*(?:লিখে\s*দাও|লিখো|লেখো|যোগ\s*কর(?:ো|ুন)?|অ্যাড\s*কর(?:ো|ুন)?|দাও|বসাও)\s*$/i, '').trim();
     const pm = c.match(/\s+(উপরে|নিচে|মাঝে|মাঝখানে|top|bottom|middle)\s*$/i);
@@ -1679,6 +1682,16 @@ function parseCmd(raw) {
   else if (/স্লো|slow|ধীর/.test(lo)) acts.push({ k: 'speed', v: 0.5 });
   else if (/ফাস্ট|fast|দ্রুত|টাইমল্যাপস|timelapse/.test(lo)) acts.push({ k: 'speed', v: 2 });
   else if (/নরমাল|স্বাভাবিক|normal speed/.test(lo)) acts.push({ k: 'speed', v: 1 });
+  if (/(?:স্টাইল|style|প্রিসেট|preset)/i.test(LO0)) {
+    const cutN = x => x.split(/\s+(?:তারপর|এরপর|then|and|আর|এবং|ভিডিও|video)/i)[0].trim().slice(0, 40);
+    const nm = re => { const m = T0.match(re); return m ? cutN(m[1]) : ''; };
+    if (/ডিফল্ট|default/i.test(LO0)) acts.push({ k: 'defstyle', v: /বন্ধ|\boff\b|নেই|সরাও/i.test(LO0) ? 'none' : nm(/([^\s,।"]+)\s*(?:স্টাইল|style|প্রিসেট|preset)/i) });
+    else if (/(?:সেভ|save|জমা|রেখে\s*দাও)(?!\s*(?:করা|kora))/i.test(LO0) && !/(?:প্রয়োগ|লাগাও|ব্যবহার|apply|use)/i.test(LO0)) acts.push({ k: 'savestyle', v: nm(/(?:নাম|named|name)\s*[:\-]?\s*["“‘']?([^"”’',।]+)/i) || nm(/["“‘']([^"”’']+)["”’']/) });
+    else if (/(?:মুছ|ডিলিট|delete|remove|বাদ)/i.test(LO0)) acts.push({ k: 'delstyle', v: nm(/([^\s,।"]+)\s*(?:স্টাইল|style|প্রিসেট|preset)/i) });
+    else if (/(?:দেখাও|তালিকা|\blist\b|কী\s*কী|কি\s*কি)/i.test(LO0)) acts.push({ k: 'liststyles' });
+    else acts.push({ k: 'usestyle', v: nm(/([^\s,।"]+)\s*(?:স্টাইল|style|প্রিসেট|preset)/i) });
+  }
+  if (/লাইট\s*লিক|light\s*leak|ফ্লেয়ার|flare/i.test(lo)) acts.push({ k: 'leak', v: !/বন্ধ|সরাও|ছাড়া|\boff\b|\bno\b|without/i.test(lo) });
   if (RESET.test(lo)) acts.push({ k: 'reset' });
   if (NOMUS.test(lo)) acts.push({ k: 'nomusic' });
   else if (/(?:গান|মিউজিক|music|song|বিট).*(?:জোরে|বাড়া|বেশি|louder)/.test(lo)) acts.push({ k: 'music', v: 20 });
@@ -1718,12 +1731,12 @@ function parseCmd(raw) {
 }
 /*PARSE_END*/
 
-const S = { vf: null, vurl: '', mf: null, speed: 1, voice: 100, music: 60, duck: true, filter: 'none', cap: '', pos: 'bottom', cf: '', ct: '', a: 0, b: 0, dur: 0, pro: true, clean: true, q: '1080', crop: 'orig' };
+const S = { vf: null, vurl: '', mf: null, speed: 1, voice: 100, music: 60, duck: true, filter: 'none', cap: '', pos: 'bottom', cf: '', ct: '', a: 0, b: 0, dur: 0, pro: true, clean: true, q: '1080', crop: 'orig', leak: false };
 const P = { img: null, b: 0, c: 0, s: 0, filter: 'none', rot: 0, crop: 'orig', text: '', pos: 'bottom' };
 const outbox = []; let busy = false, mode = 'v', pa = null;
 const msg = t => { $('stMsg').textContent = t || ''; };
 const flash = id => { const e = $(id); if (!e) return; e.classList.remove('pulse'); void e.offsetWidth; e.classList.add('pulse'); };
-const FIL = { none: 'none', bw: 'grayscale(1)', warm: 'sepia(.45) saturate(1.2)', cool: 'hue-rotate(-12deg) saturate(1.1) brightness(1.03)', vivid: 'saturate(1.5) contrast(1.08)', cine: 'contrast(1.15) saturate(.85) sepia(.15)', drama: 'contrast(1.3) saturate(1.2) brightness(.95)', soft: 'brightness(1.08) contrast(.92) saturate(1.05)' };
+const FIL = { none: 'none', bw: 'grayscale(1)', warm: 'sepia(.45) saturate(1.2)', cool: 'hue-rotate(-12deg) saturate(1.1) brightness(1.03)', vivid: 'saturate(1.5) contrast(1.08)', cine: 'contrast(1.15) saturate(.85) sepia(.15)', drama: 'contrast(1.3) saturate(1.2) brightness(.95)', soft: 'brightness(1.08) contrast(.92) saturate(1.05)', reel: 'saturate(1.35) contrast(1.15) sepia(.12) brightness(1.02)' };
 const canFilter = (() => { try { return 'filter' in CanvasRenderingContext2D.prototype; } catch (e) { return false; } })();
 const ts = () => new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
 const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -1741,7 +1754,7 @@ const openTab = () => { const b = document.querySelector('.tabs button[data-p="s
 function sync() {
   $('stSpd').value = String(S.speed); $('stVol').value = S.voice; $('stMus').value = S.music; $('stDuck').checked = S.duck;
   $('stFil').value = S.filter; $('stCap').value = S.cap; $('stPos').value = S.pos; $('stCf').value = S.cf; $('stCt').value = S.ct;
-  $('stPro').checked = S.pro; $('stClean').checked = S.clean; $('stQ').value = S.q; $('stA').value = S.a || 0; $('stB').value = S.b || 0; $('stVolL').textContent = S.voice + '%'; $('stMusL').textContent = S.music + '%';
+  $('stPro').checked = S.pro; $('stLeak').checked = !!S.leak; $('stClean').checked = S.clean; $('stQ').value = S.q; $('stA').value = S.a || 0; $('stB').value = S.b || 0; $('stVolL').textContent = S.voice + '%'; $('stMusL').textContent = S.music + '%';
   $('stMn').textContent = (S.vf ? '📹 ' + S.vf.name : 'ভিডিও নেই') + (S.mf ? ' · 🎵 ' + S.mf.name : ' · গান নেই');
   $('pFil').value = P.filter; $('pCrop').value = P.crop; $('pTx').value = P.text; $('pPos').value = P.pos;
   $('pB').value = P.b; $('pC').value = P.c; $('pS').value = P.s;
@@ -1750,7 +1763,7 @@ const num = (id, f) => $(id).oninput = () => { f(Number($(id).value)); sync(); }
 $('stSpd').onchange = () => { S.speed = Number($('stSpd').value); $('stVid').playbackRate = S.speed; };
 num('stVol', v => S.voice = v); num('stMus', v => S.music = v);
 $('stDuck').onchange = () => S.duck = $('stDuck').checked;
-$('stPro').onchange = () => S.pro = $('stPro').checked; $('stClean').onchange = () => S.clean = $('stClean').checked; $('stQ').onchange = () => S.q = $('stQ').value;
+$('stPro').onchange = () => S.pro = $('stPro').checked; $('stLeak').onchange = () => S.leak = $('stLeak').checked; $('stClean').onchange = () => S.clean = $('stClean').checked; $('stQ').onchange = () => S.q = $('stQ').value;
 $('stFil').onchange = () => { S.filter = $('stFil').value; $('stVid').style.filter = canFilter ? FIL[S.filter] : 'none'; };
 $('stCap').oninput = () => S.cap = $('stCap').value; $('stPos').onchange = () => S.pos = $('stPos').value;
 $('stCf').oninput = () => S.cf = $('stCf').value; $('stCt').oninput = () => S.ct = $('stCt').value;
@@ -1763,7 +1776,7 @@ $('stVF').onchange = () => {
   if (S.vurl) URL.revokeObjectURL(S.vurl);
   S.vf = f; S.vurl = URL.createObjectURL(f); const v = $('stVid'); v.src = S.vurl;
   v.onloadedmetadata = () => { S.dur = v.duration || 0; S.a = 0; S.b = Math.round(S.dur * 10) / 10; v.playbackRate = S.speed; sync(); };
-  $('stOut').replaceChildren(); sync(); msg('ভিডিও নেওয়া হয়েছে ✓');
+  $('stOut').replaceChildren(); sync(); msg('ভিডিও নেওয়া হয়েছে ✓' + autoStyle());
 };
 $('stMF').onchange = () => { const f = $('stMF').files[0]; if (!f) return; S.mf = f; sync(); msg('গান নেওয়া হয়েছে ✓ (' + f.name + ')'); };
 $('stNoM').onclick = () => { S.mf = null; sync(); };
@@ -1795,6 +1808,16 @@ function drawText(g, w, h, text, pos) {
   lines.forEach((ln, i) => { const y = y0 + i * lh; g.lineWidth = fs * 0.22; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(ln, w / 2, y); g.fillStyle = '#fff'; g.fillText(ln, w / 2, y); });
 }
 
+function drawLeak(g, w, h, t) {
+  const pulse = (per, ph) => { const x = ((t + ph) % per) / per; return Math.pow(Math.max(0, Math.sin(x * Math.PI)), 5); };
+  const a1 = 0.16 + 0.5 * pulse(7, 0), a2 = 0.1 + 0.45 * pulse(9, 3.5), R = Math.max(w, h);
+  g.save(); g.globalCompositeOperation = 'screen';
+  let gr = g.createRadialGradient(w * 0.04, h * (0.3 + 0.1 * Math.sin(t * 0.7)), 0, w * 0.04, h * 0.3, R * 0.6);
+  gr.addColorStop(0, 'rgba(255,90,50,' + a1 + ')'); gr.addColorStop(1, 'rgba(255,90,50,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  gr = g.createRadialGradient(w * 0.96, h * (0.7 + 0.1 * Math.cos(t * 0.6)), 0, w * 0.96, h * 0.7, R * 0.55);
+  gr.addColorStop(0, 'rgba(255,200,70,' + a2 + ')'); gr.addColorStop(1, 'rgba(255,200,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.restore();
+}
 /* ---------- video export ---------- */
 function pickMime() {
   const l = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
@@ -1863,6 +1886,7 @@ async function exportVideo() {
     const frame = () => {
       g.filter = f; g.drawImage(v, sx, sy, sw, sh, 0, 0, W, H); g.filter = 'none';
       const t = (v.currentTime - a) / S.speed;
+      if (S.leak) drawLeak(g, W, H, t);
       if (S.cap && (isNaN(cf) || t >= cf) && (isNaN(ct) || t <= ct)) drawText(g, W, H, S.cap, S.pos);
       an.getByteTimeDomainData(buf); let sm = 0; for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; sm += x * x; }
       const rms = Math.sqrt(sm / buf.length), rem = total - t;
@@ -1916,10 +1940,10 @@ function pix(g, w, h) {
   if (!(P.b || P.c || P.s || P.filter !== 'none')) return;
   const im = g.getImageData(0, 0, w, h), d = im.data, f = P.filter; let s = 1 + P.s / 100, c = 1 + P.c / 100; const br = P.b * 2.55;
   if (f === 'bw') s = 0; if (f === 'vivid') { s *= 1.5; c *= 1.08; }
-  if (f === 'cine') { s *= .85; c *= 1.15; } if (f === 'drama') { s *= 1.2; c *= 1.3; } if (f === 'soft') { c *= .92; s *= 1.05; }
+  if (f === 'cine') { s *= .85; c *= 1.15; } if (f === 'drama') { s *= 1.2; c *= 1.3; } if (f === 'soft') { c *= .92; s *= 1.05; } if (f === 'reel') { s *= 1.35; c *= 1.15; }
   for (let i = 0; i < d.length; i += 4) {
     let r = d[i], gg = d[i + 1], b = d[i + 2];
-    if (f === 'warm') { r = r * 1.06 + 8; b = b * 0.9; } else if (f === 'cool') { r *= 0.94; b = b * 1.08 + 6; }
+    if (f === 'warm') { r = r * 1.06 + 8; b = b * 0.9; } else if (f === 'cool') { r *= 0.94; b = b * 1.08 + 6; } else if (f === 'reel') { r = r * 1.04 + 4; b *= .96; }
     const y = .299 * r + .587 * gg + .114 * b; r = y + (r - y) * s; gg = y + (gg - y) * s; b = y + (b - y) * s;
     d[i] = (r - 128) * c + 128 + br; d[i + 1] = (gg - 128) * c + 128 + br; d[i + 2] = (b - 128) * c + 128 + br;
   }
@@ -1978,6 +2002,59 @@ $('stAF').onchange = () => { [...$('stAF').files].forEach(addOut); $('stAF').val
 $('stShare').onclick = () => share(outbox.filter(o => o.sel).map(o => o.file));
 $('stClr').onclick = () => { outbox.length = 0; renderOut(); };
 
+/* ---------- saved styles (presets) ---------- */
+const PK = 'kaira_studio_presets', PL = 'kaira_studio_preset_last';
+const BUILTIN = { 'রিল স্টাইল': { speed: 1, voice: 100, music: 60, duck: true, filter: 'reel', cap: '', pos: 'bottom', pro: true, clean: true, q: '1080', crop: '9:16', leak: true } };
+const loadPre = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(PK) || '{}') || {}; } catch (e) {} return Object.assign({}, BUILTIN, o); };
+const DK = 'kaira_studio_default';
+const getDef = () => { let d = null; try { d = localStorage.getItem(DK); } catch (e) {} if (d === 'none') return ''; return d || 'রিল স্টাইল'; };
+function setDef(name) {
+  if (name === 'none') { try { localStorage.setItem(DK, 'none'); } catch (e) {} renderPre(); return 'ডিফল্ট স্টাইল বন্ধ। নতুন ভিডিওতে নিজে থেকে কিছু লাগবে না'; }
+  const n = findPre(name) || findPre($('stPre').value);
+  if (!n) return 'কোন স্টাইল ডিফল্ট হবে বুঝিনি। আগে স্টাইল সেভ করুন';
+  try { localStorage.setItem(DK, n); } catch (e) {} renderPre(n);
+  return 'এখন থেকে প্রতিটা নতুন ভিডিওতে "' + n + '" স্টাইল নিজে থেকে লাগবে';
+}
+function autoStyle() { const d = getDef(); if (d && loadPre()[d]) return ' · ' + useStyle(d); return ''; }
+const keepPre = o => { try { localStorage.setItem(PK, JSON.stringify(o)); return true; } catch (e) { return false; } };
+const PKEYS = ['speed', 'voice', 'music', 'duck', 'filter', 'cap', 'pos', 'pro', 'clean', 'q', 'crop', 'leak'];
+function renderPre(sel) {
+  const o = loadPre(), names = Object.keys(o);
+  $('stPre').replaceChildren(...(names.length ? names.map(n => el('option', { value: n, textContent: n + (n === getDef() ? ' ⭐' : '') })) : [el('option', { value: '', textContent: 'কোনো স্টাইল সেভ নেই' })]));
+  if (sel && o[sel]) $('stPre').value = sel;
+}
+function findPre(name) {
+  const o = loadPre(), names = Object.keys(o), q = String(name || '').trim().toLowerCase();
+  if (q) { const hit = names.find(n => n.toLowerCase() === q) || names.find(n => n.toLowerCase().includes(q) || q.includes(n.toLowerCase())); if (hit) return hit; }
+  if (!q || /^(?:করা|ওই|ঐ|সেই|এই|আগের|সেভ|oi|ager|saved)$/i.test(q)) { let last = ''; try { last = localStorage.getItem(PL) || ''; } catch (e) {} if (o[last]) return last; if (names.length === 1) return names[0]; }
+  return '';
+}
+function saveStyle(name) {
+  const o = loadPre(); let n = String(name || '').trim().slice(0, 40);
+  if (!n) n = 'স্টাইল ' + (Object.keys(o).length + 1);
+  const p = {}; PKEYS.forEach(k => p[k] = S[k]); o[n] = p;
+  if (!keepPre(o)) return 'স্টাইল সেভ করা গেল না (ব্রাউজারে জায়গা নেই)';
+  try { localStorage.setItem(PL, n); } catch (e) {} renderPre(n);
+  return 'স্টাইল সেভ হয়েছে: ' + n + ' (গতি, ফিল্টার, লেখা, ভলিউম, ক্রপ, কোয়ালিটি)';
+}
+function useStyle(name) {
+  const n = findPre(name), o = loadPre();
+  if (!n) return Object.keys(o).length ? 'এই নামে স্টাইল পাইনি। আছে: ' + Object.keys(o).join(', ') : 'কোনো স্টাইল সেভ করা নেই। আগে এডিট করে "এই স্টাইল সেভ করো নাম ..." বলুন';
+  PKEYS.forEach(k => { if (o[n][k] !== undefined) S[k] = o[n][k]; });
+  try { localStorage.setItem(PL, n); } catch (e) {} renderPre(n); sync();
+  $('stVid').style.filter = canFilter ? FIL[S.filter] : 'none'; $('stVid').playbackRate = S.speed;
+  return 'স্টাইল প্রয়োগ হয়েছে: ' + n;
+}
+function delStyle(name) {
+  const n = findPre(name), o = loadPre(); if (!n) return 'এই নামে স্টাইল পাইনি';
+  if (BUILTIN[n]) return 'এটা বিল্ট-ইন স্টাইল, মুছবে না। নিজে থেকে লাগানো বন্ধ করতে বলুন "ডিফল্ট স্টাইল বন্ধ"';
+  delete o[n]; keepPre(o); renderPre(); return 'স্টাইল মুছেছি: ' + n;
+}
+$('stPreSave').onclick = () => { const n = (prompt('স্টাইলের নাম দিন (যেমন: বিয়ে)') || '').trim(); if (n) msg(saveStyle(n)); };
+$('stPreUse').onclick = () => msg(useStyle($('stPre').value));
+$('stPreDef').onclick = () => msg(setDef($('stPre').value === getDef() ? 'none' : $('stPre').value));
+$('stPreDel').onclick = () => { if ($('stPre').value) msg(delStyle($('stPre').value)); };
+
 /* ---------- commands (voice or text) ---------- */
 const FKEYS = Object.keys(FIL);
 function note(t) { if (t && !busy && $('studio').classList.contains('on')) msg(t); }
@@ -2009,18 +2086,20 @@ function cleanActs(list) {
     else if (k === 'bright' || k === 'contrast') { if ((n = nr(v, -100, 100)) != null) out.push({ k, v: n }); }
     else if (k === 'crop') { if (['1:1', '9:16', '16:9', '4:5', 'orig'].includes(v)) out.push({ k, v }); }
     else if (k === 'trim') { if (Array.isArray(v) && nr(v[0], 0, 36000) != null) out.push({ k, v: [Number(v[0]), nr(v[1], 0, 36000) || 0] }); }
+    else if (k === 'leak') { out.push({ k, v: v !== false && v !== 'false' }); }
     else if (k === 'duck' || k === 'clean') { out.push({ k, v: v !== false && v !== 'false' }); }
     else if (k === 'quality') { if (['720', '1080', 'orig'].includes(String(v))) out.push({ k, v: String(v) }); }
-    else if (['musicpick', 'nomusic', 'pro', 'export', 'share', 'reset', 'rotate'].includes(k)) out.push({ k });
+    else if (k === 'savestyle' || k === 'usestyle' || k === 'delstyle' || k === 'defstyle') out.push({ k, v: typeof v === 'string' ? v.trim().slice(0, 40) : '' });
+    else if (['musicpick', 'nomusic', 'pro', 'export', 'share', 'reset', 'rotate', 'liststyles'].includes(k)) out.push({ k });
   }
   return out;
 }
 function planPrompt(raw) {
-  const st = { mode, hasVideo: !!S.vf, hasMusic: !!S.mf, duration: S.dur ? Math.round(S.dur * 10) / 10 : 0, speed: S.speed, filter: S.filter, voice: S.voice, music: S.music, caption: S.cap, from: S.a, to: S.b };
+  const st = { mode, hasVideo: !!S.vf, hasMusic: !!S.mf, duration: S.dur ? Math.round(S.dur * 10) / 10 : 0, speed: S.speed, filter: S.filter, voice: S.voice, music: S.music, caption: S.cap, from: S.a, to: S.b, savedStyles: Object.keys(loadPre()) };
   return 'You are the command parser of a video and photo editor called Kaira Studio. The user speaks or types Bengali, Banglish or English, often with spelling mistakes. Convert the command into JSON only. No other text, no markdown.\n' +
     'Format: {"mode":"v" or "p" or null,"acts":[{"k":"...","v":...}],"reply":"one short Bengali sentence, only when nothing can be done"}\n' +
     'Actions (k then v):\n' +
-    'speed (number 0.25 to 4; slow motion 0.5, very slow 0.25, fast 2, normal 1) | cap (caption text, copy the user words exactly) | pos (top, middle or bottom) | captime ([fromSec,toSec] when the caption should show) | filter (none, bw, warm, cool, vivid, cine, drama, soft) | voice (0 to 100, loudness of the original video sound, 0 mutes it) | music (relative change -50 to 50) | musicvol (0 to 150 absolute) | musicpick (user wants a song added, no v) | nomusic (remove the song, no v) | duck (true or false, lower the song while someone talks) | clean (true or false, clean the voice) | trim ([startSec,endSec] absolute seconds, use the duration) | crop (1:1, 9:16, 16:9, 4:5, orig) | bright (relative -100 to 100, photo) | contrast (relative -100 to 100, photo) | rotate (photo) | pro (professional HD look) | quality (720, 1080, orig) | reset | export (create the final video or photo) | share (send it).\n' +
+    'speed (number 0.25 to 4; slow motion 0.5, very slow 0.25, fast 2, normal 1) | cap (caption text, copy the user words exactly) | pos (top, middle or bottom) | captime ([fromSec,toSec] when the caption should show) | filter (none, bw, warm, cool, vivid, cine, drama, soft) | voice (0 to 100, loudness of the original video sound, 0 mutes it) | music (relative change -50 to 50) | musicvol (0 to 150 absolute) | musicpick (user wants a song added, no v) | nomusic (remove the song, no v) | duck (true or false, lower the song while someone talks) | clean (true or false, clean the voice) | trim ([startSec,endSec] absolute seconds, use the duration) | crop (1:1, 9:16, 16:9, 4:5, orig) | bright (relative -100 to 100, photo) | contrast (relative -100 to 100, photo) | rotate (photo) | pro (professional HD look) | quality (720, 1080, orig) | reset | leak (true or false, film light-leak flares) | defstyle (v: style name or none; auto-use this style for every new video) | savestyle (v: style name; save the current edit settings as a reusable style) | usestyle (v: style name, empty for the last used; apply a saved style) | liststyles | delstyle (v: name) | export (create the final video or photo) | share (send it).\n' +
     'Rules: only add actions the user asked for. Pick the closest filter for style words (old or vintage = warm, black and white = bw, movie or cinematic = cine, colorful = vivid, smooth or soft = soft, dramatic = drama). If the user says make, create or finish the video, add export. If the user wants a song or music added, use musicpick. Never invent caption text.\n' +
     'Current state: ' + JSON.stringify(st) + '\nUser command: ' + raw;
 }
@@ -2029,9 +2108,11 @@ async function aiPlan(raw) {
   const j = jsonFrom(out); if (!j || !Array.isArray(j.acts)) return null;
   return { acts: cleanActs(j.acts), mode: j.mode === 'v' || j.mode === 'p' ? j.mode : null, reply: typeof j.reply === 'string' ? j.reply.slice(0, 200) : '' };
 }
-const FNAME = { none: 'নেই', bw: 'সাদা-কালো', warm: 'গরম/ভিন্টেজ', cool: 'ঠান্ডা', vivid: 'ভিভিড', cine: 'সিনেমাটিক', drama: 'ড্রামাটিক', soft: 'সফট' };
+const FNAME = { none: 'নেই', bw: 'সাদা-কালো', warm: 'গরম/ভিন্টেজ', cool: 'ঠান্ডা', vivid: 'ভিভিড', cine: 'সিনেমাটিক', drama: 'ড্রামাটিক', soft: 'সফট', reel: 'রিল (গরম + ভিভিড)' };
 function applyActs(acts, hint) {
   if (hint) setMode(hint);
+  const rank = k => (k === 'reset' || k === 'usestyle') ? 0 : k === 'savestyle' ? 2 : 1;
+  acts = acts.map((a, i) => [a, i]).sort((x, y) => rank(x[0].k) - rank(y[0].k) || x[1] - y[1]).map(x => x[0]);
   const out = []; let doExp = false, doShare = false;
   for (const a of acts) {
     if (a.k === 'speed') { S.speed = a.v; out.push(a.v < 1 ? 'স্লো মোশন ' + a.v + 'x' : a.v > 1 ? 'স্পিড ' + a.v + 'x' : 'স্বাভাবিক গতি'); }
@@ -2054,9 +2135,15 @@ function applyActs(acts, hint) {
     else if (a.k === 'quality') { S.q = a.v; out.push('কোয়ালিটি ' + a.v + (a.v === 'orig' ? '' : 'p')); }
     else if (a.k === 'pro') { S.pro = true; S.clean = true; S.q = '1080'; out.push('প্রফেশনাল মোড চালু: HD ১০৮০p, পরিষ্কার ভয়েস, অটো কালার'); }
     else if (a.k === 'reset') {
-      Object.assign(S, { speed: 1, voice: 100, music: 60, duck: true, filter: 'none', cap: '', pos: 'bottom', cf: '', ct: '', a: 0, b: S.dur ? Math.round(S.dur * 10) / 10 : 0, pro: true, clean: true, q: '1080', crop: 'orig', mf: null, mfBuf: null });
+      Object.assign(S, { speed: 1, voice: 100, music: 60, duck: true, filter: 'none', cap: '', pos: 'bottom', cf: '', ct: '', a: 0, b: S.dur ? Math.round(S.dur * 10) / 10 : 0, pro: true, clean: true, q: '1080', crop: 'orig', leak: false, mf: null, mfBuf: null });
       Object.assign(P, { b: 0, c: 0, s: 0, filter: 'none', rot: 0, crop: 'orig', text: '', pos: 'bottom' }); out.push('সব এডিট রিসেট করেছি');
     }
+    else if (a.k === 'leak') { S.leak = a.v; out.push(a.v ? 'লাইট-লিক ফ্লেয়ার চালু' : 'লাইট-লিক বন্ধ'); }
+    else if (a.k === 'defstyle') out.push(setDef(a.v));
+    else if (a.k === 'usestyle') out.push(useStyle(a.v));
+    else if (a.k === 'savestyle') out.push(saveStyle(a.v));
+    else if (a.k === 'delstyle') out.push(delStyle(a.v));
+    else if (a.k === 'liststyles') { const nn = Object.keys(loadPre()); out.push(nn.length ? 'সেভ করা স্টাইল: ' + nn.join(', ') : 'কোনো স্টাইল সেভ করা নেই'); }
     else if (a.k === 'export') doExp = true; else if (a.k === 'share') doShare = true;
   }
   sync(); if (P.img) renderPhoto(); $('stVid').style.filter = canFilter ? FIL[S.filter] : 'none'; $('stVid').playbackRate = S.speed;
@@ -2093,7 +2180,7 @@ $('stCmd').onkeydown = e => { if (e.key === 'Enter') $('stGo').click(); };
 $('stMic').onclick = () => { const m = $('mic'); msg('🎤 শুনছি… এখন বলুন'); if (m) m.click(); };
 
 window.KairaStudio = { command, share, addFile: addOut, parseCmd, note };
-sync(); renderOut(); setMode('v');
+sync(); renderOut(); renderPre(); setMode('v');
 })();
 
 </script>
