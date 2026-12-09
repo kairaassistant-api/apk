@@ -1,54 +1,32 @@
 {
   "name": "Kaira – AI Assistant",
   "short_name": "Kaira",
-  "description": "Kaira is a Bangla-first AI assistant for chat, answers and everyday help.",
+  "description": "Kaira – তোমার AI সহকারী",
   "lang": "bn",
-  "dir": "ltr",
-  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0e2a",
+  "background_color": "#000000",
   "theme_color": "#0a0e2a",
-  "categories": [
-    "productivity",
-    "utilities"
-  ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "screenshot-narrow.png",
-      "sizes": "540x960",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Kaira login"
-    },
-    {
-      "src": "screenshot-wide.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Kaira login (desktop)"
     }
   ]
 }
