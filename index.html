@@ -138,10 +138,6 @@ header{padding-right:64px}
 #vcap{position:absolute;left:6%;right:6%;text-align:center;color:#fff;font-weight:700;font-size:18px;text-shadow:0 1px 6px #000,0 0 3px #000;pointer-events:none;display:none}
 html{-webkit-text-size-adjust:100%}button,select,input{touch-action:manipulation}input,select,textarea{font-size:16px}
 @media(min-width:900px){body{max-width:780px}}
-.avpic{height:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 28px rgba(255,200,80,.55);animation:avp 4s ease-in-out infinite}
-@keyframes avp{50%{transform:translateY(-3px) scale(1.03);box-shadow:0 0 38px rgba(255,200,80,.8)}}
-.listen .avpic{animation-duration:.9s;box-shadow:0 0 34px rgba(110,231,255,.8)}.speak .avpic{animation-duration:.45s}
-svg.av{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none;overflow:hidden!important}
 </style></head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
@@ -150,7 +146,7 @@ svg.av{position:absolute!important;width:1px!important;height:1px!important;opac
 <button id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button class="sm" id="lang">বাংলা</button> <button class="sm" id="av">Auto voice: ON</button> <button class="sm" id="tgl">Wake: ON</button></div><div class="tabs"><button class="on" data-p="talk">Talk</button><button data-p="biz">Business</button><button data-p="ppl">Contacts</button><button data-p="tasks">Tasks</button><button data-p="mem">Memory</button><button data-p="nts">Notes</button><button data-p="docs">Docs</button><button data-p="studio">Studio</button><button data-p="more">More</button><button data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
 
 <div class="pane on" id="talk">
-<div class="stage" id="stage"><img class="avpic" alt="Kaira" src="icon-512.png" decoding="async"><svg class="av" viewBox="0 0 200 250">
+<div class="stage" id="stage"><svg class="av" viewBox="0 0 200 250">
 <defs><radialGradient id="g"><stop offset="0" stop-color="#6ee7ff" stop-opacity=".35"/><stop offset="1" stop-color="#6ee7ff" stop-opacity="0"/></radialGradient></defs>
 <circle class="glow" cx="100" cy="115" r="105" fill="url(#g)"/><circle class="glow" cx="100" cy="115" r="96" fill="none" stroke="#6ee7ff" stroke-width="1.5" opacity=".6"/>
 <circle class="sp" cx="30" cy="190" r="2.5" fill="#6ee7ff"/><circle class="sp" cx="172" cy="170" r="2" fill="#ff9ecb" style="animation-delay:2s"/><circle class="sp" cx="150" cy="200" r="3" fill="#6ee7ff" style="animation-delay:4s"/>
