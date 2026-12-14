@@ -151,6 +151,19 @@ body.kon #ksing{display:block}#ksing.on{background:#ff5d2e;box-shadow:0 0 0 6px 
 #st_c .thumbs img{width:68px;height:68px;object-fit:cover;border-radius:10px;border:2px solid var(--bd)}
 #st_c .thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#e33;color:#fff;font-size:12px;padding:0}
 #cbCv{margin-top:8px}
+#ksing,#kfbtn,#kfbar{display:none!important}
+#kc,#kbg{visibility:hidden}#kaira{background:#2f3a34 url(kaira-poster.jpg) center 16%/cover no-repeat}
+#kv,#kvi{animation:none}
+/* pill input bar */
+.bar{gap:6px;margin:0 10px 10px;width:calc(100% - 20px);padding:8px;border-radius:34px;background:rgba(32,32,34,.92);border:1px solid rgba(255,255,255,.16)}
+.bar #att,.bar #go,.bar #mic,.bar #dct{width:48px;height:48px;border-radius:50%;border:0;flex:none;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff}
+.bar input#tx{background:none;border:0;color:#fff;font-size:17px;min-width:0;padding:8px 6px}
+.bar input#tx::placeholder{color:#a5a5a8}
+.bar #mic,.bar #go{background:#fff;color:#111}
+.bar #mic.on{background:#ff5d2e;color:#fff}
+.bar #rep,.bar #go,.bar.typing #mic{display:none}
+.bar.typing #go{display:flex}
+.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style></head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
@@ -174,7 +187,7 @@ body.kon #ksing{display:block}#ksing.on{background:#ff5d2e;box-shadow:0 0 0 6px 
 <ellipse class="mo" cx="100" cy="147" rx="6" ry="2" fill="#c4545c"/></g></svg><div class="chip" id="mood">Calm</div></div>
 <div id="log"></div>
 <div id="pend" class="pend"></div>
-<div class="bar"><button class="send" id="att" title="ছবি/ভিডিও">📎</button><input type="file" id="fil" accept="image/*,video/*" hidden><input id="tx" autocomplete="off"><button class="send" id="rep" title="আবার শোনান">🔊</button><button class="send" id="go">➤</button><button class="mic" id="mic">🎤</button></div>
+<div class="bar"><button class="send" id="att" title="ছবি/ভিডিও">📎</button><input type="file" id="fil" accept="image/*" hidden><input id="tx" autocomplete="off"><button class="send" id="rep" title="আবার শোনান">🔊</button><button class="send" id="go">➤</button><button class="mic" id="mic">🎤</button></div>
 </div>
 
 <div class="pane" id="biz"><div class="pad">
@@ -208,11 +221,11 @@ body.kon #ksing{display:block}#ksing.on{background:#ff5d2e;box-shadow:0 0 0 6px 
 <div id="dcL"></div></div></div>
 
 <div class="pane" id="studio"><div class="pad">
-<div class="seg" id="stSeg"><button class="on" data-m="v">🎬 ভিডিও</button><button data-m="p">🖼 ছবি</button><button data-m="c">🛍 কম্বো</button><button data-m="o">📤 পাঠান <span id="stCnt"></span></button></div>
+<div class="seg" id="stSeg"><button class="on" data-m="p">🖼 ছবি</button><button data-m="c">🛍 কম্বো</button><button data-m="o">📤 পাঠান <span id="stCnt"></span></button></div>
 <div class="row"><input id="stCmd" placeholder="কমান্ড লিখুন বা 🎤 চেপে বলুন" autocomplete="off"><button class="send" id="stGo">➤</button><button class="send" id="stMic" style="background:var(--ac2);color:#fff">🎤</button></div>
-<div class="note" id="stMsg">নিজের মতো করে বলুন, যেমন: "ভিডিওটা সাদা কালো করো, স্লো মোশন দাও, নিচে লেখো ধন্যবাদ, তারপর ভিডিও বানাও"। গান দিতে আগে 🎵 গান বাছাই করুন, তারপর বলুন "গানটা আস্তে করো"।</div>
+<div class="note" id="stMsg">ছবি বাছাই করে লিখুন, যেমন: "ব্যাকগ্রাউন্ড সাদা করো"। তারপর ➤ চাপুন।</div>
 
-<div class="blk on" id="st_v">
+<div class="blk" id="st_v">
 <div class="row"><button class="sm" id="stPickV">📹 ভিডিও বাছাই</button><button class="sm" id="stPickM">🎵 গান বাছাই</button><button class="sm" id="stNoM">গান বাদ</button></div>
 <input type="file" id="stVF" accept="video/*" hidden><input type="file" id="stMF" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.mov,.mp4" hidden>
 <div class="note" id="stMn"></div>
@@ -258,7 +271,9 @@ body.kon #ksing{display:block}#ksing.on{background:#ff5d2e;box-shadow:0 0 0 6px 
 <div id="stOut"></div>
 </div>
 
-<div class="blk" id="st_p">
+<div class="blk on" id="st_p">
+<div class="row"><input id="imgK" type="password" placeholder="AI ছবি এডিট: OpenAI API key" autocomplete="off"></div>
+<div class="note">key দিলে উপরের বক্সে যা লিখবেন, AI সেভাবে ছবি বদলাবে। key ছাড়া সাধারণ এডিট চলবে।</div>
 <div class="row"><button class="sm" id="pPick">🖼 ছবি বাছাই</button><button class="sm" id="pRot">⟳ ঘোরান</button><button class="sm" id="pReset">রিসেট</button></div>
 <input type="file" id="pF" accept="image/*" hidden>
 <canvas id="stCv" width="0" height="0"></canvas>
@@ -1896,9 +1911,9 @@ img.onload=function(){c.drawImage(img,0,0,W,H);b.drawImage(img,0,0,72,128);
 img.src='data:image/jpeg;base64,'+SRC;
 
 /* ---- সবসময় জীবন্ত: শান্ত ভিডিও সারাক্ষণ চলে, কথা বললে কথার তালে চলা ভিডিও ওপরে ফুটে ওঠে; ভিডিও না চললে canvas ফলব্যাক ---- */
-var VA="",VB="",vOK=false,vS=false,vLast=0,vRate=1,vIdleOn=false;
+var VA="kaira-talk.mp4",VB="kaira-idle.mp4",vOK=true,vS=false,vLast=0,vRate=1,vIdleOn=false;
 function mkv(id,src){var v=document.createElement('video');v.id=id;v.className='kvv';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
- v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='none';v.setAttribute('aria-hidden','true');if(src)v.src=src;
+ v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.poster='kaira-poster.jpg';v.setAttribute('aria-hidden','true');if(src)v.src=src;
  cv.parentNode.insertBefore(v,cv.nextSibling);return v;}
 var vidS=mkv('kv',VA),vidI=mkv('kvi',VB),vid=vidS;
 function vPlay(v,on){var p=v.play();if(p&&p.then)p.then(function(){if(on())v.classList.add('on');}).catch(function(){vOK=false;v.classList.remove('on');});else v.classList.add('on');}
@@ -1959,6 +1974,7 @@ function frame(t){
  if(body.classList.contains('kon')){
   var dt=Math.min(60,t-(lastT||t));lastT=t;
   var m=mode(),now=performance.now(),sing=now<extUntil,talk=m==='speak'||sing;
+  vidTick(m,talk,now,-1);
   if(!blinkT&&t>nextBlink)blinkT=t;
   if(blinkT){var u=(t-blinkT)/230;if(u>=1){blinkT=0;blink=0;nextBlink=t+(Math.random()<.22?300:2200+Math.random()*3300);}else blink=Math.sin(u*Math.PI);}
   var al=(talk&&!sing)?audLevel():-1;
@@ -2082,6 +2098,7 @@ const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Mat
 
 /* ---------- mode switch ---------- */
 function setMode(m) {
+   if (m === 'v') m = 'p';
   mode = m;
   document.querySelectorAll('#stSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   document.querySelectorAll('#studio .blk').forEach(b => b.classList.toggle('on', b.id === 'st_' + m));
@@ -2688,7 +2705,7 @@ $('stMic').onclick = () => { const m = $('mic'); msg('🎤 শুনছি… �
  window.__cbOpen = () => { openTab(); setMode('c'); };
 })();
 window.KairaStudio = { command, share, addFile: addOut, parseCmd, note, combo: () => window.__cbOpen() };
-sync(); renderOut(); renderPre(); setMode('v');
+sync(); renderOut(); renderPre(); setMode('p');
 })();
 
 </script>
@@ -2697,5 +2714,54 @@ sync(); renderOut(); renderPre(); setMode('v');
 b.onclick=function(e){e.stopPropagation();p.classList.toggle('open');};
 p.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('.tabs button'))p.classList.remove('open');});
 document.addEventListener('click',function(){p.classList.remove('open');});})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},k=$('imgK'),busy=false;
+try{k.value=localStorage.getItem('kairaImgKey')||''}catch(e){}
+k.onchange=function(){try{localStorage.setItem('kairaImgKey',k.value.trim())}catch(e){}};
+function on(){return $('st_p').classList.contains('on')&&k.value.trim()&&$('stCmd').value.trim()}
+async function edit(){
+ if(busy)return;var cv=$('stCv'),msg=$('stMsg');
+ if(!cv.width){msg.textContent='আগে ছবি বাছাই করুন।';return}
+ busy=true;msg.textContent='AI ছবি এডিট করছে…';
+ try{
+  var blob=await new Promise(function(r){cv.toBlob(r,'image/png')}),f=new FormData();
+  f.append('model','gpt-image-2.6-flare');f.append('image[]',blob,'photo.png');f.append('prompt',$('stCmd').value.trim());
+  var r=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{Authorization:'Bearer '+k.value.trim()},body:f});
+  var j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
+  var bytes=Uint8Array.from(atob(j.data[0].b64_json),function(c){return c.charCodeAt(0)});
+  var file=new File([bytes],'kaira-ai.png',{type:'image/png'}),dt=new DataTransfer();dt.items.add(file);
+  var inp=$('st_p').querySelector('input[type=file]')||$('pF');
+  if(!inp)throw new Error('photo input not found');
+  $('pReset').click();inp.files=dt.files;inp.dispatchEvent(new Event('change'));
+  $('stCmd').value='';msg.textContent='হয়ে গেছে ✓ আরও বদলাতে আবার লিখুন।';
+ }catch(e){msg.textContent='এডিট হয়নি: '+e.message}
+ busy=false;
+}
+document.addEventListener('click',function(e){if(e.target.id==='stGo'&&on()){e.stopImmediatePropagation();edit()}},true);
+document.addEventListener('keydown',function(e){if(e.target.id==='stCmd'&&e.key==='Enter'&&on()){e.preventDefault();e.stopImmediatePropagation();edit()}},true);
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},tx=$('tx'),bar=tx.parentNode,m=$('mic');
+function ic(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
+$('att').innerHTML=ic('M12 5v14M5 12h14');
+m.innerHTML=ic('M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4');m.setAttribute('aria-label','কথা বলুন');
+$('go').innerHTML=ic('M12 19V5M6 11l6-6 6 6');
+tx.placeholder='কাইরাকে বলুন';
+var d=document.createElement('button');d.id='dct';d.type='button';d.setAttribute('aria-label','বলে লিখুন');
+d.innerHTML=ic('M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3');
+bar.insertBefore(d,m);
+var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+d.onclick=function(){
+ if(!R){tx.focus();tx.placeholder='কীবোর্ডের 🎤 চাপুন';return}
+ var r=new R();r.lang='bn-BD';r.onresult=function(e){tx.value=(tx.value+' '+e.results[0][0].transcript).trim();sync()};
+ r.onerror=function(){tx.focus();tx.placeholder='কীবোর্ডের 🎤 চাপুন'};try{r.start()}catch(e){}
+};
+function sync(){bar.classList.toggle('typing',!!tx.value.trim())}
+tx.addEventListener('input',sync);setInterval(sync,300);
+})();
 </script>
 </body></html>
