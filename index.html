@@ -164,6 +164,7 @@ html{-webkit-text-size-adjust:100%}button,select,input{touch-action:manipulation
 <ellipse cx="66" cy="136" rx="8" ry="4" fill="#ff9d8a" opacity=".55"/><ellipse cx="134" cy="136" rx="8" ry="4" fill="#ff9d8a" opacity=".55"/>
 <ellipse class="mo" cx="100" cy="147" rx="6" ry="2" fill="#c4545c"/></g></svg><div class="chip" id="mood">Calm</div></div>
 <div id="log"></div>
+<div id="avRow" style="display:none;padding:4px 8px"><button class="sm" id="avGo">🎬 শেষ উত্তরের ভিডিও বানাও</button> <span class="note" id="avSt" style="display:inline"></span></div>
 <div id="pend" class="pend"></div>
 <div class="bar"><button class="send" id="att" title="ছবি/ভিডিও">📎</button><input type="file" id="fil" accept="image/*,video/*" hidden><input id="tx" autocomplete="off"><button class="send" id="rep" title="আবার শোনান">🔊</button><button class="send" id="go">➤</button><button class="mic" id="mic">🎤</button></div>
 </div>
@@ -277,6 +278,10 @@ html{-webkit-text-size-adjust:100%}button,select,input{touch-action:manipulation
 <div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off"></div>
 <div class="row"><input id="aiM" placeholder="মডেলের নাম"><button class="send" id="aiS">✓</button></div>
 <div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
+<h3>🎬 ভিডিও অবতার (Colab SadTalker)</h3>
+<div class="note">Colab সেল চালালে যে https://….gradio.live লিংক আসে সেটা এখানে বসান। লিংক প্রতিবার বদলায়। খালি রাখলে এই সুবিধা বন্ধ থাকবে।</div>
+<div class="row"><input id="avU" placeholder="https://xxxx.gradio.live" autocomplete="off"><button class="send" id="avS">✓</button></div>
+<div class="row"><button class="sm" id="avT">সংযোগ পরীক্ষা করুন</button></div><div class="note" id="avR"></div>
 <h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="gemini">Gemini ভয়েস</option></select></div>
 <div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div>
 <div class="row"><select id="vcV"></select></div>
@@ -2401,5 +2406,91 @@ sync(); renderOut(); renderPre(); setMode('v');
 b.onclick=function(e){e.stopPropagation();p.classList.toggle('open');};
 p.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('.tabs button'))p.classList.remove('open');});
 document.addEventListener('click',function(){p.classList.remove('open');});})();
+
+/* ---------- Video avatar via Colab SadTalker (Gradio) ---------- */
+(function () {
+  var KEY = 'kaira_avurl';
+  var g = function (id) { return document.getElementById(id); };
+  function getUrl() { try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : ''; } catch (e) { return ''; } }
+  function setUrl(u) { try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} }
+  function clean(u) { return String(u || '').trim().replace(/\/+$/, ''); }
+  function refresh() { var r = g('avRow'); if (r) r.style.display = getUrl() ? '' : 'none'; var i = g('avU'); if (i && !i.value) i.value = getUrl(); }
+  function findUrl(o, base, pre) {
+    if (!o || typeof o !== 'object') return null;
+    if (typeof o.url === 'string' && o.url) return o.url;
+    if (typeof o.path === 'string' && o.path) return base + pre + '/file=' + o.path;
+    for (var k in o) { var r = findUrl(o[k], base, pre); if (r) return r; }
+    return null;
+  }
+  function parseSSE(txt, base, pre) {
+    var blocks = txt.split(/\n\n+/);
+    for (var i = 0; i < blocks.length; i++) {
+      var ev = '', data = '';
+      blocks[i].split('\n').forEach(function (l) {
+        if (l.indexOf('event:') === 0) ev = l.slice(6).trim();
+        else if (l.indexOf('data:') === 0) data += l.slice(5).trim();
+      });
+      if (ev === 'error') throw new Error('সার্ভারে এরর: ' + (data && data !== 'null' ? data.slice(0, 200) : 'Colab-এর আউটপুট দেখুন'));
+      if (ev === 'complete') {
+        var u = findUrl(JSON.parse(data), base, pre);
+        if (u) return u;
+        throw new Error('ভিডিওর ফাইল পাওয়া যায়নি');
+      }
+    }
+    throw new Error('সার্ভার থেকে উত্তর আসেনি');
+  }
+  async function makeVideo(text) {
+    var base = clean(getUrl());
+    if (!base) throw new Error('আগে "আরও" ট্যাবে Colab লিংক দিন');
+    var last;
+    var pres = ['/gradio_api', ''];
+    for (var i = 0; i < pres.length; i++) {
+      var pre = pres[i], r;
+      try { r = await fetch(base + pre + '/call/avatar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: [text] }) }); }
+      catch (e) { throw new Error('Colab-এর সাথে যোগাযোগ হয়নি। সেলটা চালু আছে কিনা আর লিংক ঠিক কিনা দেখুন (ব্রাউজার ব্লক করলেও এমন হয়)'); }
+      if (r.status === 404) { last = 404; continue; }
+      if (!r.ok) throw new Error('সার্ভার এরর ' + r.status);
+      var j = await r.json();
+      var s = await fetch(base + pre + '/call/avatar/' + j.event_id);
+      return parseSSE(await s.text(), base, pre);
+    }
+    throw new Error('অ্যাপে "avatar" API পাওয়া যায়নি (' + last + ')। নতুন Colab সেলটা চালিয়েছেন তো?');
+  }
+  function lastReply() {
+    var a = document.querySelectorAll('#log .m.a'), t = '';
+    for (var i = a.length - 1; i >= 0; i--) { t = (a[i].textContent || '').trim(); if (t && t !== '…') break; t = ''; }
+    return t;
+  }
+  var busy = false;
+  async function go() {
+    if (busy) return;
+    var t = lastReply().replace(/\s+/g, ' ');
+    if (!t) { g('avSt').textContent = 'আগে একটা উত্তর আসুক'; return; }
+    busy = true; var btn = g('avGo'); btn.disabled = true;
+    var st = g('avSt'), t0 = Date.now();
+    var tick = setInterval(function () { st.textContent = 'ভিডিও তৈরি হচ্ছে… ' + Math.round((Date.now() - t0) / 1000) + ' সে. (১-৩ মিনিট লাগে)'; }, 1000);
+    try {
+      var url = await makeVideo(t);
+      var log = g('log'), m = document.createElement('div'); m.className = 'm a';
+      var v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true; v.autoplay = true; v.style.cssText = 'max-width:100%;border-radius:12px;display:block';
+      m.append(v); log.append(m); log.scrollTop = log.scrollHeight;
+      st.textContent = '';
+    } catch (e) { st.textContent = '⚠ ' + (e.message || e); }
+    clearInterval(tick); busy = false; btn.disabled = false;
+  }
+  function init() {
+    if (g('avGo')) g('avGo').addEventListener('click', go);
+    if (g('avS')) g('avS').addEventListener('click', function () { setUrl(clean(g('avU').value)); refresh(); g('avR').textContent = getUrl() ? 'সেভ হয়েছে ✓' : 'লিংক মুছে ফেলা হয়েছে'; });
+    if (g('avT')) g('avT').addEventListener('click', async function () {
+      var base = clean(g('avU').value || getUrl()), r = g('avR');
+      if (!base) { r.textContent = 'আগে লিংক বসান'; return; }
+      setUrl(base); refresh(); r.textContent = 'পরীক্ষা চলছে…';
+      try { var res = await fetch(base + '/gradio_api/info').catch(function () { return fetch(base + '/info'); }); r.textContent = res.ok ? 'সংযোগ ঠিক আছে ✓' : 'সার্ভার সাড়া দিয়েছে, কিন্তু এরর ' + res.status; }
+      catch (e) { r.textContent = 'যোগাযোগ হয়নি। লিংক বা Colab সেল দেখুন'; }
+    });
+    refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 </body></html>
