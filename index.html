@@ -1682,7 +1682,31 @@ async function planEdit(cmd, kind, meta, imgB64) {
   const m = String(acc).match(/\{[\s\S]*\}/); if (!m) throw new Error('json');
   return JSON.parse(m[0]);
 }
+let lastImg = null;
+async function aiImg(f, raw, key) {
+  pending = null; showPending(); if (busyMedia) return; busyMedia = true;
+  addMsg('u', raw);
+  const box = document.createElement('div'); box.className = 'm a'; box.textContent = 'ছবি এডিট করছি…';
+  const log = document.getElementById('log'); log.append(box); log.scrollTop = log.scrollHeight;
+  try {
+    const bm = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('ছবি পড়া যায়নি')); i.src = URL.createObjectURL(f); });
+    const k = Math.min(1, 1536 / Math.max(bm.width, bm.height)), c = document.createElement('canvas');
+    c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+    const fd = new FormData(); fd.append('model', 'gpt-image-2.6-flare'); fd.append('prompt', raw);
+    fd.append('image[]', await new Promise(ok => c.toBlob(ok, 'image/png')), 'photo.png');
+    const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd });
+    const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || r.status);
+    lastImg = new File([Uint8Array.from(atob(j.data[0].b64_json), ch => ch.charCodeAt(0))], 'kaira-ai.png', { type: 'image/png' });
+    const u = URL.createObjectURL(lastImg), img = document.createElement('img'), a = document.createElement('a');
+    img.src = u; a.href = u; a.download = lastImg.name; a.className = 'act'; a.textContent = '⬇ সেভ';
+    box.textContent = 'হয়ে গেছে ✓'; box.append(img, a); img.onload = () => { log.scrollTop = log.scrollHeight; };
+    try { speak('আপনার ছবি এডিট হয়ে গেছে।'); } catch (e) {}
+  } catch (e) { box.textContent = 'এডিট হয়নি: ' + e.message; lastImg = f; }
+  busyMedia = false;
+}
 async function mediaRun(raw) {
+  let imgKey = ''; try { imgKey = localStorage.getItem('kairaImgKey') || ''; } catch (e) {}
+  if (imgKey && pending && pending.type.startsWith('image')) return aiImg(pending, raw, imgKey);
   const f = pending; pending = null; showPending();
   if (busyMedia) return; busyMedia = true;
   const isV = f.type.startsWith('video'), url = URL.createObjectURL(f);
@@ -1718,7 +1742,7 @@ async function mediaRun(raw) {
     setStatus(''); say(msg, null, 'concern');
   } finally { busyMedia = false; }
 }
-{ const _run = run; run = function (raw) { if (pending) { if (!sess) return showLogin(); return mediaRun(raw); } return _run(raw); }; }
+{ const _run = run; run = function (raw) { if (!pending && lastImg && /ছবি|ব্যাকগ্রাউন্ড|এডিট|রঙ|রং|photo|pic|chobi|edit|background|color/i.test(raw)) pending = lastImg; if (pending) { if (!sess) return showLogin(); return mediaRun(raw); } return _run(raw); }; }
 
 
 /* ---------- আমার অ্যাপ / ওয়েব অ্যাপ ---------- */
@@ -2762,6 +2786,13 @@ d.onclick=function(){
 };
 function sync(){bar.classList.toggle('typing',!!tx.value.trim())}
 tx.addEventListener('input',sync);setInterval(sync,300);
+})();
+</script>
+<script>
+(function(){
+var t=document.querySelector('.tabs button[data-p="studio"]');if(t)t.remove();
+var k=document.getElementById('imgK'),g=document.getElementById('gearP');
+if(k&&g){k.style.width='100%';k.style.marginTop='10px';g.appendChild(k);}
 })();
 </script>
 </body></html>
