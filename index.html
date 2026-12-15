@@ -253,6 +253,19 @@ body{background:radial-gradient(120% 70% at 50% -10%,#2a2f8f 0%,var(--bg2) 35%,v
 .ktile .ic{font-size:24px}.ktile b{display:block;font-size:13px}.ktile small{color:var(--mu);font-size:11px}
 .ktile .ed{position:absolute;right:6px;top:6px;font-size:12px;opacity:.7;padding:4px}
 .kh{display:none!important}
+</style><style id="kdesk">
+@media (min-width:900px){
+ html,body{overflow:hidden}
+ body{width:38vw!important;margin:0 0 0 60vw!important;padding:0 2vw 0 0!important;max-width:none!important}
+ #kc{left:2vw!important;top:12px!important;height:calc(100vh - 24px)!important;width:auto!important;max-width:54vw!important;object-fit:cover!important;object-position:top!important}
+ header{padding:18px 56px 0 0;justify-content:flex-end}
+ .greet{text-align:right;padding:6px 0 2px;font-size:28px}
+ .st{text-align:right;padding:0 0 8px;font-size:16px;max-height:6em}
+ #log{padding:6px 0}
+ .bar{margin:0 0 14px!important;width:100%!important}
+ #gearBtn{right:2vw!important}
+ #gearP{right:2vw!important;width:min(520px,36vw)!important}
+}
 </style></head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
@@ -409,8 +422,11 @@ body{background:radial-gradient(120% 70% at 50% -10%,#2a2f8f 0%,var(--bg2) 35%,v
 <div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off"></div>
 <div class="row"><input id="aiM" placeholder="মডেলের নাম"><button class="send" id="aiS">✓</button></div>
 <div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
-<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="azure">Microsoft Azure ভয়েস (বাংলা, স্মুথ)</option><option value="gemini">Gemini ভয়েস</option></select></div><div class="row" id="azRow" style="display:none"><input id="azR" placeholder="Azure region (যেমন: eastus, southeastasia)" autocomplete="off"></div>
-<div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div>
+<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো (Azure → Gemini → OpenAI)</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="azure">Microsoft Azure ভয়েস (বাংলা, স্মুথ)</option><option value="gemini">Gemini ভয়েস</option></select></div><div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div>
+<div class="row"><input id="azK" type="password" placeholder="1. Azure Speech key" autocomplete="off"></div>
+<div class="row" id="azRow"><input id="azR" placeholder="Azure region (যেমন: eastus, southeastasia)" autocomplete="off"></div>
+<div class="row"><input id="gmK" type="password" placeholder="2. Gemini key" autocomplete="off"></div>
+<div class="row"><input id="opK" type="password" placeholder="3. OpenAI key" autocomplete="off"></div>
 <div class="row"><select id="vcV"></select></div>
 <div class="row"><select id="vcR"><option value="0.7">খুব ধীর</option><option value="0.85">ধীর ও পরিষ্কার</option><option value="1">স্বাভাবিক</option><option value="1.15">দ্রুত</option></select><button class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
 <audio id="vcAudio" controls playsinline style="width:100%;margin:6px 0"></audio>
@@ -540,6 +556,7 @@ async function pull() {
     if (t > store.get('upd', 0) + 1000) {
       db = Object.assign({ sales: [], expenses: [], cust: [], ppl: [], notes: [], facts: [], tasks: [] }, rows[0].data);
       store.set('db', db); store.set('upd', t); renderBiz(); renderPeople(); renderExtra();
+      try { setStatus('অন্য ডিভাইস থেকে নতুন আপডেট এসেছে'); mood('happy', 'আপডেট', 3000); } catch (e) {}
     }
   } catch (e) {}
 }
@@ -616,6 +633,7 @@ const setStatus = t => { $('st').textContent = t || ''; try { if (window.KairaSt
 let talking = false, singOn = false;
 let bnVoice = null;
 let vRate = Number(store.get('vrate', 0.85)) || 0.85, vName = store.get('vname', '');
+if (!/^(bn-IN|bn-BD)$/.test(vName)) { vName = ''; store.set('vname', ''); }
 const BNM = ['', 'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
 /* উচ্চারণ ঠিক রাখতে: ড়/ঢ়/য় এক অক্ষরে জোড়া, অদৃশ্য চিহ্ন বাদ, সংক্ষেপ ও টাকা/তারিখ কথায় */
 const bnClean = t => t.normalize('NFC').replace(/[\u200B\u2060\uFEFF]/g, '')
@@ -663,16 +681,15 @@ function mkUtts(spoken) {
 function fillVoiceUI() {
   try {
     const sv = $('vcV'), sr = $('vcR'); if (!sv || !sr) return;
-    const vs = speechSynthesis.getVoices().filter(v => /^bn/i.test(v.lang));
-    sv.textContent = ''; const a = document.createElement('option'); a.value = ''; a.textContent = 'ভয়েস: অটো'; sv.append(a);
-    vs.forEach(v => { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name + ' (' + v.lang + ')'; sv.append(o); });
-    sv.value = vName; if (sv.value !== vName) sv.value = '';
-    sr.value = String(vRate);
+    sv.textContent = '';
+    [['', 'বাংলা ভয়েস: অটো'], ['bn-IN', 'Bangla India (bn-IN)'], ['bn-BD', 'Bangla Bangladesh (bn-BD)']].forEach(x => { const o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sv.append(o); });
+    sv.value = vName; sr.value = String(vRate);
   } catch (e) {}
 }
 function pickVoice() {
   const vs = speechSynthesis.getVoices().filter(v => /^bn/i.test(v.lang));
-  bnVoice = vs.find(v => vName && v.name === vName) || vs.find(v => /premium|enhanced|neural|natural|google/i.test(v.name)) || vs.find(v => /female|\bbn-BD\b/i.test(v.name + v.lang)) || vs[0] || null;
+  const loc = vName ? vs.filter(v => v.lang.replace('_', '-').toLowerCase() === vName.toLowerCase()) : [];
+  bnVoice = loc.find(v => /premium|enhanced|neural|natural|google|online/i.test(v.name)) || loc[0] || vs.find(v => /premium|enhanced|neural|natural|google/i.test(v.name)) || vs.find(v => /female|\bbn-BD\b/i.test(v.name + v.lang)) || vs[0] || null;
   fillVoiceUI();
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
@@ -775,7 +792,7 @@ async function cloudListen() {
   } catch (e) {
     if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic(); mood('', L('শান্ত', 'Calm'));
     const nm = e && e.name;
-    if (nm === 'NotAllowedError' || nm === 'SecurityError') { convo = false; setStatus(L('🎤 মাইকের অনুমতি বন্ধ। iPhone: Settings → Safari → Microphone → Allow। হোম-স্ক্রিন অ্যাপ হলে অ্যাপ খুলে "Allow" চাপুন।', 'Microphone is blocked. Allow it in the browser or site settings.')); return true; }
+    if (nm === 'NotAllowedError' || nm === 'SecurityError') { convo = false; window.kMicBlocked = true; setStatus(L('🎤 মাইকের অনুমতি বন্ধ। iPhone: Settings → Safari → Microphone → Allow। হোম-স্ক্রিন অ্যাপ হলে অ্যাপ খুলে "Allow" চাপুন।', 'Microphone is blocked. Allow it in the browser or site settings.')); return true; }
     if (nm === 'NotFoundError') { convo = false; setStatus(L('🎤 মাইক্রোফোন পাওয়া যায়নি।', 'No microphone found.')); return true; }
     if (nm === 'NotReadableError' || nm === 'AbortError') { convo = false; setStatus(L('🎤 মাইক এখন অন্য কিছু ব্যবহার করছে (কল, ভয়েস মেমো, ক্যামেরা)। সেটা বন্ধ করে আবার চাপুন।', 'The microphone is busy in another app.')); return true; }
     return false;
@@ -851,11 +868,11 @@ function listen(mode, forceSR) {
   };
   me.onerror = e => {
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-      convo = false; wakeOn = false; store.set('wake', false); renderStatic();
+      convo = false; wakeOn = false; window.kMicBlocked = true; store.set('wake', false); renderStatic();
       setStatus(L('মাইক্রোফোনের অনুমতি দিন (ব্রাউজারের সেটিংসে মাইক চালু করুন)', 'Please allow microphone access'));
     } else if (e.error === 'language-not-supported' && bnRec === 'bn-BD') {
       bnRec = 'bn-IN'; if (rec === me) rec = null; setTimeout(() => listen(mode), 200);
-    } else if (e.error === 'no-speech') { setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); }
+    } else if (e.error === 'no-speech') { if (!(window.kHands && window.kHands())) setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); }
     else if (e.error === 'audio-capture') { convo = false; setStatus(L('মাইক্রোফোন পাওয়া যায়নি।', 'No microphone found.')); }
   };
   me.onend = () => {
@@ -1737,7 +1754,7 @@ $('tgl').onclick = () => {
 const submit = () => { const v = $('tx').value.trim(); if (v) { $('tx').value = ''; run(v); } };
 $('go').onclick = submit;
 $('tx').onkeydown = e => { if (e.key === 'Enter') submit(); };
-$('mic').onclick = () => { if ((rec && $('mic').classList.contains('on')) || convo) { convo = false; try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; stopRec(); mood('', L('শান্ত', 'Calm')); if (wakeOn) listen('wake'); } else { try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; spkGen++; spkPending = 0; streamEnded = true; listen('manual'); } };
+$('mic').onclick = () => { window.kMicBlocked = false; if ((rec && $('mic').classList.contains('on')) || convo) { convo = false; try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; stopRec(); mood('', L('শান্ত', 'Calm')); if (wakeOn) listen('wake'); } else { try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; spkGen++; spkPending = 0; streamEnded = true; listen('manual'); } };
 
 $('bad').onclick = () => {
   const amt = parseFloat($('ba').value);
@@ -1879,10 +1896,10 @@ async function ttsOpenAI(text, key) {
 }
 async function ttsAzure(text, key, region) {
   try {
-    const male = window.kGender === 'm', voice = male ? 'bn-BD-PradeepNeural' : 'bn-BD-NabanitaNeural';
+    const male = window.kGender === 'm', loc = store.get('vname', '') === 'bn-IN' ? 'bn-IN' : 'bn-BD', voice = loc === 'bn-IN' ? (male ? 'bn-IN-BashkarNeural' : 'bn-IN-TanishaaNeural') : (male ? 'bn-BD-PradeepNeural' : 'bn-BD-NabanitaNeural');
     const esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const rate = Math.round(((parseFloat(store.get('vrate', 1)) || 1) - 1) * 100);
-    const ssml = '<speak version="1.0" xml:lang="bn-BD" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="' + voice + '"><prosody rate="' + (rate >= 0 ? '+' : '') + rate + '%">' + esc + '</prosody></voice></speak>';
+    const ssml = '<speak version="1.0" xml:lang="' + loc + '" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="' + voice + '"><prosody rate="' + (rate >= 0 ? '+' : '') + rate + '%">' + esc + '</prosody></voice></speak>';
     const r = await fetch('https://' + region + '.tts.speech.microsoft.com/cognitiveservices/v1', { method: 'POST',
       headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'raw-24khz-16bit-mono-pcm', 'User-Agent': 'kaira' }, body: ssml });
     if (!r.ok) return { ok: false, status: r.status, j: { error: r.status === 401 ? 'Azure key ভুল' : 'Azure ত্রুটি ' + r.status } };
@@ -1891,15 +1908,27 @@ async function ttsAzure(text, key, region) {
     return { ok: true, status: 200, j: { audio: btoa(bin), rate: 24000 } };
   } catch (e) { return { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
 }
+const ttsBad = {};
 async function ttsFetch(text) {
   const cfg = store.get('ai', null), prov = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
   const own = p => (cfg && cfg.key && cfg.p === p) ? cfg.key : '';
-  const az = String(store.get('vreg', '') || '').trim();
-  if (prov === 'azure') { if (vk && az) return ttsAzure(text, vk, az); }
-  else if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
-  else if (prov === 'gemini') { const k = vk || own('gemini'); if (k) return ttsGemini(text, k); }
-  else { if (vk && az && prov === 'auto' && store.get('vazure', false)) return ttsAzure(text, vk, az); if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
-  return callFn({ tts: text });
+  const K = {
+    azure: String(store.get('azk', '') || (prov === 'azure' ? vk : '')).trim(),
+    gemini: String(store.get('gmk', '') || own('gemini') || (prov === 'gemini' ? vk : '')).trim(),
+    openai: String(store.get('opk', '') || own('openai') || (prov === 'openai' ? vk : '')).trim()
+  }, reg = String(store.get('vreg', '') || '').trim();
+  const run = { azure: () => ttsAzure(text, K.azure, reg), gemini: () => ttsGemini(text, K.gemini), openai: () => ttsOpenAI(text, K.openai) };
+  let order = ['azure', 'gemini', 'openai'];
+  if (prov !== 'auto' && order.includes(prov)) order = [prov].concat(order.filter(x => x !== prov));
+  let last = null;
+  for (const p of order) {
+    if (!K[p] || (p === 'azure' && !reg) || (ttsBad[p] && Date.now() < ttsBad[p])) continue;
+    const r = await run[p]();
+    if (r && r.ok) return r;
+    last = r; ttsBad[p] = Date.now() + (r && (r.status === 401 || r.status === 403) ? 300000 : 45000);
+  }
+  if (sess && !last) { const r = await callFn({ tts: text }); if (r && r.ok) return r; last = r || last; }
+  return last || { ok: false, status: 0, j: { error: 'ভয়েসের API key দেওয়া হয়নি' } };
 }
 async function playCloud(text, pre) {
   const r = await (pre || ttsFetch(String(text).slice(0, 500)));
@@ -2331,7 +2360,8 @@ async function appCmd(raw) {
 $('vcV').onchange = e => { vName = e.target.value; store.set('vname', vName); pickVoice(); };
 $('vcR').onchange = e => { vRate = Number(e.target.value) || 0.85; store.set('vrate', vRate); };
 $('vcP').value = store.get('vprov', 'auto'); $('vcK').value = store.get('vkey', '') || '';
-const azShow = () => { $('azRow').style.display = $('vcP').value === 'azure' ? '' : 'none'; $('vcK').style.setProperty('display', $('vcP').value === 'azure' ? 'block' : 'none', 'important'); $('vcK').placeholder = $('vcP').value === 'azure' ? 'Azure Speech key' : 'ভয়েসের API key (ঐচ্ছিক)'; };
+const azShow = () => {};
+[['azK', 'azk'], ['gmK', 'gmk'], ['opK', 'opk']].forEach(x => { $(x[0]).value = store.get(x[1], '') || ''; $(x[0]).onchange = e => { store.set(x[1], e.target.value.trim()); ttsOK = true; delete ttsBad[x[1] === 'azk' ? 'azure' : x[1] === 'gmk' ? 'gemini' : 'openai']; }; });
 $('azR').value = store.get('vreg', '') || ''; $('azR').onchange = e => { store.set('vreg', e.target.value.trim().toLowerCase()); ttsOK = true; };
 $('vcP').onchange = e => { store.set('vprov', e.target.value); ttsOK = true; azShow(); };
 azShow();
@@ -2428,7 +2458,7 @@ renderExtra();
 addBackupControls();
 addDeviceControls();
 if (sess) whoami(); else showLogin();
-pull(); setInterval(pull, 20000);
+pull(); setInterval(() => { if (!document.hidden) pull(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
 if (db.sales.length + db.expenses.length + db.ppl.length + db.cust.length + db.notes.length === 0)
 // browsers need one tap before the mic can start
@@ -2438,6 +2468,22 @@ function greet() { if (greeted || !sess) return; greeted = true; /* greeting is 
 setTimeout(() => { if (sess) { greet(); setTimeout(() => { if (!speechSynthesis.speaking && !talking) greeted = false; }, 1500); } }, 900);
 document.addEventListener('pointerdown', () => setTimeout(greet, 250), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {scope: './'}).catch(() => {});
+/* hands-free */
+{
+var fails=[],pause=0;
+window.kHands=function(){try{return !!(!window.kMicBlocked&&autoVoice&&sess&&!document.hidden&&!singOn&&window.isSecureContext&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&Date.now()>pause)}catch(e){return false}};
+window.addMsg=addMsg;window.kTtsFetch=ttsFetch;
+setInterval(function(){
+ try{
+  if(!window.kHands()||talking)return;
+  var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
+  if(document.getElementById('mic').classList.contains('on'))return;
+  var now=Date.now();fails=fails.filter(function(t){return now-t<30000});
+  if(fails.length>=8){pause=now+60000;fails=[];return}
+  fails.push(now);convo=true;listen('manual');
+ }catch(e){}
+},1800);
+}
 })();
 
 </script>
@@ -3482,7 +3528,7 @@ fill();openDB(apply);
 var $=function(i){return document.getElementById(i)},st=function(k,d){try{var v=localStorage.getItem('kaira_'+k);return v===null?d:v}catch(e){return d}},sv=function(k,v){try{localStorage.setItem('kaira_'+k,v)}catch(e){}};
 var APPS=[['azure','☁️','Microsoft Azure','বাংলা ভয়েস'],['gemini','✨','Gemini','Google AI'],['openai','💬','ChatGPT','OpenAI'],['claude','🧠','Claude','Anthropic'],['metallama','🦙','Meta Llama','Llama API'],['lmstudio','🖥','LM Studio','নিজের পিসিতে'],['openrouter','🔀','OpenRouter','শত শত মডেল'],['capcut','🎞','CapCut','ভিডিও এডিট']];
 var box=$('kApps');if(!box)return;
-function mark(){var c=null;try{c=JSON.parse(localStorage.getItem('kaira_ai')||'null')}catch(e){}var cur=c&&c.p,vp=st('vprov','auto');[].forEach.call(box.children,function(b){var k=b.dataset.k;b.classList.toggle('on',k===cur||(k==='azure'&&vp==='azure'))})}
+function mark(){var c=null;try{c=JSON.parse(localStorage.getItem('kaira_ai')||'null')}catch(e){}var cur=c&&c.p,vp=String(st('vprov','auto')).replace(/"/g,'');[].forEach.call(box.children,function(b){var k=b.dataset.k;b.classList.toggle('on',k===cur||(k==='azure'&&vp==='azure'))})}
 APPS.forEach(function(a){var b=document.createElement('button');b.className='kapp';b.dataset.k=a[0];b.innerHTML='<span class="ic">'+a[1]+'</span><span><b>'+a[2]+'</b><small>'+a[3]+'</small></span>';
  b.onclick=function(){
   if(a[0]==='capcut'){window.open('https://www.capcut.com/editor','_blank');return}
@@ -3577,22 +3623,6 @@ pad.insertBefore(bar,pad.firstChild);var lg=pad.querySelector('#lgo');
 show(g('flt','api'));
 /* the logout / erase buttons belong to dashboard */
 [].forEach.call(pad.querySelectorAll('.dn'),function(b){b.dataset.cat='dash'});show(g('flt','api'));
-})();
-/* hands-free voice: when Auto voice is ON, Kaira listens by herself, no mic press needed */
-(function(){
-var fails=[],pause=0;
-window.kHands=function(){try{return !!(autoVoice&&sess&&!document.hidden&&!singOn&&window.isSecureContext&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&Date.now()>pause)}catch(e){return false}};
-setInterval(function(){
- try{
-  if(!window.kHands()||talking)return;
-  var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
-  if(window.Greet&&!window.Greet.ready()&&Date.now()-(window.kBoot||0)<20000&&false)return;
-  if(document.getElementById('mic').classList.contains('on'))return;
-  var now=Date.now();fails=fails.filter(function(t){return now-t<30000});
-  if(fails.length>=8){pause=now+60000;fails=[];return}
-  fails.push(now);convo=true;listen('manual');
- }catch(e){}
-},1800);
 })();
 </script><script>
 (function(){
