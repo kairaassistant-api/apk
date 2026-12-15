@@ -207,7 +207,7 @@ body.kon .chip{background:rgba(42,18,56,.72);color:#ffd9c9;border-color:rgba(255
 #gearP select{background:rgba(255,205,180,.12);color:var(--tx);border:1px solid rgba(255,205,180,.25)}
 #gearP .gr.av{flex-wrap:nowrap}#gearP .gr.av .sm{flex:none}
 #gearP .g2 .sm{white-space:nowrap}
-body.kon #log .m.cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;transition:opacity .9s ease,transform .9s ease}
+body.kon #log .m.cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:opacity .9s ease,transform .9s ease}
 body.kon #log .m.cap.fade{opacity:0;transform:translateY(-6px)}
 body.kon #log .m.cap.gone{display:none}
 #kgs{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 100px);max-height:52vh;overflow:auto;z-index:55;display:none;padding:14px;border-radius:20px;background:rgba(32,13,44,.96);border:1px solid rgba(255,205,180,.26);color:#fff2ec;box-shadow:0 14px 40px rgba(10,2,16,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -225,48 +225,21 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 </style>
 
 
-<style id="kprem">
-:root{--glass:rgba(255,255,255,.06)}
-body{background:radial-gradient(120% 70% at 50% -10%,#2a2f8f 0%,var(--bg2) 35%,var(--bg) 100%)}
-.pad h3{margin:22px 0 8px;font-size:15px;letter-spacing:.04em;color:var(--ac)}
-.pad input,.pad select{background:var(--glass);border:1px solid var(--bd);color:var(--tx);border-radius:14px;padding:11px 12px;font-size:14px;backdrop-filter:blur(10px)}
-.pad input:focus,.pad select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(110,231,255,.18)}
-.pad .row{display:flex;gap:8px;margin:7px 0}.pad .row>input,.pad .row>select{flex:1;min-width:0}
-.pad .send,.pad .big{background:linear-gradient(135deg,var(--ac),#8b9dff);color:#06102e;border:0;border-radius:14px;padding:10px 16px;font-weight:700;box-shadow:0 6px 18px rgba(110,231,255,.25)}
-.sm{backdrop-filter:blur(10px);background:var(--glass)}
-.tabs button{backdrop-filter:blur(10px);transition:.2s}.tabs .on{box-shadow:0 6px 20px rgba(110,231,255,.35)}
-.kapps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
-.kapp{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;border:1px solid var(--bd);background:rgba(22,16,48,.82);color:var(--tx);font-size:13px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s}
-.kapp:active{transform:scale(.97)}.kapp .ic{font-size:22px}.kapp b{display:block;font-size:13px}.kapp small{color:var(--mu);font-size:11px}
-.kapp.on{border-color:var(--ac);box-shadow:0 0 0 2px rgba(110,231,255,.3),0 8px 24px rgba(0,0,0,.25)}
-.li{background:var(--glass);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:6px 0;display:flex;justify-content:space-between;gap:8px}
-</style><style id="kfix">
-#gearP .gr.av{flex-wrap:wrap}#gearP .gr.av select{flex:1 1 100%;min-width:0;max-width:100%}
-#gearP .gr.av button{flex:1 1 0;min-width:0;white-space:nowrap}
-#gearP .g2{grid-template-columns:repeat(2,minmax(0,1fr))}#gearP .g2 button,#gearP .gr button{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#gearP{max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
-#kflt{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:rgba(18,12,40,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px;padding:8px}#kflt::-webkit-scrollbar{display:none}
-#kflt button{flex:none;border:1px solid var(--bd);background:var(--glass);color:var(--mu);border-radius:18px;padding:8px 14px;font-size:13px;white-space:nowrap}
-#kflt button.on{background:linear-gradient(135deg,var(--ac),#8b9dff);color:#06102e;border-color:transparent;font-weight:700;box-shadow:0 6px 18px rgba(110,231,255,.3)}
-.ktiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
-.ktile{position:relative;display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:18px;border:1px solid var(--bd);background:rgba(22,16,48,.82);color:var(--tx);font-size:13px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
-.ktile .ic{font-size:24px}.ktile b{display:block;font-size:13px}.ktile small{color:var(--mu);font-size:11px}
-.ktile .ed{position:absolute;right:6px;top:6px;font-size:12px;opacity:.7;padding:4px}
-.kh{display:none!important}
-</style><style id="kdesk">
+<style id="kdesk">
+.m{overflow-wrap:anywhere}
+body.kon #log .m.cap{padding-bottom:0;border-bottom:8px solid transparent}
 @media (min-width:900px){
- html,body{overflow:hidden}
- body{width:38vw!important;margin:0 0 0 60vw!important;padding:0 2vw 0 0!important;max-width:none!important}
- #kc{left:2vw!important;top:12px!important;height:calc(100vh - 24px)!important;width:auto!important;max-width:54vw!important;object-fit:cover!important;object-position:top!important}
- header{padding:18px 56px 0 0;justify-content:flex-end}
- .greet{text-align:right;padding:6px 0 2px;font-size:28px}
- .st{text-align:right;padding:0 0 8px;font-size:16px;max-height:6em}
- #log{padding:6px 0}
- .bar{margin:0 0 14px!important;width:100%!important}
- #gearBtn{right:2vw!important}
- #gearP{right:2vw!important;width:min(520px,36vw)!important}
+ body.kon{width:100%;max-width:none;margin:0;padding-right:0}
+ body.kon header,body.kon .greet,body.kon .st,body.kon #log,body.kon #pend{align-self:flex-start;width:min(420px,30vw);text-align:left}
+ body.kon header{padding-right:14px}
+ body.kon .pane.on{width:100%}
+ body.kon #log .m{align-self:flex-start;max-width:100%}
+ body.kon .chip{left:14px;right:auto}
+ body.kon .bar{align-self:center;width:min(620px,calc(100% - 40px));margin:0 auto 14px}
+ body.kon #kpm{left:calc(50% - 310px);right:auto}
 }
-</style></head>
+</style>
+</head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
 <header><h1 style="display:flex;align-items:center;gap:8px"><img alt="" src="icon-192.png" style="width:30px;height:30px;border-radius:50%;box-shadow:0 0 8px #b04cff">KAIRA</h1></header>
@@ -413,54 +386,19 @@ body{background:radial-gradient(120% 70% at 50% -10%,#2a2f8f 0%,var(--bg2) 35%,v
 </div></div>
 
 <div class="pane" id="more"><div class="pad">
-<h3>🤖 AI অ্যাপ</h3>
-<div class="note">যেটা চাপবেন সেটাই উপরের AI সেটিংসে বসে যাবে। শুধু API key দিন, মডেল বাছতে হবে না।</div>
-<div id="kApps" class="kapps"></div>
 <div id="aiBox"><h3>AI সেটিংস</h3><div class="note" id="aiSt"></div>
-<div class="row"><select id="aiP"><option value="gemini">Gemini (Google)</option><option value="claude">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option><option value="grok">Grok (xAI)</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="groq">Groq (Llama, দ্রুত)</option><option value="perplexity">Perplexity</option><option value="openrouter">OpenRouter (শত শত মডেল)</option><option value="together">Together AI</option><option value="fireworks">Fireworks</option><option value="cerebras">Cerebras (দ্রুত)</option><option value="sambanova">SambaNova</option><option value="moonshot">Kimi (Moonshot)</option><option value="qwen">Qwen (Alibaba)</option><option value="zhipu">GLM (Zhipu)</option><option value="nvidia">NVIDIA NIM</option><option value="huggingface">Hugging Face</option><option value="ollama">Ollama (নিজের পিসিতে)</option><option value="lmstudio">LM Studio (নিজের পিসিতে)</option><option value="cohere">Cohere</option><option value="ai21">AI21 (Jamba)</option><option value="minimax">MiniMax</option><option value="hyperbolic">Hyperbolic</option><option value="novita">Novita AI</option><option value="deepinfra">DeepInfra</option><option value="metallama">Meta Llama API</option><option value="github">GitHub Models</option><option value="custom">কাস্টম (OpenAI-compatible URL)</option><option value="">ক্লাউড / সার্ভার AI</option></select></div>
+<div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google)</option><option value="claude">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option><option value="grok">Grok (xAI)</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="groq">Groq (Llama, দ্রুত)</option><option value="perplexity">Perplexity</option><option value="openrouter">OpenRouter (শত শত মডেল)</option><option value="together">Together AI</option><option value="fireworks">Fireworks</option><option value="cerebras">Cerebras (দ্রুত)</option><option value="sambanova">SambaNova</option><option value="moonshot">Kimi (Moonshot)</option><option value="qwen">Qwen (Alibaba)</option><option value="zhipu">GLM (Zhipu)</option><option value="nvidia">NVIDIA NIM</option><option value="huggingface">Hugging Face</option><option value="ollama">Ollama (নিজের পিসিতে)</option><option value="lmstudio">LM Studio (নিজের পিসিতে)</option><option value="cohere">Cohere</option><option value="ai21">AI21 (Jamba)</option><option value="minimax">MiniMax</option><option value="hyperbolic">Hyperbolic</option><option value="novita">Novita AI</option><option value="deepinfra">DeepInfra</option><option value="metallama">Meta Llama API</option><option value="github">GitHub Models</option><option value="custom">কাস্টম (OpenAI-compatible URL)</option></select></div>
 <div class="row" id="aiUr" style="display:none"><input id="aiU" placeholder="Base URL, যেমন https://api.together.xyz/v1" autocomplete="off"></div>
 <div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off"></div>
 <div class="row"><input id="aiM" placeholder="মডেলের নাম"><button class="send" id="aiS">✓</button></div>
 <div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
-<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো (Azure → Gemini → OpenAI)</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="azure">Microsoft Azure ভয়েস (বাংলা, স্মুথ)</option><option value="gemini">Gemini ভয়েস</option></select></div><div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div>
-<div class="row"><input id="azK" type="password" placeholder="1. Azure Speech key" autocomplete="off"></div>
-<div class="row" id="azRow"><input id="azR" placeholder="Azure region (যেমন: eastus, southeastasia)" autocomplete="off"></div>
-<div class="row"><input id="gmK" type="password" placeholder="2. Gemini key" autocomplete="off"></div>
-<div class="row"><input id="opK" type="password" placeholder="3. OpenAI key" autocomplete="off"></div>
+<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="gemini">Gemini ভয়েস</option></select></div>
+<div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div>
 <div class="row"><select id="vcV"></select></div>
 <div class="row"><select id="vcR"><option value="0.7">খুব ধীর</option><option value="0.85">ধীর ও পরিষ্কার</option><option value="1">স্বাভাবিক</option><option value="1.15">দ্রুত</option></select><button class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
-<audio id="vcAudio" controls playsinline style="width:100%;margin:6px 0"></audio>
-
-<h3>⚡ Kaira Auto Edit (৩০ সেকেন্ড)</h3>
-<div class="note">ভিডিও আর (চাইলে) গান দিন। Kaira ৩০ সেকেন্ডের মধ্যে কেটে, ফিল্টার দিয়ে, গানের বাসের তালে জুম আর ফ্ল্যাশ ইফেক্ট বসিয়ে ভিডিও বানাবে। আপনার কথা পরিষ্কার থাকবে, গান কথার সময় নিজে থেকে কমে যাবে। সব ফোনেই চলে, সার্ভার লাগে না। এডিটের সময় স্ক্রিন খোলা রাখুন।</div>
-<div class="row"><input id="aeV" type="file" accept="video/*"></div>
-<div class="row"><input id="aeM" type="file" accept="audio/*,video/*"></div>
-<div class="row"><select id="aeS"><option value="cinematic">🎞 সিনেমাটিক</option><option value="vibrant">🌈 ভাইব্রেন্ট</option><option value="warm">🌅 গরম টোন</option><option value="soft">🌸 সফট</option><option value="bw">⚫ সাদা-কালো</option></select><select id="aeB"><option value="7">🔊 বাস: জোরালো</option><option value="4">🔉 বাস: মাঝারি</option><option value="0">🔈 বাস: স্বাভাবিক</option></select></div>
-<div class="row"><select id="aeE"><option value="1">💥 বাসের তালে ইফেক্ট: চালু</option><option value="0">ইফেক্ট ছাড়া</option></select><button class="send" id="aeG">✨ শুরু</button></div>
-<div class="note" id="aeT">গান না দিলে Kaira নিজের বিল্ট-ইন বিট ব্যবহার করবে।</div>
-<canvas id="aeC" width="360" height="640" style="display:none;width:60%;max-width:260px;margin:6px auto;border-radius:16px;display:none"></canvas>
-<video id="aeO" controls playsinline style="display:none;width:100%;border-radius:16px;margin:6px 0"></video><a id="aeD" class="sm" style="display:none;text-decoration:none;text-align:center">⬇ ডাউনলোড</a>
-<h3>🎬 ভিডিও ও ফটো স্টুডিও (সার্ভার)</h3>
-<div class="note">ভিডিও এডিট চলে আপনার ffmpeg সার্ভারে (kaira_video_server.py)। সার্ভারের লিংক আর key দিন।</div>
-<div class="row"><input id="vsU" placeholder="সার্ভার লিংক (https://....trycloudflare.com)" autocomplete="off"></div>
-<div class="row"><input id="vsK" type="password" placeholder="সার্ভার key" autocomplete="off"><button class="sm" id="vsL">গান লোড</button></div>
-<div class="row"><select id="vsS"><option value="cinematic">🎞 সিনেমাটিক</option><option value="vibrant">🌈 ভাইব্রেন্ট</option><option value="warm">🌅 গরম টোন</option><option value="soft">🌸 সফট</option><option value="bw">⚫ সাদা-কালো</option></select><select id="vsM"><option value="">গান ছাড়া</option></select></div>
-<div class="row"><input id="vsF" type="file" accept="video/*"><button class="send" id="vsG">✨ এডিট</button></div>
-<div class="note" id="vsT"></div><video id="vsV" controls playsinline style="display:none;width:100%;border-radius:16px;margin:6px 0"></video><a id="vsD" class="sm" style="display:none;text-decoration:none;text-align:center" download="kaira-edit.mp4">⬇ ডাউনলোড</a>
-<div class="row" style="margin-top:12px"><input id="phF" type="file" accept="image/*"><select id="phS"><option value="none">ফটো ফিল্টার</option><option value="contrast(1.15) saturate(1.35)">ভাইব্রেন্ট</option><option value="sepia(.35) contrast(1.1) saturate(1.2)">গরম</option><option value="grayscale(1) contrast(1.2)">সাদা-কালো</option><option value="brightness(1.08) contrast(.95) blur(.4px)">সফট</option></select></div>
-<canvas id="phC" style="display:none;width:100%;border-radius:16px;margin:6px 0"></canvas><a id="phD" class="sm" style="display:none;text-decoration:none;text-align:center" download="kaira-photo.jpg">⬇ ফটো ডাউনলোড</a>
-<h3>💼 বিজনেস API (WhatsApp / Facebook)</h3>
-<div class="note">কাস্টমারের মেসেজ নিজে পড়তে আর উত্তর দিতে WhatsApp Cloud API বা Meta Business API লাগবে। এর জন্য আপনার Meta Business অ্যাকাউন্ট থেকে token এনে একটি webhook সার্ভার দরকার। এখন Kaira শুধু লিংক খুলে দিতে পারে, চাপলে আপনি নিজে পাঠান।</div>
-<h3>🔑 Kaira API key</h3>
-<div class="note">এটা আপনার নিজের গোপন key। ভিডিও সার্ভারে একই key দিয়ে চালালে শুধু আপনার Kaira সার্ভার ব্যবহার করতে পারবে। কাউকে দেবেন না।</div>
-<div class="row"><input id="kkV" readonly placeholder="এখনো তৈরি হয়নি"><button class="sm" id="kkC">কপি</button><button class="sm" id="kkN">নতুন</button></div>
-<h3>🔗 Google সংযোগ</h3>
-<div class="note">Google Cloud Console → APIs &amp; Services → Credentials → OAuth client ID (Web) বানান। Authorized JavaScript origins-এ এই অ্যাপের ঠিকানা দিন। Gmail, Calendar আর Drive API চালু রাখুন। তারপর Client ID নিচে বসান।</div>
-<div class="row"><input id="ggI" placeholder="Google Client ID (....apps.googleusercontent.com)" autocomplete="off"></div>
-<div class="row"><button class="send" id="ggB" style="flex:1">Google দিয়ে যুক্ত করুন</button></div>
-<div class="row"><button class="sm" id="ggCal">📅 আজকের ক্যালেন্ডার</button><button class="sm" id="ggMail">✉️ নতুন Gmail</button><button class="sm" id="ggDrv">📁 Drive</button></div>
-<div class="li"><span>Google (Gmail · Drive · Calendar)</span><span class="no" id="ggS">সংযুক্ত নয়</span></div>
+<audio id="vcP" controls playsinline style="width:100%;margin:6px 0"></audio>
 <h3>সংযোগ</h3>
+<div class="li"><span>Google (Gmail · Drive · Calendar)</span><span class="no">সংযুক্ত নয়</span></div>
 <div class="li"><span>Facebook Business</span><span class="no">সংযুক্ত নয়</span></div>
 <div class="li"><span>WhatsApp Business</span><span class="no">সংযুক্ত নয়</span></div>
 <div class="note">প্রতিটি সংযোগের জন্য অফিসিয়াল OAuth বা Business API আর আপনার অনুমতি লাগবে। এখন কল, SMS আর WhatsApp লিংক খুলে দেয়, চাপলে আপনি নিজে পাঠান।</div>
@@ -556,7 +494,6 @@ async function pull() {
     if (t > store.get('upd', 0) + 1000) {
       db = Object.assign({ sales: [], expenses: [], cust: [], ppl: [], notes: [], facts: [], tasks: [] }, rows[0].data);
       store.set('db', db); store.set('upd', t); renderBiz(); renderPeople(); renderExtra();
-      try { setStatus('অন্য ডিভাইস থেকে নতুন আপডেট এসেছে'); mood('happy', 'আপডেট', 3000); } catch (e) {}
     }
   } catch (e) {}
 }
@@ -631,9 +568,9 @@ const setStatus = t => { $('st').textContent = t || ''; try { if (window.KairaSt
 
 /* ---------- speech out ---------- */
 let talking = false, singOn = false;
+window.kBusy = () => talking || spkPending > 0;
 let bnVoice = null;
 let vRate = Number(store.get('vrate', 0.85)) || 0.85, vName = store.get('vname', '');
-if (!/^(bn-IN|bn-BD)$/.test(vName)) { vName = ''; store.set('vname', ''); }
 const BNM = ['', 'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
 /* উচ্চারণ ঠিক রাখতে: ড়/ঢ়/য় এক অক্ষরে জোড়া, অদৃশ্য চিহ্ন বাদ, সংক্ষেপ ও টাকা/তারিখ কথায় */
 const bnClean = t => t.normalize('NFC').replace(/[\u200B\u2060\uFEFF]/g, '')
@@ -681,15 +618,16 @@ function mkUtts(spoken) {
 function fillVoiceUI() {
   try {
     const sv = $('vcV'), sr = $('vcR'); if (!sv || !sr) return;
-    sv.textContent = '';
-    [['', 'বাংলা ভয়েস: অটো'], ['bn-IN', 'Bangla India (bn-IN)'], ['bn-BD', 'Bangla Bangladesh (bn-BD)']].forEach(x => { const o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sv.append(o); });
-    sv.value = vName; sr.value = String(vRate);
+    const vs = speechSynthesis.getVoices().filter(v => /^bn/i.test(v.lang));
+    sv.textContent = ''; const a = document.createElement('option'); a.value = ''; a.textContent = 'ভয়েস: অটো'; sv.append(a);
+    vs.forEach(v => { const o = document.createElement('option'); o.value = v.name; o.textContent = v.name + ' (' + v.lang + ')'; sv.append(o); });
+    sv.value = vName; if (sv.value !== vName) sv.value = '';
+    sr.value = String(vRate);
   } catch (e) {}
 }
 function pickVoice() {
   const vs = speechSynthesis.getVoices().filter(v => /^bn/i.test(v.lang));
-  const loc = vName ? vs.filter(v => v.lang.replace('_', '-').toLowerCase() === vName.toLowerCase()) : [];
-  bnVoice = loc.find(v => /premium|enhanced|neural|natural|google|online/i.test(v.name)) || loc[0] || vs.find(v => /premium|enhanced|neural|natural|google/i.test(v.name)) || vs.find(v => /female|\bbn-BD\b/i.test(v.name + v.lang)) || vs[0] || null;
+  bnVoice = vs.find(v => vName && v.name === vName) || vs.find(v => /premium|enhanced|neural|natural|google/i.test(v.name)) || vs.find(v => /female|\bbn-BD\b/i.test(v.name + v.lang)) || vs[0] || null;
   fillVoiceUI();
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
@@ -792,7 +730,7 @@ async function cloudListen() {
   } catch (e) {
     if (rec === handle) rec = null; $('mic').classList.remove('on'); closeCloudMic(); mood('', L('শান্ত', 'Calm'));
     const nm = e && e.name;
-    if (nm === 'NotAllowedError' || nm === 'SecurityError') { convo = false; window.kMicBlocked = true; setStatus(L('🎤 মাইকের অনুমতি বন্ধ। iPhone: Settings → Safari → Microphone → Allow। হোম-স্ক্রিন অ্যাপ হলে অ্যাপ খুলে "Allow" চাপুন।', 'Microphone is blocked. Allow it in the browser or site settings.')); return true; }
+    if (nm === 'NotAllowedError' || nm === 'SecurityError') { convo = false; setStatus(L('🎤 মাইকের অনুমতি বন্ধ। iPhone: Settings → Safari → Microphone → Allow। হোম-স্ক্রিন অ্যাপ হলে অ্যাপ খুলে "Allow" চাপুন।', 'Microphone is blocked. Allow it in the browser or site settings.')); return true; }
     if (nm === 'NotFoundError') { convo = false; setStatus(L('🎤 মাইক্রোফোন পাওয়া যায়নি।', 'No microphone found.')); return true; }
     if (nm === 'NotReadableError' || nm === 'AbortError') { convo = false; setStatus(L('🎤 মাইক এখন অন্য কিছু ব্যবহার করছে (কল, ভয়েস মেমো, ক্যামেরা)। সেটা বন্ধ করে আবার চাপুন।', 'The microphone is busy in another app.')); return true; }
     return false;
@@ -868,11 +806,11 @@ function listen(mode, forceSR) {
   };
   me.onerror = e => {
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-      convo = false; wakeOn = false; window.kMicBlocked = true; store.set('wake', false); renderStatic();
+      convo = false; wakeOn = false; store.set('wake', false); renderStatic();
       setStatus(L('মাইক্রোফোনের অনুমতি দিন (ব্রাউজারের সেটিংসে মাইক চালু করুন)', 'Please allow microphone access'));
     } else if (e.error === 'language-not-supported' && bnRec === 'bn-BD') {
       bnRec = 'bn-IN'; if (rec === me) rec = null; setTimeout(() => listen(mode), 200);
-    } else if (e.error === 'no-speech') { if (!(window.kHands && window.kHands())) setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); }
+    } else if (e.error === 'no-speech') { setStatus(L('কিছু শুনতে পাইনি। মাইক চেপে আবার বলুন।', 'I did not hear anything.')); }
     else if (e.error === 'audio-capture') { convo = false; setStatus(L('মাইক্রোফোন পাওয়া যায়নি।', 'No microphone found.')); }
   };
   me.onend = () => {
@@ -880,7 +818,7 @@ function listen(mode, forceSR) {
     rec = null; $('mic').classList.remove('on');
     if (mode === 'manual' && !got) convo = false;
     if (mode === 'manual') mood('', L('শান্ত', 'Calm'));
-    if (wakeOn && !talking && !(window.kHands && window.kHands())) setTimeout(() => { if (!rec) listen('wake'); }, 500);
+    if (wakeOn && !talking) setTimeout(() => { if (!rec) listen('wake'); }, 500);
   };
   try { me.start(); } catch (e) { convo = false; rec = null; $('mic').classList.remove('on'); }
 }
@@ -1058,7 +996,6 @@ window.Emo = (() => {
   }, 25000);
   return { sense, pre, gesture };
 })();
-window.kBoot = Date.now();
 window.Greet = (() => {
   let state = '', held = '', done = false, tries = 0;
   const NAME = 'ইমরান';
@@ -1067,19 +1004,12 @@ window.Greet = (() => {
   function hello() {
     if (done) return; done = true; state = 'await';
     window.kEmoR = { m: 'happy', tone: ', warm, sweet and smiling', g: 'nod', until: Date.now() + 8000 };
-    say('আসসালামু আলাইকুম।', null, 'happy');
+    say('আসসালামু আলাইকুম ' + NAME + '। কেমন আছো তুমি?', null, 'happy');
   }
   function intercept(raw) {
     window.kLastUser = Date.now();
     if (/আবার বল|আবার শোন|আরেকবার|আরেক বার|ধীরে বল|repeat|abar bol|ekbar bol/i.test(raw) && lastA) { addMsg('u', raw); addMsg('a', lastA); $('rep').click(); return true; }
-    if (state === 'how') {
-      state = ''; addMsg('u', raw);
-      say('আলহামদুলিল্লাহ। এবার বলো ' + NAME + ', আজ কী কাজ করবো?', null, 'happy'); return true;
-    }
     if (state === 'await') {
-      if (/সালাম|ওয়ালাইকুম|salam|walaikum|wa alaikum/i.test(raw) && !/ভালো|ভাল|আছি|valo|bhalo|achi|\bfine\b|\bgood\b/i.test(raw) && raw.length < 40) {
-        state = 'how'; addMsg('u', raw); say('কেমন আছো ' + NAME + '?', null, 'happy'); return true;
-      }
       state = '';
       if (OK.test(raw) && raw.length < 45) { addMsg('u', raw); say('আলহামদুলিল্লাহ, শুনে খুব ভালো লাগলো! আজ কী নিয়ে কথা বলবে, ' + NAME + '?', null, 'happy'); return true; }
       if (OK.test(raw)) return false;
@@ -1105,7 +1035,7 @@ window.Greet = (() => {
     ['touchend', 'click'].forEach(e => document.addEventListener(e, once, true));
   }
   setTimeout(boot, 1500);
-  return { intercept, skip() { done = true; state = ''; }, ready() { return done && !state; } };
+  return { intercept, skip() { done = true; state = ''; } };
 })();
 window.PlusMenu = (() => {
   const css = document.createElement('style');
@@ -1129,12 +1059,18 @@ window.Cap = (() => {
     const caps = Array.from(document.querySelectorAll('#log .m.cap:not(.gone)'));
     while (caps.length > 2) caps.shift().classList.add('gone');
   }
+  let lastBusy = 0;
   setInterval(() => {
-    const speaking = stg && stg.classList.contains('speak');
+    let busy = !!(stg && stg.classList.contains('speak'));
+    try { busy = busy || !!(window.kBusy && window.kBusy()); } catch (e) {}
+    try { busy = busy || speechSynthesis.speaking; } catch (e) {}
+    const now = Date.now(); if (busy) lastBusy = now;
     document.querySelectorAll('#log .m.cap:not(.gone):not(.fade)').forEach(m => {
-      if (!speaking && Date.now() - m._t > 4000 + (m.textContent || '').length * 60) { m.classList.add('fade'); setTimeout(() => m.classList.add('gone'), 1000); }
+      if (busy) { m._spoke = true; return; }
+      const due = m._spoke ? Math.max(lastBusy, m._t) + 2500 : m._t + 6000;
+      if (now >= due) { m.classList.add('fade'); setTimeout(() => m.classList.add('gone'), 900); }
     });
-  }, 500);
+  }, 300);
   return { add };
 })();
 window.GS = (() => {
@@ -1217,13 +1153,11 @@ window.kSys = b => {
   return t;
 };
 (() => {
-  const Q = ['ইমরান, আজ কিছু খেয়েছো? নাকি আবার না খেয়ে কাজ করছো?', 'আজকের দিনটা কেমন কাটছে তোমার?', 'তোমাকে একটু ক্লান্ত লাগছে, ঠিকমতো ঘুমিয়েছিলে তো?', 'আজ সবচেয়ে ভালো কী ঘটেছে, বলো তো?', 'কাল তোমার কী প্ল্যান? আমাকে বলো।', 'এখন তোমার মনটা কেমন আছে?', 'আজ কাস্টমারদের কোনো মেসেজ জমে আছে? চাইলে আমি উত্তর সাজিয়ে দিই।', 'একটা পরামর্শ দিই? আজ ১০ মিনিট বিরতি নিয়ে একটু পানি খেয়ে নাও।', 'কোনো ছবি বা ভিডিও এডিট করার থাকলে আমাকে দাও, আমি সাহায্য করবো।', 'নতুন কোনো আইডিয়া নিয়ে ভাবছো? বলো, একসাথে ভেবে দেখি।'];
+  const Q = ['ইমরান, আজ কিছু খেয়েছো? নাকি আবার না খেয়ে কাজ করছো?', 'আজকের দিনটা কেমন কাটছে তোমার?', 'তোমাকে একটু ক্লান্ত লাগছে, ঠিকমতো ঘুমিয়েছিলে তো?', 'আজ সবচেয়ে ভালো কী ঘটেছে, বলো তো?', 'কাল তোমার কী প্ল্যান? আমাকে বলো।', 'এখন তোমার মনটা কেমন আছে?'];
   let last = 0, i = 0;
   setInterval(() => {
-    let ok = false; try { ok = !!sess; } catch (e) {}
-    const call = document.body.classList.contains('incall');
-    if (!ok || talking || rec || document.hidden || (window.Greet && !window.Greet.ready())) return;
-    const now = Date.now(); if (now - (window.kLastUser || window.kBoot || 0) < (call ? 45000 : 90000) || now - last < (call ? 60000 : 120000)) return;
+    if (!document.body.classList.contains('incall') || talking) return;
+    const now = Date.now(); if (now - (window.kLastUser || 0) < 45000 || now - last < 60000) return;
     last = now; say(Q[i++ % Q.length], null, 'happy');
   }, 15000);
 })();
@@ -1754,7 +1688,7 @@ $('tgl').onclick = () => {
 const submit = () => { const v = $('tx').value.trim(); if (v) { $('tx').value = ''; run(v); } };
 $('go').onclick = submit;
 $('tx').onkeydown = e => { if (e.key === 'Enter') submit(); };
-$('mic').onclick = () => { window.kMicBlocked = false; if ((rec && $('mic').classList.contains('on')) || convo) { convo = false; try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; stopRec(); mood('', L('শান্ত', 'Calm')); if (wakeOn) listen('wake'); } else { try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; spkGen++; spkPending = 0; streamEnded = true; listen('manual'); } };
+$('mic').onclick = () => { if ((rec && $('mic').classList.contains('on')) || convo) { convo = false; try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; stopRec(); mood('', L('শান্ত', 'Calm')); if (wakeOn) listen('wake'); } else { try { speechSynthesis.cancel(); } catch (e) {} stopCloud(); talking = false; spkGen++; spkPending = 0; streamEnded = true; listen('manual'); } };
 
 $('bad').onclick = () => {
   const amt = parseFloat($('ba').value);
@@ -1894,41 +1828,13 @@ async function ttsOpenAI(text, key) {
     return { ok: true, status: 200, j: { audio: btoa(bin), rate: 24000 } };
   } catch (e) { return { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
 }
-async function ttsAzure(text, key, region) {
-  try {
-    const male = window.kGender === 'm', loc = store.get('vname', '') === 'bn-IN' ? 'bn-IN' : 'bn-BD', voice = loc === 'bn-IN' ? (male ? 'bn-IN-BashkarNeural' : 'bn-IN-TanishaaNeural') : (male ? 'bn-BD-PradeepNeural' : 'bn-BD-NabanitaNeural');
-    const esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const rate = Math.round(((parseFloat(store.get('vrate', 1)) || 1) - 1) * 100);
-    const ssml = '<speak version="1.0" xml:lang="' + loc + '" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="' + voice + '"><prosody rate="' + (rate >= 0 ? '+' : '') + rate + '%">' + esc + '</prosody></voice></speak>';
-    const r = await fetch('https://' + region + '.tts.speech.microsoft.com/cognitiveservices/v1', { method: 'POST',
-      headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'raw-24khz-16bit-mono-pcm', 'User-Agent': 'kaira' }, body: ssml });
-    if (!r.ok) return { ok: false, status: r.status, j: { error: r.status === 401 ? 'Azure key ভুল' : 'Azure ত্রুটি ' + r.status } };
-    const u = new Uint8Array(await r.arrayBuffer()); let bin = '';
-    for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
-    return { ok: true, status: 200, j: { audio: btoa(bin), rate: 24000 } };
-  } catch (e) { return { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
-}
-const ttsBad = {};
 async function ttsFetch(text) {
   const cfg = store.get('ai', null), prov = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
   const own = p => (cfg && cfg.key && cfg.p === p) ? cfg.key : '';
-  const K = {
-    azure: String(store.get('azk', '') || (prov === 'azure' ? vk : '')).trim(),
-    gemini: String(store.get('gmk', '') || own('gemini') || (prov === 'gemini' ? vk : '')).trim(),
-    openai: String(store.get('opk', '') || own('openai') || (prov === 'openai' ? vk : '')).trim()
-  }, reg = String(store.get('vreg', '') || '').trim();
-  const run = { azure: () => ttsAzure(text, K.azure, reg), gemini: () => ttsGemini(text, K.gemini), openai: () => ttsOpenAI(text, K.openai) };
-  let order = ['azure', 'gemini', 'openai'];
-  if (prov !== 'auto' && order.includes(prov)) order = [prov].concat(order.filter(x => x !== prov));
-  let last = null;
-  for (const p of order) {
-    if (!K[p] || (p === 'azure' && !reg) || (ttsBad[p] && Date.now() < ttsBad[p])) continue;
-    const r = await run[p]();
-    if (r && r.ok) return r;
-    last = r; ttsBad[p] = Date.now() + (r && (r.status === 401 || r.status === 403) ? 300000 : 45000);
-  }
-  if (sess && !last) { const r = await callFn({ tts: text }); if (r && r.ok) return r; last = r || last; }
-  return last || { ok: false, status: 0, j: { error: 'ভয়েসের API key দেওয়া হয়নি' } };
+  if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
+  else if (prov === 'gemini') { const k = vk || own('gemini'); if (k) return ttsGemini(text, k); }
+  else { if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
+  return callFn({ tts: text });
 }
 async function playCloud(text, pre) {
   const r = await (pre || ttsFetch(String(text).slice(0, 500)));
@@ -2360,11 +2266,7 @@ async function appCmd(raw) {
 $('vcV').onchange = e => { vName = e.target.value; store.set('vname', vName); pickVoice(); };
 $('vcR').onchange = e => { vRate = Number(e.target.value) || 0.85; store.set('vrate', vRate); };
 $('vcP').value = store.get('vprov', 'auto'); $('vcK').value = store.get('vkey', '') || '';
-const azShow = () => {};
-[['azK', 'azk'], ['gmK', 'gmk'], ['opK', 'opk']].forEach(x => { $(x[0]).value = store.get(x[1], '') || ''; $(x[0]).onchange = e => { store.set(x[1], e.target.value.trim()); ttsOK = true; delete ttsBad[x[1] === 'azk' ? 'azure' : x[1] === 'gmk' ? 'gemini' : 'openai']; }; });
-$('azR').value = store.get('vreg', '') || ''; $('azR').onchange = e => { store.set('vreg', e.target.value.trim().toLowerCase()); ttsOK = true; };
-$('vcP').onchange = e => { store.set('vprov', e.target.value); ttsOK = true; azShow(); };
-azShow();
+$('vcP').onchange = e => { store.set('vprov', e.target.value); ttsOK = true; };
 $('vcK').onchange = e => { store.set('vkey', e.target.value.trim()); ttsOK = true; };
 fillVoiceUI();
 
@@ -2458,7 +2360,7 @@ renderExtra();
 addBackupControls();
 addDeviceControls();
 if (sess) whoami(); else showLogin();
-pull(); setInterval(() => { if (!document.hidden) pull(); }, 5000);
+pull(); setInterval(pull, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
 if (db.sales.length + db.expenses.length + db.ppl.length + db.cust.length + db.notes.length === 0)
 // browsers need one tap before the mic can start
@@ -2468,22 +2370,6 @@ function greet() { if (greeted || !sess) return; greeted = true; /* greeting is 
 setTimeout(() => { if (sess) { greet(); setTimeout(() => { if (!speechSynthesis.speaking && !talking) greeted = false; }, 1500); } }, 900);
 document.addEventListener('pointerdown', () => setTimeout(greet, 250), { once: true });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {scope: './'}).catch(() => {});
-/* hands-free */
-{
-var fails=[],pause=0;
-window.kHands=function(){try{return !!(!window.kMicBlocked&&autoVoice&&sess&&!document.hidden&&!singOn&&window.isSecureContext&&navigator.userActivation&&navigator.userActivation.hasBeenActive&&Date.now()>pause)}catch(e){return false}};
-window.addMsg=addMsg;window.kTtsFetch=ttsFetch;
-setInterval(function(){
- try{
-  if(!window.kHands()||talking)return;
-  var a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
-  if(document.getElementById('mic').classList.contains('on'))return;
-  var now=Date.now();fails=fails.filter(function(t){return now-t<30000});
-  if(fails.length>=8){pause=now+60000;fails=[];return}
-  fails.push(now);convo=true;listen('manual');
- }catch(e){}
-},1800);
-}
 })();
 
 </script>
@@ -3523,185 +3409,4 @@ setInterval(function(){
 fill();openDB(apply);
 })();
 </script>
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)},st=function(k,d){try{var v=localStorage.getItem('kaira_'+k);return v===null?d:v}catch(e){return d}},sv=function(k,v){try{localStorage.setItem('kaira_'+k,v)}catch(e){}};
-var APPS=[['azure','☁️','Microsoft Azure','বাংলা ভয়েস'],['gemini','✨','Gemini','Google AI'],['openai','💬','ChatGPT','OpenAI'],['claude','🧠','Claude','Anthropic'],['metallama','🦙','Meta Llama','Llama API'],['lmstudio','🖥','LM Studio','নিজের পিসিতে'],['openrouter','🔀','OpenRouter','শত শত মডেল'],['capcut','🎞','CapCut','ভিডিও এডিট']];
-var box=$('kApps');if(!box)return;
-function mark(){var c=null;try{c=JSON.parse(localStorage.getItem('kaira_ai')||'null')}catch(e){}var cur=c&&c.p,vp=String(st('vprov','auto')).replace(/"/g,'');[].forEach.call(box.children,function(b){var k=b.dataset.k;b.classList.toggle('on',k===cur||(k==='azure'&&vp==='azure'))})}
-APPS.forEach(function(a){var b=document.createElement('button');b.className='kapp';b.dataset.k=a[0];b.innerHTML='<span class="ic">'+a[1]+'</span><span><b>'+a[2]+'</b><small>'+a[3]+'</small></span>';
- b.onclick=function(){
-  if(a[0]==='capcut'){window.open('https://www.capcut.com/editor','_blank');return}
-  if(a[0]==='azure'){var vp=$('vcP');vp.value='azure';vp.dispatchEvent(new Event('change'));(vp.scrollIntoView&&vp.scrollIntoView({block:'center'}));return}
-  var p=$('aiP');p.value=a[0];p.dispatchEvent(new Event('change'));$('aiM').value='';var k=$('aiK');k.scrollIntoView({block:'center'});k.focus();mark()};
- box.appendChild(b)});
-mark();setInterval(mark,3000);
-/* video studio */
-var U=$('vsU'),K=$('vsK');U.value=st('vsu','');K.value=st('vsk','');
-U.onchange=function(){sv('vsu',U.value.trim().replace(/\/$/,''))};K.onchange=function(){sv('vsk',K.value.trim())};
-function base(){return U.value.trim().replace(/\/$/,'')}
-$('vsL').onclick=function(){U.onchange();K.onchange();var T=$('vsT');if(!base()){T.textContent='আগে সার্ভারের লিংক দিন।';return}
- T.textContent='গান লোড হচ্ছে…';fetch(base()+'/music?key='+encodeURIComponent(K.value.trim())).then(function(r){return r.json()}).then(function(j){
-  if(j.error){T.textContent=j.error;return}var m=$('vsM');m.innerHTML='<option value="">গান ছাড়া</option>';(j.music||[]).forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent='🎵 '+x;m.appendChild(o)});
-  T.textContent=(j.music||[]).length?'সংযুক্ত। '+j.music.length+'টি গান পাওয়া গেছে।':'সংযুক্ত। সার্ভারের music ফোল্ডারে গান রাখুন।'}).catch(function(){T.textContent='সার্ভারে সংযোগ হয়নি।'})};
-$('vsG').onclick=function(){var f=$('vsF').files[0],T=$('vsT');U.onchange();K.onchange();
- if(!base())return void(T.textContent='আগে সার্ভারের লিংক দিন।');if(!f)return void(T.textContent='একটা ভিডিও বাছুন।');
- T.textContent='এডিট হচ্ছে… একটু সময় লাগবে।';$('vsG').disabled=true;
- var q='?key='+encodeURIComponent(K.value.trim())+'&style='+$('vsS').value+'&music='+encodeURIComponent($('vsM').value);
- fetch(base()+'/edit'+q,{method:'POST',body:f}).then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.error||r.status)});return r.blob()}).then(function(b){
-  var u=URL.createObjectURL(b),v=$('vsV');v.src=u;v.style.display='';var d=$('vsD');d.href=u;d.style.display='';T.textContent='হয়ে গেছে!'}).catch(function(e){T.textContent='ব্যর্থ: '+e.message}).finally(function(){$('vsG').disabled=false})};
-/* photo filters (on device) */
-function ph(){var f=$('phF').files[0];if(!f)return;var im=new Image();im.onload=function(){var c=$('phC'),sc=Math.min(1,1600/Math.max(im.width,im.height));c.width=im.width*sc;c.height=im.height*sc;var x=c.getContext('2d');x.filter=$('phS').value==='none'?'none':$('phS').value;x.drawImage(im,0,0,c.width,c.height);c.style.display='';var d=$('phD');d.href=c.toDataURL('image/jpeg',.92);d.style.display=''};im.src=URL.createObjectURL(f)}
-$('phF').onchange=ph;$('phS').onchange=ph;
-})();
-</script><script>
-(function(){
-var $=function(i){return document.getElementById(i)};
-function g(k,d){try{var v=localStorage.getItem('kaira_'+k);return v===null?d:v}catch(e){return d}}function p(k,v){try{localStorage.setItem('kaira_'+k,v)}catch(e){}}
-function say(t){if(typeof addMsg==='function')addMsg('a',t);else alert(t)}
-/* Kaira API key */
-function gen(){var b=new Uint8Array(24);crypto.getRandomValues(b);return 'kaira_'+Array.prototype.map.call(b,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
-var kv=$('kkV');if(!g('apikey',''))p('apikey',gen());kv.value=g('apikey','');
-if(!g('vsk','')){p('vsk',kv.value);var vk=$('vsK');if(vk)vk.value=kv.value}
-$('kkC').onclick=function(){try{navigator.clipboard.writeText(kv.value);$('kkC').textContent='কপি হয়েছে'}catch(e){kv.select();document.execCommand('copy')}setTimeout(function(){$('kkC').textContent='কপি'},1500)};
-$('kkN').onclick=function(){if(!confirm('নতুন key বানালে পুরোনোটা আর কাজ করবে না। সার্ভারেও বদলাতে হবে। বানাবেন?'))return;kv.value=gen();p('apikey',kv.value);p('vsk',kv.value);var vk=$('vsK');if(vk)vk.value=kv.value};
-/* Google */
-var tok=null,tc=null,SC='https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/drive.metadata.readonly';
-$('ggI').value=g('gcid','');$('ggI').onchange=function(){p('gcid',$('ggI').value.trim())};
-function load(cb){if(window.google&&google.accounts&&google.accounts.oauth2)return cb();var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=cb;s.onerror=function(){say('Google লাইব্রেরি লোড হয়নি। ইন্টারনেট দেখুন।')};document.head.appendChild(s)}
-function api(u){return fetch(u,{headers:{Authorization:'Bearer '+tok}}).then(function(r){if(r.status===401){tok=null;$('ggS').textContent='সংযুক্ত নয়';$('ggS').className='no';throw new Error('আবার যুক্ত করুন')}if(!r.ok)throw new Error('Google ত্রুটি '+r.status+' (API চালু আছে তো?)');return r.json()})}
-$('ggB').onclick=function(){var id=$('ggI').value.trim();if(!id)return say('আগে Google Client ID দিন।');p('gcid',id);
- load(function(){tc=google.accounts.oauth2.initTokenClient({client_id:id,scope:SC,callback:function(r){if(r.error)return say('Google যুক্ত হয়নি: '+r.error);tok=r.access_token;
-  api('https://www.googleapis.com/oauth2/v3/userinfo').then(function(j){$('ggS').textContent=j.email||'সংযুক্ত';$('ggS').className='ok';say('Google সংযুক্ত হয়েছে: '+(j.email||''))}).catch(function(e){say(e.message)})}});tc.requestAccessToken({prompt:tok?'':'consent'})})};
-function need(){if(!tok){say('আগে "Google দিয়ে যুক্ত করুন" চাপুন।');return false}return true}
-$('ggCal').onclick=function(){if(!need())return;var a=new Date();a.setHours(0,0,0,0);var b=new Date(a);b.setDate(b.getDate()+1);
- api('https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&timeMin='+a.toISOString()+'&timeMax='+b.toISOString()).then(function(j){var it=j.items||[];say(it.length?'আজকের ইভেন্ট:\n'+it.map(function(e){var t=e.start&&(e.start.dateTime?new Date(e.start.dateTime).toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'}):'সারাদিন');return '• '+t+' — '+(e.summary||'(নাম নেই)')}).join('\n'):'আজ কোনো ইভেন্ট নেই।')}).catch(function(e){say(e.message)})};
-$('ggMail').onclick=function(){if(!need())return;
- api('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=5&q=is:unread').then(function(j){var m=j.messages||[];if(!m.length)return say('নতুন কোনো ইমেইল নেই।');
-  return Promise.all(m.map(function(x){return api('https://gmail.googleapis.com/gmail/v1/users/me/messages/'+x.id+'?format=metadata&metadataHeaders=Subject&metadataHeaders=From')})).then(function(r){say('নতুন ইমেইল:\n'+r.map(function(e){var h={};(e.payload.headers||[]).forEach(function(x){h[x.name]=x.value});return '• '+(h.From||'').replace(/<.*>/,'')+' — '+(h.Subject||'(বিষয় নেই)')}).join('\n'))})}).catch(function(e){say(e.message)})};
-$('ggDrv').onclick=function(){if(!need())return;
- api('https://www.googleapis.com/drive/v3/files?pageSize=8&orderBy=modifiedTime%20desc&fields=files(name,modifiedTime)').then(function(j){var f=j.files||[];say(f.length?'সাম্প্রতিক Drive ফাইল:\n'+f.map(function(x){return '• '+x.name}).join('\n'):'কোনো ফাইল পাওয়া যায়নি।')}).catch(function(e){say(e.message)})};
-})();
-</script><script>
-(function(){
-var pad=document.querySelector('#more .pad');if(!pad)return;
-function g(k,d){try{var v=localStorage.getItem('kaira_'+k);return v===null?d:v}catch(e){return d}}function p(k,v){try{localStorage.setItem('kaira_'+k,v)}catch(e){}}
-function tile(t){var b=document.createElement('div');b.className='ktile';b.setAttribute('role','button');b.tabIndex=0;
- b.innerHTML='<span class="ic">'+t.ic+'</span><span><b>'+t.n+'</b><small>'+(t.s||'')+'</small></span>'+(t.edit?'<span class="ed" title="লিংক বদলান">✏️</span>':'');
- function go(){if(t.tab){var x=document.querySelector('#gearP .tabs button[data-p="'+t.tab+'"]');if(x)x.click();return}
-  var u=t.u;if(t.edit){u=g('url_'+t.id,'');if(!u){u=prompt(t.n+'-এর লিংক দিন (https://...)','https://');if(!u||u==='https://')return;p('url_'+t.id,u.trim())}}
-  window.open(u,'_blank','noopener')}
- b.onclick=function(e){if(e.target.classList.contains('ed')){var u=prompt(t.n+'-এর নতুন লিংক',g('url_'+t.id,'https://'));if(u)p('url_'+t.id,u.trim());return}go()};
- b.onkeydown=function(e){if(e.key==='Enter')go()};return b}
-function grid(list){var d=document.createElement('div');d.className='ktiles';list.forEach(function(t){d.appendChild(tile(t))});return d}
-function head(txt){var h=document.createElement('h3');h.textContent=txt;return h}
-/* build new blocks (each tagged with its filter) */
-var blocks=[];function add(cat,el,before){el.dataset.cat=cat;pad.insertBefore(el,before||pad.firstChild);blocks.push(el)}
-var firstSocial=[].filter.call(pad.children,function(c){return c.tagName==='H3'&&c.textContent.indexOf('বিজনেস API')>-1})[0];
-var firstWeb=[].filter.call(pad.children,function(c){return c.tagName==='H3'&&c.textContent.indexOf('Google সংযোগ')>-1})[0];
-var firstDash=[].filter.call(pad.children,function(c){return c.tagName==='H3'&&c.textContent==='ডিভাইস'})[0];
-var firstMedia=[].filter.call(pad.children,function(c){return c.tagName==='H3'&&c.textContent.indexOf('ভিডিও ও ফটো')>-1})[0];
-var sg=grid([{ic:'📘',n:'Facebook (আমার অ্যাপ)',s:'নিজের ওয়েব অ্যাপ',id:'fb',edit:1},{ic:'💬',n:'WhatsApp',s:'ওয়েব',u:'https://web.whatsapp.com'},{ic:'📸',n:'Instagram',s:'খুলুন',u:'https://www.instagram.com'},{ic:'🎵',n:'TikTok',s:'খুলুন',u:'https://www.tiktok.com'},{ic:'📞',n:'IMO',s:'খুলুন',u:'https://imo.im'},{ic:'🅼',n:'Meta Business',s:'Suite',u:'https://business.facebook.com'}]);
-var sh=head('🌐 সোশ্যাল নেটওয়ার্ক');add('social',sh,firstSocial);add('social',sg,firstSocial);
-var wg=grid([{ic:'🎁',n:'ROYAL GIFT BOX SA',s:'আমার ওয়েব অ্যাপ',id:'rgb',edit:1},{ic:'✉️',n:'Gmail',s:'Google',u:'https://mail.google.com'},{ic:'📁',n:'Drive',s:'Google',u:'https://drive.google.com'},{ic:'📅',n:'Calendar',s:'Google',u:'https://calendar.google.com'}]);
-add('web',head('🧩 ওয়েব অ্যাপ ও Google'),firstWeb);add('web',wg,firstWeb);
-var dg=grid([{ic:'💼',n:'Business',s:'বিক্রি ও খরচ',tab:'biz'},{ic:'👥',n:'Contacts',s:'কন্টাক্ট',tab:'ppl'},{ic:'✅',n:'কাজ',s:'Tasks',tab:'tasks'},{ic:'🧠',n:'Memory',s:'মেমোরি',tab:'mem'},{ic:'📝',n:'Notes',s:'নোট',tab:'nts'},{ic:'📄',n:'Documents',s:'ডকুমেন্ট',tab:'docs'}]);
-add('dash',head('📊 ড্যাশবোর্ড'),firstDash);add('dash',dg,firstDash);
-var mg=grid([{ic:'🎬',n:'Studio',s:'ভিডিও/ছবি এডিট',tab:'studio'}]);add('media',mg,firstMedia);
-/* categorise every child by running heading */
-var map=[['AI অ্যাপ','api'],['AI সেটিংস','api'],['GPU','api'],['ভয়েস','api'],['Kaira API','api'],['Auto Edit','media'],['ভিডিও ও ফটো','media'],['বিজনেস API','social'],['সোশ্যাল','social'],['Google','web'],['ওয়েব অ্যাপ','web'],['আমার অ্যাপ','web'],['ড্যাশবোর্ড','dash'],['ডিভাইস','dash'],['নিরাপত্তা','dash']];
-var cat='api';[].forEach.call(pad.children,function(c){
- if(c.dataset.cat){cat=c.dataset.cat;return}
- var h=c.tagName==='H3'?c:null;if(c.id==='aiBox')cat='api';
- if(h){var t=h.textContent;if(t.trim()==='সংযোগ'){cat='social'}else for(var i=0;i<map.length;i++){if(t.indexOf(map[i][0])>-1){cat=map[i][1];break}}}
- c.dataset.cat=cat});
-/* filter bar */
-var F=[['api','🤖 API'],['social','🌐 সোশ্যাল'],['dash','📊 ড্যাশবোর্ড'],['media','🖼 মিডিয়া'],['web','🧩 ওয়েব অ্যাপ']],bar=document.createElement('div');bar.id='kflt';
-function show(k){p('flt',k);[].forEach.call(bar.children,function(b){b.classList.toggle('on',b.dataset.k===k)});[].forEach.call(pad.children,function(c){if(c===bar)return;c.classList.toggle('kh',c.dataset.cat!==k)})}
-F.forEach(function(f){var b=document.createElement('button');b.dataset.k=f[0];b.textContent=f[1];b.onclick=function(){show(f[0])};bar.appendChild(b)});
-pad.insertBefore(bar,pad.firstChild);var lg=pad.querySelector('#lgo');
-show(g('flt','api'));
-/* the logout / erase buttons belong to dashboard */
-[].forEach.call(pad.querySelectorAll('.dn'),function(b){b.dataset.cat='dash'});show(g('flt','api'));
-})();
-</script><script>
-(function(){
-var $=function(i){return document.getElementById(i)};if(!$('aeG'))return;
-var FL={cinematic:'contrast(1.12) saturate(1.1)',vibrant:'contrast(1.08) saturate(1.45)',warm:'sepia(.25) saturate(1.2) contrast(1.05)',soft:'brightness(1.05) contrast(.95) saturate(.9)',bw:'grayscale(1) contrast(1.2)'};
-var busy=false;
-function T(t){$('aeT').textContent=t}
-function once(el,ev){return new Promise(function(res,rej){el.addEventListener(ev,function f(){el.removeEventListener(ev,f);res()});el.addEventListener('error',function(){rej(new Error('ফাইল পড়া যায়নি'))},{once:true})})}
-function pickMime(){var c=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];for(var i=0;i<c.length;i++){try{if(MediaRecorder.isTypeSupported(c[i]))return c[i]}catch(e){}}return ''}
-function builtin(ctx,out,start,L){ /* rights-free synthetic beat + bass line */
- var bpm=118,b=60/bpm,n=Math.ceil(L/b)+1,nz=ctx.createBuffer(1,ctx.sampleRate*0.1,ctx.sampleRate),d=nz.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- var notes=[55,55,65.4,49];
- for(var k=0;k<n;k++){var t=start+k*b;
-  var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(out);o.start(t);o.stop(t+.35);
-  var t2=t+b/2,o2=ctx.createOscillator(),g2=ctx.createGain();o2.type='triangle';o2.frequency.value=notes[Math.floor(k/2)%4];g2.gain.setValueAtTime(.0001,t2);g2.gain.linearRampToValueAtTime(.7,t2+.02);g2.gain.exponentialRampToValueAtTime(.001,t2+b*.45);o2.connect(g2);g2.connect(out);o2.start(t2);o2.stop(t2+b*.5);
-  var h=ctx.createBufferSource(),hf=ctx.createBiquadFilter(),hg=ctx.createGain();h.buffer=nz;hf.type='highpass';hf.frequency.value=7000;hg.gain.setValueAtTime(.18,t2);hg.gain.exponentialRampToValueAtTime(.001,t2+.06);h.connect(hf);hf.connect(hg);hg.connect(out);h.start(t2);}
-}
-$('aeG').onclick=async function(){
- if(busy)return;var vf=$('aeV').files[0],mf=$('aeM').files[0];if(!vf)return T('আগে একটা ভিডিও বাছুন।');
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return T('এই ব্রাউজারে ভিডিও এডিট চলে না। Chrome বা সর্বশেষ Safari ব্যবহার করুন।');
- busy=true;$('aeG').disabled=true;$('aeO').style.display=$('aeD').style.display='none';
- var v=document.createElement('video'),a=null,ctx=null,raf=0,stopFn=null,urls=[];
- function clean(){cancelAnimationFrame(raf);try{v.pause();if(a)a.pause()}catch(e){}try{ctx&&ctx.close()}catch(e){}urls.forEach(function(u){URL.revokeObjectURL(u)});$('aeC').style.display='none';busy=false;$('aeG').disabled=false}
- try{
-  T('ভিডিও পড়ছি…');var vu=URL.createObjectURL(vf);urls.push(vu);v.src=vu;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');await once(v,'loadedmetadata');
-  var L=Math.min(30,v.duration||30);if(!isFinite(L)||L<1)throw new Error('ভিডিওর দৈর্ঘ্য পাওয়া যায়নি');
-  var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();try{await ctx.resume()}catch(e){}
-  var dest=ctx.createMediaStreamDestination(),master=ctx.createDynamicsCompressor();master.threshold.value=-10;master.ratio.value=4;
-  var out=ctx.createGain();out.gain.value=0.0001;master.connect(out);out.connect(dest);
-  /* voice chain: clean + presence + gentle compression */
-  var vs=ctx.createMediaElementSource(v),hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;
-  var pr=ctx.createBiquadFilter();pr.type='peaking';pr.frequency.value=3000;pr.gain.value=3;pr.Q.value=1;
-  var vc=ctx.createDynamicsCompressor();vc.threshold.value=-26;vc.ratio.value=3;
-  var vg=ctx.createGain();vg.gain.value=1.15;vs.connect(hp);hp.connect(pr);pr.connect(vc);vc.connect(vg);vg.connect(master);
-  var vA=ctx.createAnalyser();vA.fftSize=1024;vg.connect(vA);var vBuf=new Uint8Array(vA.fftSize);
-  /* music chain: bass shelf */
-  var bassDb=+$('aeB').value,mg=ctx.createGain(),bs=ctx.createBiquadFilter();bs.type='lowshelf';bs.frequency.value=110;bs.gain.value=bassDb;
-  var mA=ctx.createAnalyser();mA.fftSize=1024;mA.smoothingTimeConstant=.2;var mBuf=new Uint8Array(mA.frequencyBinCount);
-  mg.gain.value=.5;bs.connect(mg);mg.connect(master);
-  var pre=ctx.createGain();pre.connect(bs);pre.connect(mA);
-  if(mf){var mu=URL.createObjectURL(mf);urls.push(mu);a=new Audio();a.src=mu;a.loop=true;a.preload='auto';await once(a,'loadedmetadata');var ms=ctx.createMediaElementSource(a);ms.connect(pre)}
-  var cv=$('aeC'),W=720,H=1280;cv.width=W;cv.height=H;cv.style.display='block';var g=cv.getContext('2d'),hasF='filter' in g;
-  var stream=cv.captureStream(30);dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
-  var mime=pickMime(),rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6}),chunks=[];
-  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-  var done=new Promise(function(res){rec.onstop=res});
-  v.currentTime=0;await new Promise(function(r){if(v.readyState>=2)r();else v.addEventListener('canplay',r,{once:true})});
-  var t0=ctx.currentTime+.05;if(!mf)builtin(ctx,pre,t0,L+1);
-  var now=ctx.currentTime;out.gain.setValueAtTime(.0001,now);out.gain.linearRampToValueAtTime(1,now+.8);out.gain.setValueAtTime(1,now+Math.max(.9,L-1.4));out.gain.linearRampToValueAtTime(.0001,now+L);
-  rec.start(250);await v.play();if(a){a.currentTime=0;await a.play()}
-  var fx=$('aeE').value==='1',base=FL[$('aeS').value]||'',hist=[],pulse=0,lastB=0,start=performance.now(),duckT=0;
-  T('এডিট হচ্ছে… 0 / '+Math.round(L)+' সেকেন্ড');
-  await new Promise(function(res){
-   function frame(){
-    var el=(performance.now()-start)/1000,vt=v.currentTime;
-    if(vt>=L||v.ended||el>L+3){res();return}
-    /* beat detection from the bass band */
-    mA.getByteFrequencyData(mBuf);var e=(mBuf[1]+mBuf[2]+mBuf[3]+mBuf[4])/4;hist.push(e);if(hist.length>40)hist.shift();
-    var avg=hist.reduce(function(x,y){return x+y},0)/hist.length,tn=performance.now();
-    if(e>avg*1.22&&e>95&&tn-lastB>230){pulse=1;lastB=tn}else pulse*=.86;
-    /* duck music when someone speaks */
-    vA.getByteTimeDomainData(vBuf);var s2=0;for(var i=0;i<vBuf.length;i++){var x=(vBuf[i]-128)/128;s2+=x*x}var rms=Math.sqrt(s2/vBuf.length);
-    var target=rms>.025?.14:.5;if(tn-duckT>120){mg.gain.setTargetAtTime(target,ctx.currentTime,.18);duckT=tn}
-    /* draw */
-    var sw=v.videoWidth,sh=v.videoHeight,kb=1+.05*(vt/L),zm=kb+(fx?.07*pulse:0),sc=Math.max(W/sw,H/sh)*zm,dw=sw*sc,dh=sh*sc;
-    g.save();if(hasF)g.filter=base+(fx?' brightness('+(1+.2*pulse).toFixed(3)+')':'');
-    g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);g.restore();
-    var gr=g.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.72);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.38)');g.fillStyle=gr;g.fillRect(0,0,W,H);
-    if(fx&&pulse>.5){g.fillStyle='rgba(255,255,255,'+(.12*pulse).toFixed(3)+')';g.fillRect(0,0,W,H)}
-    var fa=vt<.6?1-vt/.6:(vt>L-.8?(vt-(L-.8))/.8:0);if(fa>0){g.fillStyle='rgba(0,0,0,'+Math.min(1,fa).toFixed(3)+')';g.fillRect(0,0,W,H)}
-    T('এডিট হচ্ছে… '+Math.floor(vt)+' / '+Math.round(L)+' সেকেন্ড');
-    raf=requestAnimationFrame(frame)}
-   raf=requestAnimationFrame(frame);stopFn=res});
-  rec.stop();await done;
-  var blob=new Blob(chunks,{type:(rec.mimeType||mime||'video/webm').split(';')[0]});if(blob.size<2000)throw new Error('ভিডিও তৈরি হয়নি');
-  var ou=URL.createObjectURL(blob),o=$('aeO');o.src=ou;o.style.display='';var d=$('aeD');d.href=ou;d.download='kaira-edit.'+(blob.type.indexOf('mp4')>-1?'mp4':'webm');d.style.display='';
-  urls=urls.filter(function(u){return u!==ou});T('হয়ে গেছে! '+Math.round(L)+' সেকেন্ডের ভিডিও তৈরি।');
- }catch(e){T('ব্যর্থ: '+(e&&e.message||e))}finally{clean()}
-};
-document.addEventListener('visibilitychange',function(){if(document.hidden&&busy)T('স্ক্রিন খোলা রাখুন, না হলে এডিট থেমে যাবে।')});
-})();
-</script></body></html>
+</body></html>
