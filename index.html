@@ -57,8 +57,8 @@ h3{margin:12px 0 4px;font-size:14px;color:var(--ac)}
 body:not(.kon) #kaira{opacity:0;visibility:hidden}
 #kv,#kvi,#kvh,#kvc{opacity:0;transition:opacity .35s ease;pointer-events:none;background:transparent}#kv.on,#kvi.on,#kvh.on,#kvc.on{opacity:1}
 #kbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.8);transform:scale(1.25)}
-#kc,#kv,#kvi,#klip,#kvh,#kvc{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);width:min(88vw,420px);height:auto;transform:translateX(-50%);animation:kb 6s ease-in-out infinite;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 86%,transparent 100%)}
-@media (max-width:899px){#kc,#kv,#kvi,#klip,#kvh,#kvc{left:50%;top:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:50% 16%;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%)}}
+#kc,#kv,#kvi,#klip,#kvh,#kvc,#kph{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);width:min(88vw,420px);height:auto;transform:translateX(-50%);animation:kb 6s ease-in-out infinite;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 86%,transparent 100%)}
+@media (max-width:899px){#kc,#kv,#kvi,#klip,#kvh,#kvc,#kph{left:50%;top:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:50% 16%;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%)}}
 @keyframes kb{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) translateY(-4px) scale(1.02)}}
 #kaira::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,6,20,.6),transparent 22%,transparent 48%,rgba(8,6,20,.9))}
 body>*:not(#kaira){position:relative;z-index:1}
@@ -218,13 +218,19 @@ body.kon #log .m.cap.gone{display:none}
 #kgs .gl2{display:flex;flex-direction:column;gap:6px;margin:10px 0}#kgs .gl2 a{color:#73e2c0;font-size:13px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #kgs .go{display:inline-block;background:linear-gradient(135deg,#ff9ec4,#ffc79a);color:#3a1446;border-radius:14px;padding:9px 14px;font-weight:700;text-decoration:none}
 </style>
+<style id="ktheme3">
+#kph{animation:none;display:none}body.kph #kph{display:block}
+body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility:hidden!important}
+#ktoast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);transform:translateX(-50%);z-index:70;background:rgba(32,13,44,.95);color:#fff2ec;padding:10px 16px;border-radius:16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:86vw;text-align:center}#ktoast.on{opacity:1}
+</style>
+
 
 </head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
 <header><h1 style="display:flex;align-items:center;gap:8px"><img alt="" src="icon-192.png" style="width:30px;height:30px;border-radius:50%;box-shadow:0 0 8px #b04cff">KAIRA</h1></header>
 <div class="greet" id="greet"></div><div class="st" id="st"></div>
-<button id="ksing" aria-label="গান" title="কায়রা সাথে গাইবে">🎤</button><button id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button class="sm" id="lang" style="display:none">বাংলা</button><div class="gs"><span class="gl">ভয়েস</span><div class="gr"><button class="sm" id="av">Auto voice: ON</button><button class="sm" id="tgl">Wake: ON</button><button class="sm" id="vtest">🔊 Voice test</button></div></div><div class="gs"><span class="gl">Assistant Avatar</span><div class="gr av"><select id="avSel" aria-label="Assistant avatar"></select><button class="sm" id="avAdd">➕ নতুন</button><button class="sm" id="avDel">🗑</button></div></div><div class="gs"><span class="gl">এই Avatar-এর ভিডিও</span><div class="gr g2"><button class="sm" id="mvI">🎬 Idle HD</button><button class="sm" id="mvT">🗣 Talk HD</button><button class="sm" id="mvH">😊 Happy</button><button class="sm" id="mvC">😟 Concern</button></div></div></div><div class="tabs"><button class="on" data-p="talk">Talk</button><button data-p="biz">Business</button><button data-p="ppl">Contacts</button><button data-p="tasks">Tasks</button><button data-p="mem">Memory</button><button data-p="nts">Notes</button><button data-p="docs">Docs</button><button data-p="studio">Studio</button><button data-p="more">More</button><button data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
+<button id="ksing" aria-label="গান" title="কায়রা সাথে গাইবে">🎤</button><button id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button class="sm" id="lang" style="display:none">বাংলা</button><div class="gs"><span class="gl">ভয়েস</span><div class="gr"><button class="sm" id="av">Auto voice: ON</button><button class="sm" id="tgl">Wake: ON</button><button class="sm" id="vtest">🔊 Voice test</button></div></div><div class="gs"><span class="gl">Assistant Avatar</span><div class="gr av"><select id="avSel" aria-label="Assistant avatar"></select><button class="sm" id="avAdd">➕ ছবি</button><button class="sm" id="avG" title="গলা">♀</button><button class="sm" id="avDel">🗑</button></div></div><div class="gs"><span class="gl">এই Avatar-এর ভিডিও</span><div class="gr g2"><button class="sm" id="mvI">🎬 Idle HD</button><button class="sm" id="mvT">🗣 Talk HD</button><button class="sm" id="mvH">😊 Happy</button><button class="sm" id="mvC">😟 Concern</button></div></div></div><div class="tabs"><button class="on" data-p="talk">Talk</button><button data-p="biz">Business</button><button data-p="ppl">Contacts</button><button data-p="tasks">Tasks</button><button data-p="mem">Memory</button><button data-p="nts">Notes</button><button data-p="docs">Docs</button><button data-p="studio">Studio</button><button data-p="more">More</button><button data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
 
 <div class="pane on" id="talk">
 <div class="stage" id="stage"><svg class="av" viewBox="0 0 200 250">
@@ -591,7 +597,7 @@ function mkUtts(spoken) {
     u.onboundary = e => { try { if (window.KairaMouth && (e.name === 'word' || !e.name)) { const w = (p.slice(e.charIndex).match(/^\S+/) || [''])[0].replace(/[,।!?.]/g, ''); KairaMouth.word(w.length || 3, u.rate); } } catch (x) {} };
     if (/^[A-Za-z]/.test(p)) { u.lang = enVoice ? enVoice.lang : 'en-US'; if (enVoice) u.voice = enVoice; u.rate = Math.min(1, vRate + .05); }
     else { u.lang = bnVoice ? bnVoice.lang : 'bn-IN'; if (bnVoice) u.voice = bnVoice; u.rate = vRate; }
-    u.pitch = 1; u.volume = 1; return u;
+    u.pitch = window.kGender === 'm' ? 0.72 : 1.05; u.volume = 1; return u;
   });
 }
 function fillVoiceUI() {
@@ -674,6 +680,30 @@ function closeCloudMic() {
   cloudStreamObj = null;
 }
 // returns true when handled, false to fall back to the browser's own speech recognition
+async function sttGemini(key, b64) {
+  for (const m of [DEF.gemini, 'gemini-2.5-flash']) {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'audio/wav', data: b64 } }, { text: 'Transcribe this speech exactly as spoken. The language is ' + (lang === 'bn' ? 'Bengali (Bangla), possibly mixed with English words' : 'English') + '. Write Bengali in Bengali script. Output only the transcript. If there is no speech, output nothing.' }] }] }) });
+    if (r.ok) { const j = await r.json(); return (((j.candidates || [{}])[0].content || { parts: [] }).parts || []).map(p => p.text || '').join('').trim(); }
+    if ([401, 403, 429].includes(r.status)) break;
+  }
+  return null;
+}
+async function sttOpenAI(key, b64) {
+  const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const fd = new FormData(); fd.append('file', new Blob([u8], { type: 'audio/wav' }), 'a.wav'); fd.append('model', 'gpt-4o-mini-transcribe'); fd.append('language', lang === 'bn' ? 'bn' : 'en');
+  const r = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd });
+  if (!r.ok) return null; const j = await r.json(); return String(j.text || '').trim();
+}
+async function sttAny(b64) {
+  const cfg = store.get('ai', null), alts = store.get('aiAlt', []) || [], vk = String(store.get('vkey', '') || '').trim(), c = [];
+  const add = (p, k) => { if (k && !c.some(x => x.p === p && x.k === k)) c.push({ p, k }); };
+  if (vk) add(/^sk-/.test(vk) ? 'openai' : 'gemini', vk);
+  [cfg].concat(alts).forEach(a => { if (a && a.key && (a.p === 'gemini' || a.p === 'openai')) add(a.p, a.key); });
+  for (const x of c) { try { const t = x.p === 'gemini' ? await sttGemini(x.k, b64) : await sttOpenAI(x.k, b64); if (t !== null) return { ok: true, status: 200, j: { text: t } }; } catch (e) {} }
+  return callFn({ stt: { mime: 'audio/wav', data: b64 } });
+}
+window.KSTT = sttAny;
 async function cloudListen() {
   const AC = window.AudioContext || window.webkitAudioContext;
   const handle = { aborted: false, fin: null, abort() { this.aborted = true; if (this.fin) this.fin(false); } };
@@ -723,7 +753,7 @@ async function cloudListen() {
   const all = new Float32Array(total); let off = 0; chunks.forEach(c => { all.set(c, off); off += c.length; });
   setStatus(L('বুঝছি…', 'Understanding…'));
   let r;
-  try { r = await callFn({ stt: { mime: 'audio/wav', data: wavB64(all, ctx.sampleRate) } }); }
+  try { r = await sttAny(wavB64(all, ctx.sampleRate)); }
   catch (e) { cloudFail++; setStatus(L('কথা বোঝা যায়নি (সংযোগ)।', 'Could not reach the server.')); return false; }
   if (!r.ok) { cloudFail++; setStatus(L('কথা বোঝা যায়নি: ', 'Speech failed: ') + String(r.j.error || r.status).slice(0, 80)); return false; }
   cloudFail = 0;
@@ -923,7 +953,7 @@ window.Emo = (() => {
   const D = { nod: 800, tilt: 2400, bounce: 900, pop: 450, lean: 2200 };
   function gesture(g) {
     if (reduce) return; g = K[g] ? g : 'nod';
-    ['kv', 'kvi', 'kvh', 'kvc'].forEach(id => { const e = document.getElementById(id); if (e && e.animate) e.animate(K[g], { duration: D[g], easing: 'ease-in-out' }); });
+    ['kv', 'kvi', 'kvh', 'kvc', 'kph'].forEach(id => { const e = document.getElementById(id); if (e && e.animate) e.animate(K[g], { duration: D[g], easing: 'ease-in-out' }); });
   }
   function sense(raw) {
     window.kEmo = ''; window.kEmoR = null; const t = String(raw || '');
@@ -986,11 +1016,11 @@ window.Greet = (() => {
     let ok = false; try { ok = !!sess; } catch (e) {}
     if (!ok) { if (++tries < 40) setTimeout(boot, 1500); return; }
     if (navigator.userActivation && navigator.userActivation.hasBeenActive) return hello();
-    const once = () => { document.removeEventListener('pointerdown', once, true); setTimeout(hello, 400); };
-    document.addEventListener('pointerdown', once, true);
+    const once = () => { ['touchend', 'click'].forEach(e => document.removeEventListener(e, once, true)); setTimeout(hello, 350); };
+    ['touchend', 'click'].forEach(e => document.addEventListener(e, once, true));
   }
   setTimeout(boot, 1500);
-  return { intercept };
+  return { intercept, skip() { done = true; state = ''; } };
 })();
 window.PlusMenu = (() => {
   const css = document.createElement('style');
@@ -1000,7 +1030,7 @@ window.PlusMenu = (() => {
   document.head.appendChild(css);
   const menu = document.createElement('div'); menu.id = 'kpm'; document.body.appendChild(menu);
   const go = u => window.open(u, '_blank', 'noopener');
-  const items = [['🖼', 'ছবি বাছাই', () => $('fil').click()], ['📞', 'ভিডিও কল', () => Call.start()], ['📷', 'ক্যামেরা চালু/বন্ধ', () => (KCam.isOn() ? KCam.off() : KCam.on())],
+  const items = [['🖼', 'ছবি বাছাই', () => $('fil').click()], ['🎵', 'গান শোনাও', () => { const t = prompt('কী নিয়ে গান? (খালি রাখলে কাইরা নিজে ঠিক করবে)'); if (t !== null) run('গান গাও' + (t.trim() ? ': ' + t.trim() : '')); }], ['📞', 'ভিডিও কল', () => Call.start()], ['📷', 'ক্যামেরা চালু/বন্ধ', () => (KCam.isOn() ? KCam.off() : KCam.on())],
     ['💬', 'WhatsApp', () => go('https://wa.me/')], ['📘', 'Facebook', () => go('https://www.facebook.com/')], ['🗨️', 'Imo', () => go('https://imo.im/')], ['📊', 'Meta Business Suite', () => go('https://business.facebook.com/latest/home')]];
   items.forEach(it => { const b = document.createElement('button'); b.textContent = it[0] + '  ' + it[1]; b.onclick = () => { menu.classList.remove('on'); it[2](); }; menu.appendChild(b); });
   document.addEventListener('pointerdown', e => { if (menu.classList.contains('on') && !menu.contains(e.target) && !(e.target.closest && e.target.closest('#att'))) menu.classList.remove('on'); }, true);
@@ -1057,6 +1087,44 @@ window.GS = (() => {
   }
   return { handle };
 })();
+window.Music = (() => {
+  let ctx = null, master = null, timer = 0, on = false, step = 0, deg = 4, drones = [];
+  const SC = [0, 2, 4, 7, 9];
+  const fr = semi => 130.81 * Math.pow(2, semi / 12);
+  function pluck(freq, t, dur, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.value = freq; lp.type = 'lowpass'; lp.frequency.value = 2200;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function beat() {
+    if (!on || !ctx) return; const t = ctx.currentTime + 0.04;
+    deg = Math.max(0, Math.min(9, deg + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
+    if (Math.random() < 0.82) pluck(fr(SC[deg % 5] + 12 * Math.floor(deg / 5) + 12), t, 1.3, 0.11);
+    if (step % 4 === 0) pluck(fr(SC[(step / 4) % 5] - 12), t, 1.8, 0.1);
+    step++;
+  }
+  function start() {
+    if (on) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = window.__kctx || (window.__kctx = new AC()); try { ctx.resume(); } catch (e) {}
+      master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1.5); master.connect(ctx.destination);
+      drones = [fr(0), fr(7), fr(12)].map(f => { const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 420; g.gain.value = 0.035; o.connect(lp); lp.connect(g); g.connect(master); o.start(); return o; });
+      on = true; step = 0; timer = setInterval(beat, 480);
+    } catch (e) { on = false; }
+  }
+  function stop() {
+    if (!on) return; on = false; clearInterval(timer);
+    try { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3); } catch (e) {}
+    const d = drones, m = master; drones = [];
+    setTimeout(() => { d.forEach(o => { try { o.stop(); } catch (e) {} }); try { m.disconnect(); } catch (e) {} }, 1500);
+  }
+  return { start, stop, get on() { return on; } };
+})();
+setInterval(() => { if (window.kSing && !talking && Date.now() - (window.kSingAt || 0) > 4000) { window.kSing = false; if (window.Music) window.Music.stop(); } }, 1000);
+window.KVision = KCam.vision;
+setTimeout(() => { window.kAud = aud; }, 0);
 window.kSys = b => {
   let t = b; const n = window.kName;
   if (n && n !== 'Kaira') t = t.replace(/Kaira|কাইরা/g, n);
@@ -1071,6 +1139,25 @@ window.kSys = b => {
     const now = Date.now(); if (now - (window.kLastUser || 0) < 45000 || now - last < 60000) return;
     last = now; say(Q[i++ % Q.length], null, 'happy');
   }, 15000);
+})();
+(() => {
+  const P = new URLSearchParams(location.search), q = (P.get('q') || '').trim(), call = P.get('call'), mic = P.get('mic'), sing = P.get('sing');
+  if (!q && !call && !mic && !sing) return;
+  if (window.Greet) window.Greet.skip();
+  let tries = 0;
+  const go = () => {
+    let ok = false; try { ok = !!sess; } catch (e) {}
+    if (!ok) { if (++tries < 40) setTimeout(go, 750); return; }
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    const act = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+    if (q) run(q); else if (call) Call.start(); else if (sing) run('একটা গান গাও'); else if (mic) listen('manual');
+    if (!act) {
+      const hint = document.createElement('div'); hint.id = 'ktoast'; hint.className = 'on'; hint.textContent = 'শুনতে স্ক্রিনে একবার ট্যাপ করুন'; document.body.appendChild(hint); setTimeout(() => hint.classList.remove('on'), 5000);
+      const once = () => { ['touchend', 'click'].forEach(e => document.removeEventListener(e, once, true)); if (q) setTimeout(() => { try { $('rep').click(); } catch (e) {} }, 900); };
+      ['touchend', 'click'].forEach(e => document.addEventListener(e, once, true));
+    }
+  };
+  setTimeout(go, 1200);
 })();
 (() => {
   const vt = document.getElementById('vtest'); if (!vt) return;
@@ -1700,7 +1787,7 @@ async function ttsGemini(text, key) {
   for (const m of TTS_MODELS) {
     try {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: 'Say in a soft, gentle, misty, warm and graceful female voice, at a calm unhurried pace' + (window.kTone || '') + '. Pronounce Bengali in pure standard form and English words clearly: ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Achernar' } } } } }) });
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'Say in a ' + (window.kGender === 'm' ? 'warm, deep, calm and confident male' : 'soft, gentle, misty, warm and graceful female') + ' voice, at a calm unhurried pace' + (window.kTone || '') + (window.kSing ? ', singing the words slowly in a sweet melodic tune with clear musical pitch and gently stretched vowels, like a soft Bengali song' : '') + '. Pronounce Bengali in pure standard form and English words clearly: ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: window.kGender === 'm' ? 'Charon' : 'Achernar' } } } } }) });
       const j = await r.json().catch(() => ({}));
       const a = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts[0].inlineData;
       if (r.ok && a) return { ok: true, status: 200, j: { audio: a.data, rate: 24000 } };
@@ -1713,7 +1800,7 @@ async function ttsGemini(text, key) {
 async function ttsOpenAI(text, key) {
   try {
     const r = await fetch('https://api.openai.com/v1/audio/speech', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-      body: JSON.stringify({ model: 'gpt-4o-mini-tts', voice: 'coral', input: text, instructions: 'Speak in clear, standard Bengali with correct pronunciation. Warm, natural and calm, at a steady pace' + (window.kTone || '') + '.', response_format: 'pcm' }) });
+      body: JSON.stringify({ model: 'gpt-4o-mini-tts', voice: window.kGender === 'm' ? 'onyx' : 'coral', input: text, instructions: 'Speak in clear, standard Bengali with correct pronunciation. Warm, natural and calm, at a steady pace' + (window.kTone || '') + (window.kSing ? '. Sing the words slowly in a sweet melodic tune with clear musical pitch, like a soft song' : '') + '.', response_format: 'pcm' }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); return { ok: false, status: r.status, j: { error: (j.error && j.error.message) || 'tts' } }; }
     const u = new Uint8Array(await r.arrayBuffer()); let bin = '';
     for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
@@ -1740,6 +1827,7 @@ async function playCloud(text, pre) {
   h.setUint16(32, 2, true); h.setUint16(34, 16, true); w(36, 'data'); h.setUint32(40, n, true);
   let peak = 0; const smp = new Int16Array(pcm.buffer, 0, n >> 1);
   for (let i = 0; i < smp.length; i += 8) { const a = Math.abs(smp[i]); if (a > peak) peak = a; }
+  try { const hop = Math.max(1, Math.round(rate * 0.04)), e = []; for (let i = 0; i < smp.length; i += hop) { let sum = 0, c = 0; for (let j = i; j < Math.min(i + hop, smp.length); j += 3) { sum += smp[j] * smp[j]; c++; } e.push(Math.sqrt(sum / (c || 1)) / 32768); } const so = e.slice().sort((a, b) => a - b); window.kEnv = { e, p: Math.max(0.02, so[Math.floor(so.length * 0.92)] || 0.05) }; } catch (x) {}
   lastTtsInfo = ((n / 2) / rate).toFixed(1) + ' সেকেন্ড, শব্দের মাত্রা ' + peak + '/32767';
   if (lastUrl) { try { URL.revokeObjectURL(lastUrl); } catch (e) {} }
   const wav = new Blob([h.buffer, pcm], { type: 'audio/wav' });
@@ -1937,7 +2025,15 @@ if ('speechSynthesis' in window) { const ov = speechSynthesis.onvoiceschanged; s
 voiceInfo();
 
 /* iOS: unlock speech on the first tap so replies can be spoken */
-document.addEventListener('pointerdown', () => { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }, { once: true });
+const SIL = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let unl = false;
+const unlockAll = () => {
+  if (unl) return; unl = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+  try { if (aud.paused) { aud.src = SIL; const p = aud.play(); if (p && p.then) p.then(() => { aud.pause(); try { aud.currentTime = 0; } catch (e) {} }).catch(() => { unl = false; }); } } catch (e) {}
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { window.__kctx = window.__kctx || new AC(); window.__kctx.resume(); } } catch (e) {}
+};
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAll, { capture: true, passive: true }));
 
 
 /* ---------- ছবি/ভিডিও পাঠানো + কমান্ড মতো এডিট, Auto voice ---------- */
@@ -2156,6 +2252,7 @@ fillVoiceUI();
 /* ---------- গান: কায়রা আপনার সাথে গায় / নিজে সুরে গায় ---------- */
 let singStream = null, singCtx = null, singRaf = 0;
 function singStop(quiet) {
+  window.kSing = false; if (window.Music) window.Music.stop();
   const was = singOn; singOn = false; cancelAnimationFrame(singRaf);
   try { singStream && singStream.getTracks().forEach(t => t.stop()); } catch (e) {}
   try { singCtx && singCtx.close(); } catch (e) {}
@@ -2186,7 +2283,9 @@ async function singAlong(on) {
 }
 /* লাইন ধরে সুর করে পড়া: প্রতি লাইনে আলাদা পিচ, ধীর গতি, মুখ কথার তালে নড়ে */
 function singLyrics(text) {
+  if (cloudOn()) { window.kSing = true; window.kSingAt = Date.now(); if (window.Music) window.Music.start(); speak(String(text)); return; }
   if (!('speechSynthesis' in window)) { say('এই ব্রাউজারে কায়রা গাইতে পারবে না।', null, 'concern'); return; }
+  if (window.Music) window.Music.start();
   const lines = (prepSpeech(text).match(/[^।!?\n]+[।!?]*/g) || []).map(x => x.trim()).filter(x => x.length > 1).slice(0, 16);
   if (!lines.length) return;
   stopRec(); try { speechSynthesis.cancel(); } catch (e) {}
@@ -2194,7 +2293,7 @@ function singLyrics(text) {
   const tune = [1.15, 1.4, 1.25, 1.55, 1.2, 1.45];
   talking = true; mood('speak', 'গাইছি 🎵');
   let left = 0, li = 0;
-  const done = () => { if (g !== spkGen) return; talking = false; armedUntil = Date.now() + 10000; mood('', 'শান্ত'); if (wakeOn && !rec) listen('wake'); };
+  const done = () => { if (g !== spkGen) return; if (window.Music) window.Music.stop(); talking = false; armedUntil = Date.now() + 10000; mood('', 'শান্ত'); if (wakeOn && !rec) listen('wake'); };
   lines.forEach(line => mkUtts(line).forEach(u => {
     u.pitch = tune[li % tune.length]; u.rate = Math.max(.6, vRate * .8); li++; left++;
     u.onend = u.onerror = () => { if (g !== spkGen) return; left--; if (left <= 0) done(); };
@@ -3189,7 +3288,7 @@ function put(k,b){if(!db)return;try{var o=db.transaction('v','readwrite').object
 function get(k,cb){if(!db)return cb();try{var q=db.transaction('v').objectStore('v').get(K(k));q.onsuccess=function(){cb(q.result)};q.onerror=function(){cb()}}catch(e){cb()}}
 function letterFace(n){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,160,160);g.addColorStop(0,'#ff9ec4');g.addColorStop(1,'#ffc79a');x.fillStyle=g;x.fillRect(0,0,160,160);x.fillStyle='#3a1446';x.font='700 84px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText((n||'?').trim().charAt(0).toUpperCase(),80,88);return c.toDataURL('image/png')}
 function ident(face){var h=document.querySelector('header h1'),img=h&&h.querySelector('img'),a=avs.filter(function(x){return x.id===cur})[0]||avs[0];
- window.kName=cur==='d'?'Kaira':a.name;if(h&&h.lastChild&&h.lastChild.nodeType===3)h.lastChild.textContent=cur==='d'?'KAIRA':a.name.toUpperCase();
+ window.kName=cur==='d'?'Kaira':a.name;window.kGender=a.g||'f';var gb=document.getElementById('avG');if(gb)gb.textContent=window.kGender==='m'?'♂':'♀';if(h&&h.lastChild&&h.lastChild.nodeType===3)h.lastChild.textContent=cur==='d'?'KAIRA':a.name.toUpperCase();
  if(img)img.src=face||'icon-192.png';document.documentElement.style.setProperty('--kp',face?'url('+face+')':'url(icon-192.png)');
  var g=document.getElementById('greet');if(g&&cur!=='d'&&g.textContent.indexOf('কাইরা')>-1)g.textContent=g.textContent.replace('কাইরা',a.name);}
 function poster(){if(!kr)return;if(cur==='d'){kr.style.backgroundImage='';ident(null);return}
@@ -3204,14 +3303,72 @@ function mk(k,b){
  v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';v.src=URL.createObjectURL(b);ki.parentNode.appendChild(v);V[k]=v;}
 function lab(k){var b=document.getElementById(BT[k]);if(b)b.textContent=NM[k]+((V[k]||W[k])?' ✓':'');}
 function fill(){var s=document.getElementById('avSel');if(!s)return;s.innerHTML='';avs.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name;if(a.id===cur)o.selected=true;s.appendChild(o)})}
-function apply(){if(kr)kr.style.backgroundImage=cur==='d'?'':'none';var cu=avs.filter(function(x){return x.id===cur})[0];ident(cur==='d'?null:letterFace(cu&&cu.name));SL.forEach(function(k){mk(k,null)});fill();saveAv();SL.forEach(function(k){get(k,function(b){if(b)mk(k,b);lab(k)})});}
+function apply(){if(kr)kr.style.backgroundImage=cur==='d'?'':'none';var cu=avs.filter(function(x){return x.id===cur})[0],isP=!!(cu&&cu.kind==='photo');document.body.classList.toggle('kph',isP);PH.on=false;ident(cur==='d'?null:letterFace(cu&&cu.name));SL.forEach(function(k){mk(k,null)});fill();saveAv();if(isP)loadPhoto(cu);else SL.forEach(function(k){get(k,function(b){if(b)mk(k,b);lab(k)})});}
 var inp=document.createElement('input');inp.type='file';inp.accept='video/*';inp.hidden=true;document.body.appendChild(inp);var pk='';
 SL.forEach(function(k){var b=document.getElementById(BT[k]);if(!b)return;
  b.onclick=function(){if((V[k]||W[k])&&!confirm('নতুন ভিডিও বাছাই করবেন? (Cancel চাপলে এই ক্লিপ মুছে যাবে)')){put(k,null);mk(k,null);if(k==='idle'&&kr)kr.style.backgroundImage='';lab(k);return}pk=k;inp.value='';inp.click();};});
 inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f||!pk)return;put(pk,f);mk(pk,f);lab(pk);};
 var sel=document.getElementById('avSel');if(sel)sel.onchange=function(){cur=sel.value;apply()};
-var ad=document.getElementById('avAdd');if(ad)ad.onclick=function(){var n=prompt('নতুন Avatar-এর নাম?');if(!n)return;var id='a'+Date.now().toString(36);avs.push({id:id,name:n.slice(0,24)});cur=id;apply();alert('এখন 🎬 Idle ও 🗣 Talk বাটন দিয়ে এই Avatar-এর ভিডিও দিন (😊 😟 ঐচ্ছিক)।')};
-var dl=document.getElementById('avDel');if(dl)dl.onclick=function(){if(cur==='d'){alert('ডিফল্ট Avatar মোছা যাবে না।');return}if(!confirm('এই Avatar মুছে ফেলবেন?'))return;SL.forEach(function(k){put(k,null)});avs=avs.filter(function(a){return a.id!==cur});cur='d';apply()};
+var pin=document.createElement('input');pin.type='file';pin.accept='image/*';pin.hidden=true;document.body.appendChild(pin);
+var ad=document.getElementById('avAdd');if(ad)ad.onclick=function(){pin.value='';pin.click()};
+pin.onchange=function(){var f=pin.files&&pin.files[0];if(f)newPhoto(f)};
+var ag=document.getElementById('avG');if(ag)ag.onclick=function(){var a=avs.filter(function(x){return x.id===cur})[0];if(!a||a.id==='d'){toast('ডিফল্ট Kaira-র গলা নারীর।');return}a.g=a.g==='m'?'f':'m';saveAv();window.kGender=a.g;ag.textContent=a.g==='m'?'♂':'♀';toast(a.g==='m'?'এখন পুরুষের গলা':'এখন নারীর গলা')};
+var dl=document.getElementById('avDel');if(dl)dl.onclick=function(){if(cur==='d'){alert('ডিফল্ট Avatar মোছা যাবে না।');return}if(!confirm('এই Avatar মুছে ফেলবেন?'))return;SL.concat(['photo']).forEach(function(k){put(k,null)});try{localStorage.removeItem('kaira_lm_'+cur)}catch(e){}avs=avs.filter(function(a){return a.id!==cur});cur='d';apply()};
+var PH={on:false,base:null,lm:null,W:0,H:0,skin:'rgb(224,184,160)',cx:null};
+var cv=document.createElement('canvas');cv.id='kph';if(kr)kr.appendChild(cv);
+var OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+var REYE=[33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7],LEYE=[263,466,388,387,386,385,384,398,362,382,381,380,374,373,390,249];
+function Pp(i){var p=PH.lm[i];return[p.x*PH.W,p.y*PH.H]}
+function toast(t){var e=document.getElementById('ktoast');if(!e){e=document.createElement('div');e.id='ktoast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},3500)}
+function setPhoto(img,lm){var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,sc=Math.min(1,1080/Math.max(iw,ih));
+ PH.W=Math.round(iw*sc);PH.H=Math.round(ih*sc);PH.lm=lm;cv.width=PH.W;cv.height=PH.H;PH.cx=cv.getContext('2d');
+ var b=document.createElement('canvas');b.width=PH.W;b.height=PH.H;var x=b.getContext('2d');x.drawImage(img,0,0,PH.W,PH.H);PH.base=b;
+ try{var a=Pp(50),c=Pp(280),d=x.getImageData(Math.round(a[0])-2,Math.round(a[1])-2,5,5).data,e=x.getImageData(Math.round(c[0])-2,Math.round(c[1])-2,5,5).data,r=0,g=0,bl=0,n=0;
+  for(var i=0;i<d.length;i+=4){r+=d[i]+e[i];g+=d[i+1]+e[i+1];bl+=d[i+2]+e[i+2];n+=2}PH.skin='rgb('+Math.round(r/n)+','+Math.round(g/n)+','+Math.round(bl/n)+')';}catch(err){}}
+function render(o,hx,hy,hr,bk){var c=PH.cx;if(!c||!PH.base)return;var W=PH.W,H=PH.H,B=PH.base;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
+ var chin=Pp(152),top=Pp(10),fh=Math.hypot(chin[0]-top[0],chin[1]-top[1]),py=chin[1]*.92;
+ c.save();c.translate(W/2+hx*W,py+hy*H);c.rotate(hr);c.scale(1.03,1.03);c.translate(-W/2,-py);
+ c.drawImage(B,0,0);
+ var D=o*fh*.07,u=Pp(13),l=Pp(14),ml=Pp(78),mr=Pp(308);
+ if(D>.8){var mx=(ml[0]+mr[0])/2,wd=Math.hypot(mr[0]-ml[0],mr[1]-ml[1])*.5,t0=u[1],t1=l[1]+D;
+  c.save();c.beginPath();c.ellipse(mx,(t0+t1)/2,wd,(t1-t0)/2+1,0,0,6.2832);c.fillStyle='#2a0c12';c.fill();c.clip();
+  c.fillStyle='#f3ede6';c.fillRect(mx-wd,t0-1,wd*2,Math.min((t1-t0)*.3,fh*.03));
+  c.fillStyle='#b4505e';c.beginPath();c.ellipse(mx,t1,wd*.62,(t1-t0)*.4,0,0,6.2832);c.fill();c.restore();
+  c.save();c.beginPath();OVAL.forEach(function(i,k){var p=Pp(i),y=p[1]>l[1]?p[1]+D*Math.min(1,(p[1]-l[1])/(fh*.3)):p[1];k?c.lineTo(p[0],y):c.moveTo(p[0],y)});c.closePath();c.clip();
+  c.beginPath();c.rect(0,t1,W,H);c.clip();c.drawImage(B,0,D);c.restore();}
+ if(bk>.04){[[REYE,33,133,159,145],[LEYE,263,362,386,374]].forEach(function(E){var pts=E[0].map(Pp),cx0=0,cy0=0;pts.forEach(function(p){cx0+=p[0];cy0+=p[1]});cx0/=pts.length;cy0/=pts.length;
+  c.beginPath();pts.forEach(function(p,k){var x=cx0+(p[0]-cx0)*1.22,y=cy0+(p[1]-cy0)*1.5;k?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.globalAlpha=Math.min(1,bk*1.2);c.fillStyle=PH.skin;c.fill();
+  var a=Pp(E[1]),b2=Pp(E[2]),t=Pp(E[3]),bt=Pp(E[4]),my=t[1]+(bt[1]-t[1])*.55;c.globalAlpha=Math.min(1,bk);c.strokeStyle='rgba(40,20,20,.85)';c.lineWidth=Math.max(1.5,fh*.007);c.lineCap='round';
+  c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo((a[0]+b2[0])/2,my+fh*.012,b2[0],b2[1]);c.stroke();c.globalAlpha=1;});}
+ c.restore();}
+function faceCrop(){try{var xs=OVAL.map(function(i){return Pp(i)[0]}),ys=OVAL.map(function(i){return Pp(i)[1]}),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys),s=Math.max(x1-x0,y1-y0)*1.25,cx=(x0+x1)/2,cy=(y0+y1)/2,f=document.createElement('canvas');f.width=f.height=160;f.getContext('2d').drawImage(PH.base,cx-s/2,cy-s/2,s,s,0,0,160,160);return f.toDataURL('image/jpeg',.85)}catch(e){return null}}
+function loadPhoto(cu){get('photo',function(b){if(!b)return;var im=new Image();im.onload=function(){var lm=null;try{lm=JSON.parse(localStorage.getItem('kaira_lm_'+cu.id)||'null')}catch(e){}if(!lm||cur!==cu.id)return;
+  setPhoto(im,lm.map(function(a){return{x:a[0],y:a[1]}}));PH.on=true;try{kr.style.backgroundImage='url('+PH.base.toDataURL('image/jpeg',.7)+')'}catch(e){}ident(faceCrop());};im.src=URL.createObjectURL(b)})}
+var FL=null;
+async function loadFL(){if(FL)return FL;var base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3',m=await import(base+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(base+'/wasm'),mp='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+ try{FL=await m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:mp,delegate:'GPU'},runningMode:'IMAGE',numFaces:1})}catch(e){FL=await m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:mp,delegate:'CPU'},runningMode:'IMAGE',numFaces:1})}return FL}
+window.KPhoto={setPhoto:setPhoto,render:render,PH:PH,detect:async function(im){var f=await loadFL(),r=f.detect(im);return r&&r.faceLandmarks&&r.faceLandmarks[0]||null}};
+async function guessGender(im){try{var c=document.createElement('canvas'),sc=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ var b64=c.toDataURL('image/jpeg',.8).split(',')[1],t=window.KVision?await Promise.race([window.KVision('Is the person in this image male or female? Answer with exactly one word: male or female.',b64,'Answer with exactly one lowercase word: male or female. This is only used to pick a matching voice.'),new Promise(function(r){setTimeout(function(){r(null)},12000)})]):null;
+ if(t){t=String(t).toLowerCase();if(/female|woman|girl/.test(t))return'f';if(/male|man|boy/.test(t))return'm'}}catch(e){}
+ return confirm('এই Avatar কি পুরুষ?  OK = পুরুষের গলা,  Cancel = নারীর গলা')?'m':'f'}
+async function newPhoto(f){try{toast('ছবি পড়ছি…');var url=URL.createObjectURL(f),im=await new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=url});
+ var nm=prompt('এই Avatar-এর নাম কী?');if(!nm)return;toast('মুখ খুঁজছি… (প্রথমবার ইন্টারনেট ও একটু সময় লাগে)');
+ var lm=await window.KPhoto.detect(im);if(!lm){alert('ছবিতে মুখ পাওয়া যায়নি। সোজা-সামনে তাকানো, পরিষ্কার মুখের ছবি দিন।');return}
+ var g=await guessGender(im),id='a'+Date.now().toString(36);avs.push({id:id,name:nm.slice(0,24),kind:'photo',g:g});cur=id;put('photo',f);
+ try{localStorage.setItem('kaira_lm_'+id,JSON.stringify(lm.map(function(p){return[+p.x.toFixed(4),+p.y.toFixed(4)]})))}catch(e){}
+ apply();toast('Avatar তৈরি। "'+nm+'" বলে ডাকলে সে উত্তর দেবে।')}catch(e){alert('Avatar বানানো গেল না: '+String(e&&e.message||e).slice(0,90))}}
+var lv=0,bT=0,nextB=1500,bkv=0;
+function synth(t){var a=Math.sin(t/95)*.5+.5,b=Math.sin(t/230+1)*.5+.5,g=Math.sin(t/1300)>-.6?1:0;return a*(.35+.65*b)*g}
+function tick(t){requestAnimationFrame(tick);if(!PH.on||!document.body.classList.contains('kon'))return;
+ var sp=st&&st.classList.contains('speak'),tg=0,A=window.kAud,E=window.kEnv;
+ if(sp){if(A&&E&&!A.paused&&A.currentTime>0){var v=E.e[Math.floor(A.currentTime/.04)];tg=v===undefined?0:Math.min(1,Math.pow(v/E.p,.85))}else if(!(A&&!A.paused))tg=synth(t)}
+ lv+=(tg-lv)*(tg>lv?.6:.3);
+ var hx=Math.sin(t/1700)*.003*(1+lv*2),hy=Math.sin(t/1100)*.002+lv*.003,hr=Math.sin(t/2300)*.006+(sp?Math.sin(t/410)*.004*lv:0);
+ if(!bT&&t>nextB)bT=t;if(bT){var p=(t-bT)/170;if(p>=1){bT=0;nextB=t+2200+Math.random()*3500;bkv=0}else bkv=Math.sin(p*Math.PI)}
+ render(lv,hx,hy,hr,bkv)}
+requestAnimationFrame(tick);
 window.AvSwitch=function(raw){var t=String(raw||'').toLowerCase();
  for(var i=0;i<avs.length;i++){var a=avs[i],names=a.id==='d'?['কাইরা','kaira']:[a.name.toLowerCase()];
   for(var j=0;j<names.length;j++){var n=names[j];if(n.length>1&&t.indexOf(n)>-1){if(cur===a.id)return false;cur=a.id;apply();return t.replace(n,'').replace(/[\s,।!?.]/g,'').length<4?'short':'switched';}}}
