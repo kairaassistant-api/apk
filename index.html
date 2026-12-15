@@ -379,8 +379,8 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="row"><textarea id="aiMore" rows="3" placeholder="আরও API key (প্রতি লাইনে একটি, সর্বোচ্চ ৫টি)। একটা ব্যস্ত বা কোটা শেষ হলে পরেরটা নিজে চলবে।" autocomplete="off" spellcheck="false" style="flex:1;min-width:0;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:16px;padding:10px 13px;font-size:14px;-webkit-text-security:disc;resize:none"></textarea></div>
 <div class="row"><input id="aiM" placeholder="মডেলের নাম" style="display:none"><button class="send" id="aiS" style="width:auto;flex:1;border-radius:20px;padding:0 18px">✓ সংরক্ষণ</button></div>
 <div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
-<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="gemini">Gemini ভয়েস</option></select></div>
-<div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div>
+<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="gemini">Gemini ভয়েস</option><option value="azure">Microsoft Azure (বাংলা নারীকণ্ঠ)</option></select></div>
+<div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div><div class="row"><input id="vcAz" type="password" placeholder="Azure Speech key (Azure বেছে থাকলে)" autocomplete="off"></div><div class="row"><input id="vcAr" placeholder="Azure region, যেমন eastus বা southeastasia" autocomplete="off"></div>
 <div class="row"><select id="vcV"></select></div>
 <div class="row"><select id="vcR"><option value="0.7">খুব ধীর</option><option value="0.85">ধীর ও পরিষ্কার</option><option value="1">স্বাভাবিক</option><option value="1.15">দ্রুত</option></select><button class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
 <audio id="vcP" controls playsinline style="width:100%;margin:6px 0"></audio>
@@ -627,6 +627,9 @@ setInterval(() => { try {
 } catch (e) {} }, 8000);
 setInterval(() => { try { if (spkPending > 0 && !speechSynthesis.speaking && !speechSynthesis.pending && Date.now() - spkSeen > 4000) { spkPending = 0; speechIdle(); } else if (speechSynthesis.speaking) spkSeen = Date.now(); } catch (e) {} }, 1500);
 function speakBrowser(text) { if (muteVoice()) return;
+  talking = false; mood('', L('শান্ত', 'Calm'));
+  try { if (!window.__vHint) { window.__vHint = 1; addMsg('a', 'কায়রার কণ্ঠের জন্য "আরও" ট্যাবে Gemini API key দিন। ফোনের নিজস্ব ভয়েস বন্ধ করা আছে।' + (lastTtsErr ? ' (' + lastTtsErr + ')' : '')); } } catch (e) {}
+  return;
   if (!('speechSynthesis' in window)) return;
   try { const vs = speechSynthesis.getVoices(); if (vs.length && !vs.some(v => /^bn/i.test(v.lang)) && !window.__vHint) { window.__vHint = 1; addMsg('a', 'এই ডিভাইসে বাংলা ভয়েস নেই, তাই কথা শোনা যাচ্ছে না। "আরও" ট্যাবে Gemini বা OpenAI key দিন (ক্লাউড ভয়েস), অথবা গিয়ার থেকে 🔊 Voice test চাপুন।'); } } catch (e) {}
   stopRec();
@@ -988,9 +991,9 @@ window.Greet = (() => {
   const OK = /সালাম|ওয়ালাইকুম|ভালো|ভাল|আছি|আলহামদুলিল্লাহ|কেমন|কি খবর|হ্যালো|salam|walaikum|valo|bhalo|achi|kemon|kmn|ki khobor|\bfine\b|\bgood\b|\bhello\b|\bhi\b/i;
   const SORRY = /সরি|দুঃখিত|মাফ|ভুল হয়েছে|sorry|sori|\bmaf\b|\bsry\b/i;
   function hello() {
-    if (done) return; done = true; state = 'await';
+    if (done) return; done = true; state = '';
     window.kEmoR = { m: 'happy', tone: ', warm, sweet and smiling', g: 'nod', until: Date.now() + 8000 };
-    say('আসসালামু আলাইকুম ' + NAME + '। কেমন আছো তুমি?', null, 'happy');
+    say('আসসালামু আলাইকুম ভাইয়া', null, 'happy');
   }
   function intercept(raw) {
     window.kLastUser = Date.now();
@@ -1017,10 +1020,10 @@ window.Greet = (() => {
     let ok = false; try { ok = !!sess; } catch (e) {}
     if (!ok) { if (++tries < 40) setTimeout(boot, 1500); return; }
     if (navigator.userActivation && navigator.userActivation.hasBeenActive) return hello();
-    const once = () => { ['touchend', 'click'].forEach(e => document.removeEventListener(e, once, true)); setTimeout(hello, 350); };
+    const once = () => { ['touchend', 'click'].forEach(e => document.removeEventListener(e, once, true)); setTimeout(hello, 1000); };
     ['touchend', 'click'].forEach(e => document.addEventListener(e, once, true));
   }
-  setTimeout(boot, 1500);
+  setTimeout(boot, 1000);
   return { intercept, skip() { done = true; state = ''; } };
 })();
 window.PlusMenu = (() => {
@@ -1165,7 +1168,7 @@ window.kSys = b => {
   vt.onclick = () => {
     const cfg = store.get('ai', null), vk = String(store.get('vkey', '') || '').trim();
     let bn = 0; try { bn = speechSynthesis.getVoices().filter(v => /^bn/i.test(v.lang)).length; } catch (e) {}
-    const keyOk = !!(vk || (cfg && cfg.key && (cfg.p === 'gemini' || cfg.p === 'openai')));
+    const keyOk = !!(vk || store.get('azkey', '') || (cfg && cfg.key && (cfg.p === 'gemini' || cfg.p === 'openai')));
     addMsg('a', 'ভয়েস পরীক্ষা:\nAuto voice: ' + (autoVoice ? 'ON' : 'OFF') + '\nলগইন: ' + (sess ? 'আছে' : 'নেই') + '\nক্লাউড ভয়েস key: ' + (keyOk ? 'আছে' : 'নেই') + '\nডিভাইসে বাংলা ভয়েস: ' + bn + 'টি');
     autoVoice = true; store.set('autoVoice', true); avLabel(); try { lastTtsErr = ''; } catch (e) {}
     speak('আমি কাইরা। আপনি কি আমার কথা শুনতে পাচ্ছেন?');
@@ -1297,7 +1300,7 @@ function speechIdle() {
   if (afterSpeech()) return;
   if (wakeOn) listen('wake');
 }
-function speakPartBrowser(text) { if (muteVoice()) return;
+function speakPartBrowser(text) { return; if (muteVoice()) return;
   const spoken = prepSpeech(text);
   if (!spoken || !('speechSynthesis' in window)) return;
   try {
@@ -1790,7 +1793,7 @@ async function ttsGemini(text, key) {
   for (const m of TTS_MODELS) {
     try {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: 'Say in a ' + (window.kGender === 'm' ? 'warm, deep, calm and confident male' : 'soft, gentle, misty, warm and graceful female') + ' voice, at a calm unhurried pace' + (window.kTone || '') + (window.kSing ? ', singing the words slowly in a sweet melodic tune with clear musical pitch and gently stretched vowels, like a soft Bengali song' : '') + '. Pronounce Bengali in pure standard form and English words clearly: ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: window.kGender === 'm' ? 'Charon' : 'Achernar' } } } } }) });
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'Say in a clear, sweet, warm and graceful young woman\'s voice, at a calm unhurried pace' + (window.kTone || '') + (window.kSing ? ', singing the words slowly in a sweet melodic tune with clear musical pitch and gently stretched vowels, like a soft Bengali song' : '') + '. Speak in pure, standard, very clear Bengali (shuddho bhasha) with correct pronunciation: ' + text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Achernar' } } } } }) });
       const j = await r.json().catch(() => ({}));
       const a = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts[0].inlineData;
       if (r.ok && a) return { ok: true, status: 200, j: { audio: a.data, rate: 24000 } };
@@ -1803,8 +1806,22 @@ async function ttsGemini(text, key) {
 async function ttsOpenAI(text, key) {
   try {
     const r = await fetch('https://api.openai.com/v1/audio/speech', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-      body: JSON.stringify({ model: 'gpt-4o-mini-tts', voice: window.kGender === 'm' ? 'onyx' : 'coral', input: text, instructions: 'Speak in clear, standard Bengali with correct pronunciation. Warm, natural and calm, at a steady pace' + (window.kTone || '') + (window.kSing ? '. Sing the words slowly in a sweet melodic tune with clear musical pitch, like a soft song' : '') + '.', response_format: 'pcm' }) });
+      body: JSON.stringify({ model: 'gpt-4o-mini-tts', voice: 'coral', input: text, instructions: 'Speak in clear, standard Bengali with correct pronunciation. Warm, natural and calm, at a steady pace' + (window.kTone || '') + (window.kSing ? '. Sing the words slowly in a sweet melodic tune with clear musical pitch, like a soft song' : '') + '.', response_format: 'pcm' }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); return { ok: false, status: r.status, j: { error: (j.error && j.error.message) || 'tts' } }; }
+    const u = new Uint8Array(await r.arrayBuffer()); let bin = '';
+    for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return { ok: true, status: 200, j: { audio: btoa(bin), rate: 24000 } };
+  } catch (e) { return { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
+}
+async function ttsAzure(text) {
+  const key = String(store.get('azkey', '') || '').trim(), reg = String(store.get('azreg', '') || 'southeastasia').trim();
+  if (!key) return { ok: false, status: 401, j: { error: 'Azure key দেওয়া হয়নি' } };
+  const esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const ssml = '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="bn-BD"><voice name="bn-BD-NabanitaNeural"><prosody rate="-5%">' + esc + '</prosody></voice></speak>';
+  try {
+    const r = await fetch('https://' + reg + '.tts.speech.microsoft.com/cognitiveservices/v1', { method: 'POST',
+      headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'raw-24khz-16bit-mono-pcm', 'User-Agent': 'Kaira' }, body: ssml });
+    if (!r.ok) { const t = await r.text().catch(() => ''); return { ok: false, status: r.status, j: { error: r.status === 401 ? 'Azure key বা region ভুল' : (t || 'Azure ত্রুটি ' + r.status).slice(0, 80) } }; }
     const u = new Uint8Array(await r.arrayBuffer()); let bin = '';
     for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
     return { ok: true, status: 200, j: { audio: btoa(bin), rate: 24000 } };
@@ -1813,6 +1830,7 @@ async function ttsOpenAI(text, key) {
 async function ttsFetch(text) {
   const cfg = store.get('ai', null), prov = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
   const own = p => (cfg && cfg.key && cfg.p === p) ? cfg.key : '';
+  if (prov === 'azure') return ttsAzure(text);
   if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
   else if (prov === 'gemini') { const k = vk || own('gemini'); if (k) return ttsGemini(text, k); }
   else { if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
@@ -2010,9 +2028,10 @@ $('vcT').onclick = async () => {
       bx.textContent = 'ক্লাউড ভয়েস চলেছে (' + lastTtsInfo + ')। শব্দ না এলে নিচের প্লেয়ারে ▶ চাপুন, আর ফোনের পাশের বোতামে ভলিউম বাড়ান।';
       return;
     }
-    bx.textContent = 'ক্লাউড ভয়েস চলেনি (' + lastTtsErr + ')। ফোনের নিজস্ব ভয়েস দিয়ে চেষ্টা হচ্ছে।';
+    bx.textContent = 'ক্লাউড ভয়েস চলেনি (' + lastTtsErr + ')। Gemini API key ঠিক আছে কিনা দেখুন।';
   }
 
+  return;
   if (!('speechSynthesis' in window)) return;
   const box = $('vcSt'), base = box.textContent;
   let started = false;
@@ -2250,6 +2269,9 @@ $('vcR').onchange = e => { vRate = Number(e.target.value) || 0.85; store.set('vr
 $('vcP').value = store.get('vprov', 'auto'); $('vcK').value = store.get('vkey', '') || '';
 $('vcP').onchange = e => { store.set('vprov', e.target.value); ttsOK = true; };
 $('vcK').onchange = e => { store.set('vkey', e.target.value.trim()); ttsOK = true; };
+$('vcAz').value = store.get('azkey', '') || ''; $('vcAr').value = store.get('azreg', '') || 'southeastasia';
+$('vcAz').onchange = e => { store.set('azkey', e.target.value.trim()); ttsOK = true; };
+$('vcAr').onchange = e => { store.set('azreg', e.target.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '')); ttsOK = true; };
 fillVoiceUI();
 
 /* ---------- গান: কায়রা আপনার সাথে গায় / নিজে সুরে গায় ---------- */
