@@ -287,7 +287,7 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div id="dcL"></div></div></div>
 
 <div class="pane" id="studio"><div class="pad">
-<div class="seg" id="stSeg"><button class="on" data-m="p">🖼 ছবি</button><button data-m="c">🛍 কম্বো</button><button data-m="o">📤 পাঠান <span id="stCnt"></span></button></div>
+<div class="seg" id="stSeg"><button class="on" data-m="p">🖼 ছবি</button><button data-m="v">🎬 ভিডিও</button><button data-m="c">🛍 কম্বো</button><button data-m="o">📤 পাঠান <span id="stCnt"></span></button></div>
 <div class="row"><input id="stCmd" placeholder="কমান্ড লিখুন বা 🎤 চেপে বলুন" autocomplete="off"><button class="send" id="stGo">➤</button><button class="send" id="stMic" style="background:var(--ac2);color:#fff">🎤</button></div>
 <div class="note" id="stMsg">ছবি বাছাই করে লিখুন, যেমন: "ব্যাকগ্রাউন্ড সাদা করো"। তারপর ➤ চাপুন।</div>
 
@@ -332,6 +332,7 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="lb"><span>সেভ করা স্টাইল (নতুন ভিডিওতে একই এডিট)</span></div>
 <div class="row"><select id="stPre"></select><button class="sm" id="stPreUse">প্রয়োগ</button><button class="sm" id="stPreSave">💾 সেভ</button><button class="sm" id="stPreDef" title="ডিফল্ট">⭐</button><button class="sm" id="stPreDel">✕</button></div>
 </div>
+<button class="big" id="stAutoV" style="background:var(--ac);color:#06102e">✨ অটো এডিট — এক চাপে ভিডিও তৈরি</button>
 <button class="big" id="stExp">🎬 ভিডিও তৈরি করুন</button>
 <div id="stPW" style="display:none"><div class="prog"><i id="stPB"></i></div><div class="note" id="stPT"></div></div>
 <div id="stOut"></div>
@@ -348,6 +349,7 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="lb"><span>রঙের গাঢ়তা</span></div><input type="range" id="pS" min="-100" max="100" value="0">
 <div class="row"><select id="pFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড</option><option value="cine">সিনেমাটিক</option><option value="drama">ড্রামাটিক</option><option value="soft">সফট</option><option value="reel">রিল (গরম + ভিভিড)</option></select><select id="pCrop"><option value="orig">মূল মাপ</option><option value="1:1">স্কোয়ার ১:১</option><option value="4:5">৪:৫</option><option value="16:9">১৬:৯</option><option value="9:16">৯:১৬ রিলস</option></select></div>
 <div class="row"><input id="pTx" placeholder="ছবিতে লেখা"><select id="pPos" style="flex:none;width:96px"><option value="bottom">নিচে</option><option value="middle">মাঝে</option><option value="top">উপরে</option></select></div>
+<button class="big" id="pAuto" style="background:var(--ac);color:#06102e">✨ অটো এডিট — এক চাপে ছবি তৈরি</button>
 <button class="big" id="pExp">💾 ছবি তৈরি করুন</button>
 </div>
 
@@ -378,12 +380,13 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 
 <div class="pane" id="more"><div class="pad">
 <div id="aiBox"><h3>AI সেটিংস</h3><div class="note" id="aiSt"></div>
-<div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google)</option><option value="claude">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option><option value="grok">Grok (xAI)</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="groq">Groq (Llama, দ্রুত)</option><option value="perplexity">Perplexity</option><option value="openrouter">OpenRouter (শত শত মডেল)</option><option value="together">Together AI</option><option value="fireworks">Fireworks</option><option value="cerebras">Cerebras (দ্রুত)</option><option value="sambanova">SambaNova</option><option value="moonshot">Kimi (Moonshot)</option><option value="qwen">Qwen (Alibaba)</option><option value="zhipu">GLM (Zhipu)</option><option value="nvidia">NVIDIA NIM</option><option value="huggingface">Hugging Face</option><option value="ollama">Ollama (নিজের পিসিতে)</option><option value="lmstudio">LM Studio (নিজের পিসিতে)</option><option value="cohere">Cohere</option><option value="ai21">AI21 (Jamba)</option><option value="minimax">MiniMax</option><option value="hyperbolic">Hyperbolic</option><option value="novita">Novita AI</option><option value="deepinfra">DeepInfra</option><option value="metallama">Meta Llama API</option><option value="github">GitHub Models</option><option value="custom">কাস্টম (OpenAI-compatible URL)</option></select></div>
+<div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google) — ফ্রি</option><option value="groq">Groq (Llama, দ্রুত) — ফ্রি</option><option value="openrouter">OpenRouter (ফ্রি মডেল) — ফ্রি</option><option value="cerebras">Cerebras (দ্রুত) — ফ্রি</option><option value="sambanova">SambaNova — ফ্রি</option><option value="huggingface">Hugging Face — ফ্রি</option><option value="github">GitHub Models — ফ্রি</option><option value="ollama">Ollama (নিজের পিসিতে) — ফ্রি</option><option value="lmstudio">LM Studio (নিজের পিসিতে) — ফ্রি</option></select></div>
 <div class="row" id="aiUr" style="display:none"><input id="aiU" placeholder="Base URL, যেমন https://api.together.xyz/v1" autocomplete="off"></div>
 <div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="AI API key"></div>
-<div class="row"><input id="aiM" placeholder="মডেলের নাম"><button class="send" id="aiS">✓</button></div>
+<div class="row"><select id="aiModelSel" aria-label="AI মডেল বেছে নিন"></select></div>
+<div class="row"><input id="aiM" placeholder="মডেলের নাম (খালি রাখলে অটো)" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="send" id="aiS">✓</button></div>
 <div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
-<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="note" id="vcHelp">শুদ্ধ বাংলার জন্য ElevenLabs বেছে API key ও Voice ID দিন। key শুধু এই ফোনের ব্রাউজারে থাকে, কোথাও পাঠানো হয় না — শুধু ভয়েস বানাতে ElevenLabs-এ যায়।</div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="gemini">Gemini ভয়েস</option><option value="elevenlabs">ElevenLabs ভয়েস (শুদ্ধ বাংলা)</option></select></div>
+<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="note" id="vcHelp">শুদ্ধ বাংলার জন্য ElevenLabs বেছে API key ও Voice ID দিন। key শুধু এই ফোনের ব্রাউজারে থাকে, কোথাও পাঠানো হয় না — শুধু ভয়েস বানাতে ElevenLabs-এ যায়।</div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="gemini">Gemini ভয়েস — ফ্রি</option><option value="elevenlabs">ElevenLabs ভয়েস (শুদ্ধ বাংলা) — ফ্রি</option></select></div>
 <div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ভয়েসের API key"></div>
 <div class="row"><input id="vcE" placeholder="ElevenLabs Voice ID (শুধু ElevenLabs-এর জন্য)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ElevenLabs Voice ID"></div>
 <div class="row"><button class="sm" id="vcClear" type="button">ভয়েস key মুছুন</button></div>
@@ -401,6 +404,20 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="row"><input id="maW" placeholder="ওয়েবহুক/API লিংক (ঐচ্ছিক)" inputmode="url"><button class="send" id="maA">+</button></div>
 <div id="maL"></div>
 <div class="note">বলুন: "দোকান খোলো" — লিংক খুলে দেবে। ওয়েবহুক দিলে: "দোকানে পাঠাও: আজকের অর্ডার ৫টা" — আপনার অনুমতি নিয়ে JSON পাঠাবে। লিংক শুধু এই ডিভাইসে থাকে, গোপন key এখানে দেবেন না।</div>
+<h3>Kaira API (অন্য সফটওয়্যার সংযোগ)</h3>
+<div class="note" id="kapiSt">নিজের API key বানালে অন্য অ্যাপ/ওয়েবসাইট Kaira-কে প্রশ্ন পাঠাতে পারবে। key কাউকে দেবেন না।</div>
+<div class="row"><input id="kapiKey" readonly placeholder="এখনো API key বানানো হয়নি" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><button class="sm" id="kapiGen" type="button">নতুন API key বানান</button><button class="sm" id="kapiCopy" type="button">কপি করুন</button><button class="sm" id="kapiRevoke" type="button">key বাতিল করুন</button></div>
+<div class="note">সংযোগের উপায়: ১) লিংক দিয়ে — <b>?ask=প্রশ্ন&amp;key=আপনার-key</b> &nbsp; ২) ওয়েবসাইটে iframe বসিয়ে postMessage দিয়ে <b>{type:"kaira:ask", key:"...", text:"..."}</b> পাঠালে উত্তর ফেরত আসবে।</div>
+<h3>সার্ভার সেন্টার (সব সার্ভার)</h3>
+<div class="note" id="srvSt">সব সার্ভার এখানে যোগ করুন। খালি রাখলে আগের সেটিংসই চলবে।</div>
+<div class="row"><input id="srvSupaUrl" placeholder="Supabase URL (https://...supabase.co)" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><input id="srvSupaKey" type="password" placeholder="Supabase anon/publishable key" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><input id="srvApiUrl" placeholder="Kaira API সার্ভার URL (https://.../kaira-api)" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><input id="srvApiKey" type="password" placeholder="Kaira API key (kaira_...)" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><input id="srvGpuUrl" placeholder="GPU lip-sync সার্ভার URL" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><input id="srvNodeUrl" placeholder="নিজের Node সার্ভার URL (ঐচ্ছিক)" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><button class="sm" id="srvSave" type="button">💾 সার্ভার সেভ করুন</button><button class="sm" id="srvTest" type="button">🔌 সব সার্ভার পরীক্ষা করুন</button></div>
 <h3>ডিভাইস</h3>
 <div class="note">এটি ব্রাউজারের ভেতরে চলে। ফোন বা ল্যাপটপের অন্য অ্যাপ, ফাইল বা স্ক্রিন নিজে থেকে দেখতে বা চালাতে পারে না।</div>
 <h3>নিরাপত্তা</h3>
@@ -451,6 +468,8 @@ const normDigits = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭�
 // এখানে আপনার Supabase প্রজেক্টের URL আর anon key বসান (Settings → API)
 const SB = { url: 'https://vblwowafytbzlmmjwizd.supabase.co', key: 'sb_publishable_eSL2ltpgX_fBiTBks62N9A_U2Vooj_F' };
 const sbReady = () => SB.url.startsWith('https://') && !SB.url.includes('YOUR-') && !SB.key.includes('YOUR-');
+try { const _srv = store.get('servers', {}) || {}; if (_srv.supaUrl) SB.url = _srv.supaUrl.replace(/\/+$/, ''); if (_srv.supaKey) SB.key = _srv.supaKey; } catch (e) {}
+const srvBase = () => { try { return String((store.get('servers', {}) || {}).nodeUrl || '').replace(/\/+$/, ''); } catch (e) { return ''; } };
 let sess = store.get('sess', null), pushT = null;
 async function setSess(r) {
   if (!r.ok) return false;
@@ -1719,11 +1738,11 @@ async function srvChat(text, onText) {
     const body = JSON.stringify({ messages: chat.slice(-6).concat({ role: 'user', content: text }), context });
     let r = null;
     for (let k = 0; k < 3; k++) {
-      try { r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); } catch (e) { r = null; }
+      try { r = await fetch(srvBase() + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); } catch (e) { r = null; }
       if (r && r.status < 500) break;
       if (k < 2) await new Promise(z => setTimeout(z, 1200 * (k + 1)));
     }
-    if (!r || r.status >= 500) { srv = false; setTimeout(() => fetch('/api/health').then(x => x.ok ? x.json() : null).then(j => { srv = !!(j && j.aiConfigured); }).catch(() => {}), 30000); const m5 = 'সার্ভার এখন সাড়া দিচ্ছে না' + (r ? ' (' + r.status + ')' : '') + '। একটু পরে আবার বলুন, অথবা "আরও" ট্যাবে নিজের API key দিন।'; onText(m5); return m5; }
+    if (!r || r.status >= 500) { srv = false; setTimeout(() => fetch(srvBase() + '/api/health').then(x => x.ok ? x.json() : null).then(j => { srv = !!(j && j.aiConfigured); }).catch(() => {}), 30000); const m5 = 'সার্ভার এখন সাড়া দিচ্ছে না' + (r ? ' (' + r.status + ')' : '') + '। একটু পরে আবার বলুন, অথবা "আরও" ট্যাবে নিজের API key দিন।'; onText(m5); return m5; }
     if (!r.ok) return null;
     const j = await r.json(), reply = String(j.reply || '');
     if (reply) onText(reply);
@@ -1732,7 +1751,36 @@ async function srvChat(text, onText) {
 }
 
 /* ---------- direct AI (Gemini / Claude / ChatGPT) ---------- */
-const DEF = { gemini: 'gemini-3.5-flash', claude: 'claude-sonnet-5-5', openai: 'gpt-5.5', grok: 'grok-4', deepseek: 'deepseek-chat', mistral: 'mistral-large-latest', groq: 'llama-3.3-70b-versatile', perplexity: 'sonar', openrouter: 'openrouter/auto', together: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', fireworks: 'accounts/fireworks/models/llama-v3p3-70b-instruct', cerebras: 'llama-3.3-70b', sambanova: 'Meta-Llama-3.3-70B-Instruct', moonshot: 'kimi-k2-0905-preview', qwen: 'qwen-plus', zhipu: 'glm-4.6', nvidia: 'meta/llama-3.3-70b-instruct', huggingface: 'meta-llama/Llama-3.3-70B-Instruct', ollama: 'llama3.2', lmstudio: '', custom: '', cohere: 'command-a-03-2025', ai21: 'jamba-large', minimax: 'MiniMax-M2', hyperbolic: 'meta-llama/Llama-3.3-70B-Instruct', novita: 'meta-llama/llama-3.3-70b-instruct', deepinfra: 'meta-llama/Llama-3.3-70B-Instruct', metallama: 'Llama-3.3-70B-Instruct', github: 'openai/gpt-4.1' };
+const DEF = { gemini: 'gemini-3.5-flash', claude: 'claude-sonnet-5-5', openai: 'gpt-5.5', grok: 'grok-4', deepseek: 'deepseek-chat', mistral: 'mistral-large-latest', groq: 'llama-3.3-70b-versatile', perplexity: 'sonar', openrouter: 'openrouter/free', together: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', fireworks: 'accounts/fireworks/models/llama-v3p3-70b-instruct', cerebras: 'llama-3.3-70b', sambanova: 'Meta-Llama-3.3-70B-Instruct', moonshot: 'kimi-k2-0905-preview', qwen: 'qwen-plus', zhipu: 'glm-4.6', nvidia: 'meta/llama-3.3-70b-instruct', huggingface: 'meta-llama/Llama-3.3-70B-Instruct', ollama: 'llama3.2', lmstudio: '', custom: '', cohere: 'command-a-03-2025', ai21: 'jamba-large', minimax: 'MiniMax-M2', hyperbolic: 'meta-llama/Llama-3.3-70B-Instruct', novita: 'meta-llama/llama-3.3-70b-instruct', deepinfra: 'meta-llama/Llama-3.3-70B-Instruct', metallama: 'Llama-3.3-70B-Instruct', github: 'openai/gpt-4.1' };
+const MODELS = {
+  gemini: ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-pro'],
+  claude: ['claude-sonnet-5-5', 'claude-sonnet-4-5', 'claude-haiku-4-5'],
+  openai: ['gpt-5.5', 'gpt-4o', 'gpt-4o-mini'],
+  grok: ['grok-4', 'grok-4-fast'],
+  deepseek: ['deepseek-chat', 'deepseek-reasoner'],
+  mistral: ['mistral-large-latest', 'mistral-small-latest'],
+  groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+  perplexity: ['sonar', 'sonar-pro'],
+  openrouter: ['openrouter/free'],
+  together: ['meta-llama/Llama-3.3-70B-Instruct-Turbo'],
+  fireworks: ['accounts/fireworks/models/llama-v3p3-70b-instruct'],
+  cerebras: ['llama-3.3-70b'],
+  sambanova: ['Meta-Llama-3.3-70B-Instruct'],
+  moonshot: ['kimi-k2-0905-preview'],
+  qwen: ['qwen-plus', 'qwen-max', 'qwen-turbo'],
+  zhipu: ['glm-4.6'],
+  nvidia: ['meta/llama-3.3-70b-instruct'],
+  huggingface: ['meta-llama/Llama-3.3-70B-Instruct'],
+  ollama: ['llama3.2'],
+  cohere: ['command-a-03-2025'],
+  ai21: ['jamba-large'],
+  minimax: ['MiniMax-M2'],
+  hyperbolic: ['meta-llama/Llama-3.3-70B-Instruct'],
+  novita: ['meta-llama/llama-3.3-70b-instruct'],
+  deepinfra: ['meta-llama/Llama-3.3-70B-Instruct'],
+  metallama: ['Llama-3.3-70B-Instruct'],
+  github: ['openai/gpt-4.1']
+};
 const OAI = { openai: 'https://api.openai.com/v1/chat/completions', grok: 'https://api.x.ai/v1/chat/completions', deepseek: 'https://api.deepseek.com/chat/completions', mistral: 'https://api.mistral.ai/v1/chat/completions', groq: 'https://api.groq.com/openai/v1/chat/completions', perplexity: 'https://api.perplexity.ai/chat/completions', openrouter: 'https://openrouter.ai/api/v1/chat/completions', together: 'https://api.together.xyz/v1/chat/completions', fireworks: 'https://api.fireworks.ai/inference/v1/chat/completions', cerebras: 'https://api.cerebras.ai/v1/chat/completions', sambanova: 'https://api.sambanova.ai/v1/chat/completions', moonshot: 'https://api.moonshot.ai/v1/chat/completions', qwen: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions', zhipu: 'https://api.z.ai/api/paas/v4/chat/completions', nvidia: 'https://integrate.api.nvidia.com/v1/chat/completions', huggingface: 'https://router.huggingface.co/v1/chat/completions', ollama: 'http://localhost:11434/v1/chat/completions', lmstudio: 'http://localhost:1234/v1/chat/completions', cohere: 'https://api.cohere.ai/compatibility/v1/chat/completions', ai21: 'https://api.ai21.com/studio/v1/chat/completions', minimax: 'https://api.minimax.io/v1/chat/completions', hyperbolic: 'https://api.hyperbolic.xyz/v1/chat/completions', novita: 'https://api.novita.ai/v3/openai/chat/completions', deepinfra: 'https://api.deepinfra.com/v1/openai/chat/completions', metallama: 'https://api.llama.com/compat/v1/chat/completions', github: 'https://models.github.ai/inference/chat/completions' };
 const PN = { gemini: 'Gemini', claude: 'Claude', openai: 'ChatGPT', grok: 'Grok (xAI)', deepseek: 'DeepSeek', mistral: 'Mistral', groq: 'Groq (Llama)', perplexity: 'Perplexity', openrouter: 'OpenRouter (সব মডেল)', together: 'Together AI', fireworks: 'Fireworks', cerebras: 'Cerebras', sambanova: 'SambaNova', moonshot: 'Kimi (Moonshot)', qwen: 'Qwen (Alibaba)', zhipu: 'GLM (Zhipu)', nvidia: 'NVIDIA NIM', huggingface: 'Hugging Face', ollama: 'Ollama (লোকাল)', lmstudio: 'LM Studio (লোকাল)', custom: 'কাস্টম AI', cohere: 'Cohere', ai21: 'AI21 (Jamba)', minimax: 'MiniMax', hyperbolic: 'Hyperbolic', novita: 'Novita AI', deepinfra: 'DeepInfra', metallama: 'Meta Llama API', github: 'GitHub Models' };
 const oaiUrl = c => { if (c.p !== 'custom') return OAI[c.p]; let u = String(c.u || '').trim().replace(/\/+$/, ''); return /\/chat\/completions$/.test(u) ? u : u + '/chat/completions'; };
@@ -1839,7 +1887,18 @@ function addExtraEvents() {
   key('tkx', 'tka'); key('mkx', 'mka'); key('nkx', 'nka');
   const c0 = store.get('ai', null) || {};
   $('aiP').value = c0.p || ''; $('aiK').value = c0.key || ''; $('aiM').value = c0.m || ''; $('aiU').value = c0.u || '';
-  const ph = () => { const p = $('aiP').value; $('aiUr').style.display = p === 'custom' ? '' : 'none'; $('aiM').placeholder = p ? (DEF[p] ? 'মডেলের নাম (খালি রাখলে ' + DEF[p] + ')' : 'মডেলের নাম লিখুন') : 'মডেলের নাম'; };
+  const ph = () => {
+    const p = $('aiP').value;
+    $('aiUr').style.display = p === 'custom' ? '' : 'none';
+    $('aiM').placeholder = p ? (DEF[p] ? 'মডেলের নাম (খালি রাখলে ' + DEF[p] + ')' : 'মডেলের নাম লিখুন') : 'মডেলের নাম';
+    const sel = $('aiModelSel'), list = MODELS[p] || (DEF[p] ? [DEF[p]] : []);
+    sel.replaceChildren();
+    const auto = document.createElement('option'); auto.value = ''; auto.textContent = DEF[p] ? 'মডেল: অটো (' + DEF[p] + ')' : 'মডেল: অটো'; sel.appendChild(auto);
+    list.forEach(name => { const o = document.createElement('option'); o.value = name; o.textContent = name; sel.appendChild(o); });
+    const custom = document.createElement('option'); custom.value = '__custom'; custom.textContent = 'নিজে মডেলের নাম লিখব'; sel.appendChild(custom);
+    sel.value = list.includes($('aiM').value.trim()) ? $('aiM').value.trim() : ($('aiM').value.trim() ? '__custom' : '');
+  };
+  $('aiModelSel').onchange = e => { if (e.target.value === '__custom') { $('aiM').focus(); } else { $('aiM').value = e.target.value; } };
   $('aiP').onchange = ph; ph();
   $('aiK').oninput = () => { const g = detectP($('aiK').value.trim()); if (g && !$('aiP').value) { $('aiP').value = g; ph(); } };
   $('aiS').onclick = () => {
@@ -1858,7 +1917,7 @@ function addExtraEvents() {
     $('aiR').textContent = out || 'কোনো উত্তর আসেনি।';
   };
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', renderExtra));
-  fetch('/api/health').then(r => r.ok ? r.json() : null).then(j => { srv = !!(j && j.aiConfigured); renderExtra(); }).catch(() => {}).finally(() => {});
+  fetch(srvBase() + '/api/health').then(r => r.ok ? r.json() : null).then(j => { srv = !!(j && j.aiConfigured); renderExtra(); }).catch(() => {}).finally(() => {});
 }
 
 /* ---------- events ---------- */
@@ -1979,7 +2038,7 @@ async function gpuClip(wav) {
 }
 let ttsOK = true, ttsBusy = false, ttsQ = [], curRes = null, lastTtsErr = '', lastTtsInfo = '', lastUrl = '', lastTtsStatus = 0;
 aud.volume = 1; aud.muted = false;
-const cloudOn = () => ttsOK && (!!sess || (store.get('vprov','auto') === 'elevenlabs' && !!String(store.get('vkey','')||'').trim() && !!String(store.get('vvoiceid','')||'').trim()));
+const cloudOn = () => ttsOK && (!!sess || (store.get('vprov','auto') === 'elevenlabs' && !!String(store.get('vkey','')||'').trim() && !!String(store.get('vvoiceid','cgSgspJ2msm6clMCkdW9')||'').trim()));
 const scrub = e => String(e || '').replace(/(sk[-_]|AIza|xi-api-key|Bearer\s+)[A-Za-z0-9._\-]{8,}/gi, '$1•••');
 const shortErr = e => { e = scrub(e); console.warn('TTS error:', e);
   if (/quota|429|exceed|billing|rate/i.test(e)) return 'ক্লাউড ভয়েসের কোটা শেষ';
@@ -2044,7 +2103,7 @@ async function ttsElevenLabs(text, key, voiceId) {
 async function ttsFetch(text) {
   const cfg = store.get('ai', null), prov = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
   const own = p => (cfg && cfg.key && cfg.p === p) ? cfg.key : '';
-  if (prov === 'elevenlabs') { const vid = String(store.get('vvoiceid', '') || '').trim(); if (vk && vid) return ttsElevenLabs(text, vk, vid); return { ok: false, status: 0, j: { error: 'ElevenLabs API key আর Voice ID দিন' } }; }
+  if (prov === 'elevenlabs') { const vid = String(store.get('vvoiceid', 'cgSgspJ2msm6clMCkdW9') || 'cgSgspJ2msm6clMCkdW9').trim(); if (vk && vid) return ttsElevenLabs(text, vk, vid); return { ok: false, status: 0, j: { error: 'ElevenLabs API key আর Voice ID দিন' } }; }
   else if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
   else if (prov === 'gemini') { const k = vk || own('gemini'); if (k) return ttsGemini(text, k); }
   else if (prov === 'gemini' || prov === 'openai') return { ok: false, status: 0, j: { error: 'ভয়েসের API key দিন, অথবা অটো বেছে নিন' } };
@@ -2459,6 +2518,113 @@ $('maA').onclick = () => {
   myApps.push({ name, url, hook }); store.set('myapps', myApps); $('maN').value = $('maU').value = $('maW').value = ''; renderApps(); mood('happy', 'অ্যাপ যোগ হয়েছে', 2500);
 };
 renderApps();
+
+/* ---------- Kaira API: nijer key + onno software songjog ---------- */
+const kapiHash = async key => {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(key || '')));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+};
+const kapiCheck = async key => {
+  const saved = store.get('kapihash', '');
+  return !!saved && !!key && (await kapiHash(key)) === saved;
+};
+const kapiStatus = () => {
+  $('kapiSt').textContent = store.get('kapihash', '')
+    ? 'Kaira API চালু আছে ✓ অন্য সফটওয়্যার আপনার key দিয়ে প্রশ্ন পাঠাতে পারবে। key হারালে নতুন বানান, পুরোনোটা কাজ করবে না।'
+    : 'নিজের API key বানালে অন্য অ্যাপ/ওয়েবসাইট Kaira-কে প্রশ্ন পাঠাতে পারবে। key কাউকে দেবেন না।';
+};
+$('kapiGen').onclick = async () => {
+  if (store.get('kapihash', '') && !confirm('নতুন key বানালে পুরোনো key আর কাজ করবে না। বানাবেন?')) return;
+  const bytes = new Uint8Array(24); crypto.getRandomValues(bytes);
+  const key = 'kaira_' + Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+  store.set('kapihash', await kapiHash(key));
+  $('kapiKey').value = key;
+  kapiStatus();
+
+/* ---------- server center: sob server ek jaygay ---------- */
+const srvFields = { supaUrl: 'srvSupaUrl', supaKey: 'srvSupaKey', apiUrl: 'srvApiUrl', apiKey: 'srvApiKey', gpuUrl: 'srvGpuUrl', nodeUrl: 'srvNodeUrl' };
+const srvLoad = () => {
+  const v = store.get('servers', {}) || {};
+  Object.entries(srvFields).forEach(([k, id]) => { $(id).value = v[k] || ''; });
+  if (!$('srvGpuUrl').value) { try { $('srvGpuUrl').value = localStorage.getItem('kaira_gpu') || ''; } catch (e) {} }
+};
+const srvSaveAll = () => {
+  const v = {};
+  Object.entries(srvFields).forEach(([k, id]) => { v[k] = $(id).value.replace(/\s+/g, ''); $(id).value = v[k]; });
+  v.supaUrl = v.supaUrl.replace(/\/+$/, ''); v.nodeUrl = v.nodeUrl.replace(/\/+$/, '');
+  store.set('servers', v);
+  if (v.supaUrl) SB.url = v.supaUrl;
+  if (v.supaKey) SB.key = v.supaKey;
+  try { localStorage.setItem('kaira_gpu', v.gpuUrl || ''); const g = document.getElementById('gpuU'); if (g) g.value = v.gpuUrl || ''; } catch (e) {}
+  return v;
+};
+$('srvSave').onclick = () => { srvSaveAll(); $('srvSt').textContent = 'সার্ভার সেভ হয়েছে ✓ এখন পরীক্ষা করুন চাপুন।'; mood('happy', 'সার্ভার সেভ হয়েছে', 2500); };
+Object.values(srvFields).forEach(id => $(id).addEventListener('input', srvSaveAll));
+$('srvTest').onclick = async () => {
+  const v = srvSaveAll(), out = [];
+  const test = async (name, fn) => { try { out.push(name + ': ' + await fn()); } catch (e) { out.push(name + ': সংযোগ হয়নি'); } $('srvSt').textContent = out.join(' · '); };
+  $('srvSt').textContent = 'পরীক্ষা চলছে…';
+  await test('Supabase', async () => {
+    const r = await fetch(SB.url + '/auth/v1/health', { headers: { apikey: SB.key } });
+    return r.ok ? 'চলছে ✓' : 'সমস্যা (' + r.status + ')';
+  });
+  if (v.apiUrl) await test('Kaira API', async () => {
+    const r = await fetch(v.apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-kaira-key': v.apiKey || '' }, body: '{}' });
+    return r.status === 401 ? 'key ঠিক নেই' : r.status === 400 ? 'চলছে, key ঠিক আছে ✓' : r.ok ? 'চলছে ✓' : 'সমস্যা (' + r.status + ')';
+  }); else out.push('Kaira API: যোগ করা হয়নি');
+  if (v.gpuUrl) await test('GPU lip-sync', async () => {
+    await fetch(v.gpuUrl, { method: 'GET', mode: 'no-cors' });
+    return 'সাড়া দিয়েছে ✓';
+  }); else out.push('GPU lip-sync: যোগ করা হয়নি');
+  await test('Node সার্ভার', async () => {
+    const r = await fetch(srvBase() + '/api/health');
+    if (!r.ok) return 'নেই/বন্ধ (' + r.status + ')';
+    const j = await r.json().catch(() => ({}));
+    return j.aiConfigured ? 'চলছে, AI চালু ✓' : 'চলছে, AI key নেই';
+  });
+  $('srvSt').textContent = out.join(' · ');
+};
+srvLoad();
+
+  mood('happy', 'API key তৈরি, এখনই কপি করে রাখুন', 3500);
+};
+$('kapiCopy').onclick = async () => {
+  const v = $('kapiKey').value.trim();
+  if (!v) return mood('concern', 'আগে API key বানান', 2500);
+  try { await navigator.clipboard.writeText(v); mood('happy', 'API key কপি হয়েছে', 2500); }
+  catch (e) { $('kapiKey').select(); mood('concern', 'key-টা চেপে ধরে কপি করুন', 3000); }
+};
+$('kapiRevoke').onclick = () => {
+  if (!confirm('API key বাতিল করবেন? অন্য সফটওয়্যার আর সংযোগ পাবে না।')) return;
+  store.set('kapihash', ''); $('kapiKey').value = ''; kapiStatus();
+};
+kapiStatus();
+// onno website iframe theke postMessage diye proshno pathale uttor ferot
+window.addEventListener('message', async e => {
+  const d = e.data || {};
+  if (d.type !== 'kaira:ask' && d.type !== 'kaira:say') return;
+  const reply = payload => { try { e.source && e.source.postMessage(Object.assign({ type: 'kaira:reply', id: d.id || null }, payload), e.origin || '*'); } catch (err) {} };
+  if (!(await kapiCheck(d.key))) return reply({ ok: false, error: 'API key ঠিক নেই' });
+  const text = String(d.text || '').trim().slice(0, 2000);
+  if (!text) return reply({ ok: false, error: 'প্রশ্ন পাঠান' });
+  if (d.type === 'kaira:say') { say(text, null, 'happy'); return reply({ ok: true }); }
+  if (!hasAI()) return reply({ ok: false, error: 'Kaira-তে AI key সেট করা নেই' });
+  try { const out = await streamAI(text, () => {}); reply({ ok: true, reply: visibleText(String(out || '')) }); }
+  catch (err) { reply({ ok: false, error: 'উত্তর বানানো যায়নি' }); }
+});
+// link diye: ?ask=...&key=... ba ?say=...&key=...
+setTimeout(async () => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const ask = q.get('ask'), sayText = q.get('say');
+    if (!ask && !sayText) return;
+    if (!(await kapiCheck(q.get('key')))) { setStatus('Kaira API key ঠিক নেই।'); return; }
+    if (sayText) say(sayText.slice(0, 500), null, 'happy');
+    else run(ask.slice(0, 2000));
+    history.replaceState(null, '', location.pathname);
+  } catch (e) {}
+}, 1200);
+
 async function appCmd(raw) {
   const lo = raw.toLowerCase(), a = myApps.find(x => lo.includes(x.name.toLowerCase())); if (!a) return false;
   const send = /পাঠা|জানাও|send|pathao|janao/i.test(raw), open = /খোল|খুল|ওপেন|চালু|open|kholo|chalu/i.test(raw);
@@ -2500,7 +2666,7 @@ const vcStatus = () => {
   } else voiceInfo();
 };
 $('vcP').value = store.get('vprov', 'auto'); $('vcK').value = store.get('vkey', '') || '';
-$('vcE').value = store.get('vvoiceid', '') || '';
+$('vcE').value = store.get('vvoiceid', 'cgSgspJ2msm6clMCkdW9') || 'cgSgspJ2msm6clMCkdW9';
 $('vcP').onchange = e => { store.set('vprov', e.target.value); ttsOK = true; vcStatus(); };
 $('vcK').addEventListener('input', e => { const v = cleanKey(e.target.value); store.set('vkey', v); ttsOK = true; vcStatus(); });
 $('vcE').addEventListener('input', e => { const v = cleanKey(e.target.value); store.set('vvoiceid', v); ttsOK = true; vcStatus(); });
@@ -2842,7 +3008,6 @@ const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Mat
 
 /* ---------- mode switch ---------- */
 function setMode(m) {
-   if (m === 'v') m = 'p';
   mode = m;
   document.querySelectorAll('#stSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   document.querySelectorAll('#studio .blk').forEach(b => b.classList.toggle('on', b.id === 'st_' + m));
@@ -3072,6 +3237,42 @@ function exportPhoto() {
   }, 'image/jpeg', 0.92));
 }
 $('pExp').onclick = exportPhoto;
+
+/* ---------- auto edit: ek chape photo/video ---------- */
+$('pAuto').onclick = async () => {
+  if (!P.img) { flash('pPick'); msg('আগে 🖼 ছবি বাছাই করুন, তারপর অটো এডিট চাপুন।'); return; }
+  // chhobir alo/rong mepe nijei thik kore
+  try {
+    const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(P.img, 0, 0, 64, 64);
+    const d = g.getImageData(0, 0, 64, 64).data;
+    let lum = 0, sat = 0, n = 0;
+    for (let i = 0; i < d.length; i += 16) {
+      const r = d[i], gg = d[i + 1], b = d[i + 2];
+      lum += 0.299 * r + 0.587 * gg + 0.114 * b;
+      sat += Math.max(r, gg, b) - Math.min(r, gg, b);
+      n++;
+    }
+    lum /= n; sat /= n;
+    P.b = Math.max(-25, Math.min(35, Math.round((128 - lum) / 3)));
+    P.c = lum < 90 || lum > 180 ? 18 : 10;
+    P.s = sat < 35 ? 35 : sat < 60 ? 20 : 8;
+  } catch (e) { P.b = 8; P.c = 12; P.s = 20; }
+  P.filter = 'reel';
+  sync(); renderPhoto();
+  msg('অটো এডিট হয়েছে ✨ আলো, রঙ আর শার্পনেস ঠিক করা হয়েছে। তৈরি হচ্ছে…');
+  await exportPhoto();
+};
+$('stAutoV').onclick = async () => {
+  if (!S.vf) { flash('stPickV'); msg('আগে 📹 ভিডিও বাছাই করুন, তারপর অটো এডিট চাপুন।'); return; }
+  Object.assign(S, { filter: 'reel', pro: true, clean: true, duck: true, q: '1080', crop: '9:16', speed: 1, voice: 100, music: S.mf ? 45 : S.music, leak: false });
+  sync();
+  try { $('stVid').style.filter = canFilter ? FIL[S.filter] : 'none'; } catch (e) {}
+  msg('অটো এডিট চলছে ✨ রিল মাপ (৯:১৬), অটো কালার, ভয়েস পরিষ্কার, গান থাকলে কথা বললে নিজে আস্তে হবে।');
+  await exportVideo();
+};
+
 
 /* ---------- send / outbox ---------- */
 function download(file) { const u = URL.createObjectURL(file), a = el('a', { href: u, download: file.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 15000); }
