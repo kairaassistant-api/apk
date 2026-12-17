@@ -207,7 +207,7 @@ body.kon .chip{background:rgba(42,18,56,.72);color:#ffd9c9;border-color:rgba(255
 #gearP select{background:rgba(255,205,180,.12);color:var(--tx);border:1px solid rgba(255,205,180,.25)}
 #gearP .gr.av{flex-wrap:nowrap}#gearP .gr.av .sm{flex:none}
 #gearP .g2 .sm{white-space:nowrap}
-body.kon #log .m.cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:opacity .9s ease,transform .9s ease}
+body.kon #log .m.cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;transition:opacity .9s ease,transform .9s ease}
 body.kon #log .m.cap.fade{opacity:0;transform:translateY(-6px)}
 body.kon #log .m.cap.gone{display:none}
 #kgs{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 100px);max-height:52vh;overflow:auto;z-index:55;display:none;padding:14px;border-radius:20px;background:rgba(32,13,44,.96);border:1px solid rgba(255,205,180,.26);color:#fff2ec;box-shadow:0 14px 40px rgba(10,2,16,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -223,28 +223,25 @@ body.kon #log .m.cap.gone{display:none}
 body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility:hidden!important}
 #ktoast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);transform:translateX(-50%);z-index:70;background:rgba(32,13,44,.95);color:#fff2ec;padding:10px 16px;border-radius:16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:86vw;text-align:center}#ktoast.on{opacity:1}
 </style>
-
-
-<style id="kdesk">
-.m{overflow-wrap:anywhere}
-body.kon #log .m.cap{padding-bottom:0;border-bottom:8px solid transparent}
-@media (min-width:900px){
- body.kon{width:100%;max-width:none;margin:0;padding-right:0}
- body.kon header,body.kon .greet,body.kon .st,body.kon #log,body.kon #pend{align-self:flex-start;width:min(420px,30vw);text-align:left}
- body.kon header{padding-right:14px}
- body.kon .pane.on{width:100%}
- body.kon #log .m{align-self:flex-start;max-width:100%}
- body.kon .chip{left:14px;right:auto}
- body.kon .bar{align-self:center;width:min(620px,calc(100% - 40px));margin:0 auto 14px}
- body.kon #kpm{left:calc(50% - 310px);right:auto}
-}
+<style id="ktheme4">
+.kov{position:fixed;inset:0;z-index:80;display:none;overflow:auto;background:rgba(20,8,28,.97);color:#fff2ec;padding:calc(env(safe-area-inset-top,0px) + 56px) 14px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.kov.on{display:block}.kov h2{margin:0 0 10px;font-size:19px;color:#73e2c0}
+.kov .x{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 10px);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,205,180,.18);color:#fff;font-size:16px;z-index:2}
+.kov .card{background:rgba(255,205,180,.07);border:1px solid rgba(255,205,180,.16);border-radius:16px;padding:12px;margin:10px 0}
+.kov input,.kov select{width:100%;box-sizing:border-box;margin:5px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,205,180,.25);background:rgba(255,205,180,.1);color:#fff2ec;font-size:15px}
+.kov .b{padding:10px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff9ec4,#ffc79a);color:#3a1446;font-weight:700;margin:6px 6px 2px 0;font-size:15px}.kov .b:disabled{opacity:.5}
+.kov .b2{background:rgba(255,205,180,.16);color:#fff2ec}.kov .small{font-size:13px;color:#d2b3c8;line-height:1.55;margin:4px 0}
+.kov a{color:#73e2c0}.kov video{width:100%;border-radius:14px;background:#000;max-height:44vh;margin-top:8px}
 </style>
+
+
+
 </head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
 <header><h1 style="display:flex;align-items:center;gap:8px"><img alt="" src="icon-192.png" style="width:30px;height:30px;border-radius:50%;box-shadow:0 0 8px #b04cff">KAIRA</h1></header>
 <div class="greet" id="greet"></div><div class="st" id="st"></div>
-<button id="ksing" aria-label="গান" title="কায়রা সাথে গাইবে">🎤</button><button id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button class="sm" id="lang" style="display:none">বাংলা</button><div class="gs"><span class="gl">ভয়েস</span><div class="gr"><button class="sm" id="av">Auto voice: ON</button><button class="sm" id="tgl">Wake: ON</button><button class="sm" id="vtest">🔊 Voice test</button></div></div><div class="gs"><span class="gl">Assistant Avatar</span><div class="gr av"><select id="avSel" aria-label="Assistant avatar"></select><button class="sm" id="avAdd">➕ ছবি</button><button class="sm" id="avG" title="গলা">♀</button><button class="sm" id="avDel">🗑</button></div></div><div class="gs"><span class="gl">এই Avatar-এর ভিডিও</span><div class="gr g2"><button class="sm" id="mvI">🎬 Idle HD</button><button class="sm" id="mvT">🗣 Talk HD</button><button class="sm" id="mvH">😊 Happy</button><button class="sm" id="mvC">😟 Concern</button></div></div></div><div class="tabs"><button class="on" data-p="talk">Talk</button><button data-p="biz">Business</button><button data-p="ppl">Contacts</button><button data-p="tasks">Tasks</button><button data-p="mem">Memory</button><button data-p="nts">Notes</button><button data-p="docs">Docs</button><button data-p="studio">Studio</button><button data-p="more">More</button><button data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
+<button id="ksing" aria-label="গান" title="কায়রা সাথে গাইবে">🎤</button><button id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button class="sm" id="lang" style="display:none">বাংলা</button><div class="gs"><span class="gl">ভয়েস</span><div class="gr"><button class="sm" id="av">Auto voice: ON</button><button class="sm" id="tgl">Wake: ON</button><button class="sm" id="vtest">🔊 Voice test</button></div></div><div class="gs"><span class="gl">Assistant Avatar</span><div class="gr av"><select id="avSel" aria-label="Assistant avatar"></select><button class="sm" id="avAdd">➕ ছবি</button></div><div class="gr"><button class="sm" id="avRen">✏️ নাম</button><button class="sm" id="avPic">🖼 ছবি বদল</button><button class="sm" id="avG" title="গলা">♀</button><button class="sm" id="avDel">🗑</button></div></div><div class="gs"><span class="gl">সংযোগ ও টুল</span><div class="gr"><button class="sm" id="appsBtn">🔌 অ্যাপ ও API key</button><button class="sm" id="veBtn">🎬 ভিডিও এডিট</button></div></div><div class="gs"><span class="gl">এই Avatar-এর ভিডিও</span><div class="gr g2"><button class="sm" id="mvI">🎬 Idle HD</button><button class="sm" id="mvT">🗣 Talk HD</button><button class="sm" id="mvH">😊 Happy</button><button class="sm" id="mvC">😟 Concern</button></div></div></div><div class="tabs"><button class="on" data-p="talk">Talk</button><button data-p="biz">Business</button><button data-p="ppl">Contacts</button><button data-p="tasks">Tasks</button><button data-p="mem">Memory</button><button data-p="nts">Notes</button><button data-p="docs">Docs</button><button data-p="studio">Studio</button><button data-p="more">More</button><button data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
 
 <div class="pane on" id="talk">
 <div class="stage" id="stage"><svg class="av" viewBox="0 0 200 250">
@@ -568,7 +565,6 @@ const setStatus = t => { $('st').textContent = t || ''; try { if (window.KairaSt
 
 /* ---------- speech out ---------- */
 let talking = false, singOn = false;
-window.kBusy = () => talking || spkPending > 0;
 let bnVoice = null;
 let vRate = Number(store.get('vrate', 0.85)) || 0.85, vName = store.get('vname', '');
 const BNM = ['', 'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
@@ -1045,7 +1041,7 @@ window.PlusMenu = (() => {
   document.head.appendChild(css);
   const menu = document.createElement('div'); menu.id = 'kpm'; document.body.appendChild(menu);
   const go = u => window.open(u, '_blank', 'noopener');
-  const items = [['🖼', 'ছবি বাছাই', () => $('fil').click()], ['🎵', 'গান শোনাও', () => { const t = prompt('কী নিয়ে গান? (খালি রাখলে কাইরা নিজে ঠিক করবে)'); if (t !== null) run('গান গাও' + (t.trim() ? ': ' + t.trim() : '')); }], ['📞', 'ভিডিও কল', () => Call.start()], ['📷', 'ক্যামেরা চালু/বন্ধ', () => (KCam.isOn() ? KCam.off() : KCam.on())],
+  const items = [['🖼', 'ছবি বাছাই', () => $('fil').click()], ['🎬', 'ভিডিও অটো-এডিট', () => window.VEdit.open()], ['🔌', 'অ্যাপ ও API key', () => window.Apps.open()], ['🎵', 'গান শোনাও', () => { const t = prompt('কী নিয়ে গান? (খালি রাখলে কাইরা নিজে ঠিক করবে)'); if (t !== null) run('গান গাও' + (t.trim() ? ': ' + t.trim() : '')); }], ['📞', 'ভিডিও কল', () => Call.start()], ['📷', 'ক্যামেরা চালু/বন্ধ', () => (KCam.isOn() ? KCam.off() : KCam.on())],
     ['💬', 'WhatsApp', () => go('https://wa.me/')], ['📘', 'Facebook', () => go('https://www.facebook.com/')], ['🗨️', 'Imo', () => go('https://imo.im/')], ['📊', 'Meta Business Suite', () => go('https://business.facebook.com/latest/home')]];
   items.forEach(it => { const b = document.createElement('button'); b.textContent = it[0] + '  ' + it[1]; b.onclick = () => { menu.classList.remove('on'); it[2](); }; menu.appendChild(b); });
   document.addEventListener('pointerdown', e => { if (menu.classList.contains('on') && !menu.contains(e.target) && !(e.target.closest && e.target.closest('#att'))) menu.classList.remove('on'); }, true);
@@ -1059,18 +1055,12 @@ window.Cap = (() => {
     const caps = Array.from(document.querySelectorAll('#log .m.cap:not(.gone)'));
     while (caps.length > 2) caps.shift().classList.add('gone');
   }
-  let lastBusy = 0;
   setInterval(() => {
-    let busy = !!(stg && stg.classList.contains('speak'));
-    try { busy = busy || !!(window.kBusy && window.kBusy()); } catch (e) {}
-    try { busy = busy || speechSynthesis.speaking; } catch (e) {}
-    const now = Date.now(); if (busy) lastBusy = now;
+    const speaking = stg && stg.classList.contains('speak');
     document.querySelectorAll('#log .m.cap:not(.gone):not(.fade)').forEach(m => {
-      if (busy) { m._spoke = true; return; }
-      const due = m._spoke ? Math.max(lastBusy, m._t) + 2500 : m._t + 6000;
-      if (now >= due) { m.classList.add('fade'); setTimeout(() => m.classList.add('gone'), 900); }
+      if (!speaking && Date.now() - m._t > 4000 + (m.textContent || '').length * 60) { m.classList.add('fade'); setTimeout(() => m.classList.add('gone'), 1000); }
     });
-  }, 300);
+  }, 500);
   return { add };
 })();
 window.GS = (() => {
@@ -1125,12 +1115,12 @@ window.Music = (() => {
     if (step % 4 === 0) pluck(fr(SC[(step / 4) % 5] - 12), t, 1.8, 0.1);
     step++;
   }
-  function start() {
+  function start(out) {
     if (on) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       ctx = window.__kctx || (window.__kctx = new AC()); try { ctx.resume(); } catch (e) {}
-      master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1.5); master.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1.5); master.connect(out || ctx.destination);
       drones = [fr(0), fr(7), fr(12)].map(f => { const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 420; g.gain.value = 0.035; o.connect(lp); lp.connect(g); g.connect(master); o.start(); return o; });
       on = true; step = 0; timer = setInterval(beat, 480);
     } catch (e) { on = false; }
@@ -1180,6 +1170,173 @@ window.kSys = b => {
   };
   setTimeout(go, 1200);
 })();
+window.Apps = (() => {
+  const KEY = 'kaira_apps';
+  const T = {
+    telegram: { n: 'Telegram', f: [['token', 'Bot token'], ['chat', 'ডিফল্ট Chat ID']], act: 'send{text,chat?}', kw: /টেলিগ্রাম|telegram/i, hint: '@BotFather-এ /newbot করে token নিন। বটকে একটা মেসেজ দিন, তারপর api.telegram.org/bot<token>/getUpdates খুলে chat id দেখুন।' },
+    discord: { n: 'Discord', f: [['url', 'Webhook URL']], act: 'send{text}', kw: /ডিসকর্ড|discord/i, hint: 'Discord চ্যানেল সেটিংস → Integrations → Webhooks → New Webhook → URL কপি।' },
+    slack: { n: 'Slack', f: [['url', 'Incoming Webhook URL']], act: 'send{text}', kw: /স্ল্যাক|slack/i, hint: 'Slack অ্যাপের Incoming Webhooks চালু করে URL নিন। (পাঠানো হলো কিনা নিশ্চিত দেখা যায় না)' },
+    webhook: { n: 'Zapier / Make / n8n Webhook', f: [['url', 'Webhook URL']], act: 'trigger{text}', kw: null, hint: 'Zapier বা Make-এ "Webhook" দিয়ে সিনারিও বানিয়ে URL দিন। তাহলে Gmail, Sheets, Facebook-সহ শত শত অ্যাপ আলাদা key ছাড়াই Kaira দিয়ে চালানো যায়।' },
+    whatsapp: { n: 'WhatsApp Business (Cloud API)', f: [['token', 'Access token'], ['pid', 'Phone number ID']], act: 'send{to,text}', kw: /হোয়াটসঅ্যাপ|হোয়াটসএপ|whatsapp/i, hint: 'Meta for Developers → WhatsApp → API Setup থেকে token ও Phone number ID। ব্রাউজার থেকে কাজ না করলে সার্ভার লাগতে পারে।' },
+    facebook: { n: 'Facebook Page', f: [['token', 'Page access token'], ['page', 'Page ID']], act: 'post{text}', kw: /ফেসবুক|facebook/i, hint: 'Meta for Developers → Graph API Explorer থেকে Page token ও Page ID।' },
+    weather: { n: 'OpenWeather (আবহাওয়া)', f: [['key', 'API key']], act: 'weather{city}', kw: /আবহাওয়া|weather/i, hint: 'openweathermap.org-এ বিনামূল্যে account করে API key নিন।' },
+    custom: { n: 'অন্য যেকোনো API', f: [['base', 'Base URL (https://...)'], ['hname', 'Header নাম (যেমন Authorization)'], ['hval', 'Header মান (যেমন Bearer abc123)'], ['desc', 'এই API দিয়ে কী করা যায়']], act: 'call{method,path,body?}', kw: null, hint: 'API-র ডকুমেন্টেশন দেখে Base URL আর key দিন। "কী করা যায়" ঘরে সহজ ভাষায় লিখুন, Kaira সেটা দেখে ঠিক করবে।' }
+  };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } };
+  const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const toastM = t => { let e = document.getElementById('ktoast'); if (!e) { e = document.createElement('div'); e.id = 'ktoast'; document.body.appendChild(e); } e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 4200); };
+  const box = document.createElement('div'); box.id = 'kapps'; box.className = 'kov'; document.body.appendChild(box);
+  const jpost = (url, body, headers) => fetch(url, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers || {}), body: JSON.stringify(body) });
+  async function exec(app, action, p) {
+    p = p || {}; const f = app.f;
+    try {
+      if (app.kind === 'telegram') {
+        if (action === 'test') { const r = await fetch('https://api.telegram.org/bot' + f.token + '/getMe'); const j = await r.json(); return { ok: !!j.ok, text: j.ok ? 'বট পাওয়া গেছে: ' + j.result.username : 'Token ঠিক নয়।' }; }
+        const r = await jpost('https://api.telegram.org/bot' + f.token + '/sendMessage', { chat_id: p.chat || f.chat, text: p.text }); const j = await r.json();
+        return { ok: !!j.ok, text: j.ok ? 'Telegram-এ পাঠিয়ে দিয়েছি।' : 'Telegram: ' + (j.description || r.status) };
+      }
+      if (app.kind === 'discord') { const r = await jpost(f.url, { content: action === 'test' ? 'Kaira সংযোগ পরীক্ষা ✓' : p.text }); return { ok: r.ok || r.status === 204, text: r.ok || r.status === 204 ? 'Discord-এ পাঠিয়েছি।' : 'Discord ত্রুটি ' + r.status }; }
+      if (app.kind === 'slack' || app.kind === 'webhook') { await fetch(f.url, { method: 'POST', mode: 'no-cors', body: JSON.stringify(app.kind === 'slack' ? { text: action === 'test' ? 'Kaira সংযোগ পরীক্ষা ✓' : p.text } : { text: action === 'test' ? 'Kaira সংযোগ পরীক্ষা ✓' : p.text, data: p.data || null }) }); return { ok: true, text: 'পাঠিয়ে দিয়েছি (পৌঁছেছে কিনা এখান থেকে নিশ্চিত দেখা যায় না)।' }; }
+      if (app.kind === 'whatsapp') {
+        if (action === 'test') return { ok: true, text: 'WhatsApp-এর জন্য আলাদা টেস্ট নেই। একটা মেসেজ পাঠিয়ে দেখুন।' };
+        const r = await jpost('https://graph.facebook.com/v20.0/' + f.pid + '/messages', { messaging_product: 'whatsapp', to: String(p.to || '').replace(/[^\d]/g, ''), type: 'text', text: { body: p.text } }, { Authorization: 'Bearer ' + f.token }); const j = await r.json();
+        return { ok: r.ok, text: r.ok ? 'WhatsApp-এ পাঠিয়েছি।' : 'WhatsApp: ' + ((j.error && j.error.message) || r.status) };
+      }
+      if (app.kind === 'facebook') {
+        if (action === 'test') { const r = await fetch('https://graph.facebook.com/v20.0/' + f.page + '?fields=name&access_token=' + encodeURIComponent(f.token)); const j = await r.json(); return { ok: r.ok, text: r.ok ? 'পেজ: ' + j.name : 'Facebook: ' + ((j.error && j.error.message) || r.status) }; }
+        const fd = new URLSearchParams({ message: p.text, access_token: f.token }); const r = await fetch('https://graph.facebook.com/v20.0/' + f.page + '/feed', { method: 'POST', body: fd }); const j = await r.json();
+        return { ok: r.ok, text: r.ok ? 'Facebook পেজে পোস্ট করেছি।' : 'Facebook: ' + ((j.error && j.error.message) || r.status) };
+      }
+      if (app.kind === 'weather') {
+        const r = await fetch('https://api.openweathermap.org/data/2.5/weather?q=' + encodeURIComponent(action === 'test' ? 'Dhaka' : p.city) + '&appid=' + encodeURIComponent(f.key) + '&units=metric&lang=bn'); const j = await r.json();
+        return { ok: r.ok, text: r.ok ? j.name + ': ' + Math.round(j.main.temp) + ' ডিগ্রি, ' + ((j.weather || [{}])[0].description || '') + ', আর্দ্রতা ' + j.main.humidity + '%।' : 'আবহাওয়া: ' + (j.message || r.status) };
+      }
+      if (app.kind === 'custom') {
+        const m = action === 'test' ? 'GET' : String(p.method || 'GET').toUpperCase(), h = {}; if (f.hname) h[f.hname] = f.hval;
+        const o = { method: m, headers: h }; if (m !== 'GET' && p.body) { h['Content-Type'] = 'application/json'; o.body = typeof p.body === 'string' ? p.body : JSON.stringify(p.body); }
+        const r = await fetch(String(f.base).replace(/\/$/, '') + (action === 'test' ? '' : '/' + String(p.path || '').replace(/^\//, '')), o); const t = (await r.text()).slice(0, 300);
+        return { ok: r.ok, text: r.ok ? (t || 'হয়ে গেছে।') : 'ত্রুটি ' + r.status + ': ' + t };
+      }
+    } catch (e) { return { ok: false, text: 'সংযোগ হয়নি (' + String(e.message || e).slice(0, 40) + ')। ব্রাউজার এই API সরাসরি ডাকতে না দিলে Zapier/Make Webhook ব্যবহার করুন।' }; }
+    return { ok: false, text: 'এই কাজ জানা নেই।' };
+  }
+  function fields() { const k = box.querySelector('#kat').value, d = box.querySelector('#kaf'); d.innerHTML = '<div class="small">' + esc(T[k].hint) + '</div><input id="kan" placeholder="অ্যাপের নাম (যেমন ' + esc(T[k].n.split(' ')[0]) + ')">' + T[k].f.map(x => '<input data-f="' + x[0] + '" placeholder="' + esc(x[1]) + '" autocomplete="off">').join(''); }
+  function render() {
+    const apps = load();
+    box.innerHTML = '<button class="x" id="kax">✕</button><h2>🔌 অ্যাপ ও API key</h2><div class="small">অন্য অ্যাপের key বসালে Kaira তাদের হয়ে কাজ করবে, যেমন: "টেলিগ্রামে লেখো কাল দেখা হবে"। key শুধু এই ফোনে থাকে, AI-কে পাঠানো হয় না। লেখা পাঠানোর আগে Kaira আপনার অনুমতি চাইবে।</div>'
+      + apps.map((a, i) => '<div class="card"><b>' + esc(a.name) + '</b> <span class="small">(' + esc(T[a.kind].n) + ')</span><div><button class="b b2" data-t="' + i + '">টেস্ট</button><button class="b b2" data-d="' + i + '">মুছুন</button></div></div>').join('')
+      + '<div class="card"><b>নতুন অ্যাপ যোগ করুন</b><select id="kat">' + Object.keys(T).map(k => '<option value="' + k + '">' + T[k].n + '</option>').join('') + '</select><div id="kaf"></div><button class="b" id="kasv">সংযুক্ত করুন</button></div>'
+      + '<div class="card"><b>🤖 Kaira-র AI key কোথায় পাবেন</b><div class="small">Kaira-র নিজের কোনো key নেই, নিজের account থেকে key নিতে হয়। বিনামূল্যে শুরু করা যায়:<br>• <a target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">Gemini</a>: চ্যাট, ভয়েস, মাইক, ছবি এডিট, Google সার্চ সব চলে<br>• <a target="_blank" rel="noopener" href="https://console.groq.com/keys">Groq</a> ও <a target="_blank" rel="noopener" href="https://openrouter.ai/keys">OpenRouter</a>: দ্রুত চ্যাট<br>"আরও" ট্যাবে একটার পর একটা key বসান। একটার ক্রেডিট বা কোটা শেষ হলে Kaira নিজে পরেরটায় চলে যায়। মোট ৬টা পর্যন্ত।</div></div>';
+    box.querySelector('#kax').onclick = () => box.classList.remove('on'); box.querySelector('#kat').onchange = fields; fields();
+    box.querySelector('#kasv').onclick = () => {
+      const k = box.querySelector('#kat').value, f = {}; let ok = true; box.querySelectorAll('[data-f]').forEach(i => { f[i.dataset.f] = i.value.trim(); if (!f[i.dataset.f] && i.dataset.f !== 'desc' && i.dataset.f !== 'hname' && i.dataset.f !== 'hval') ok = false; });
+      if (!ok) { toastM('সব ঘর পূরণ করুন'); return; }
+      const a = load(); a.push({ id: 'p' + Date.now().toString(36), name: box.querySelector('#kan').value.trim() || T[k].n.split(' ')[0], kind: k, f }); save(a); render(); toastM('সংযুক্ত হয়েছে');
+    };
+    box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const a = load(); a.splice(+b.dataset.d, 1); save(a); render(); });
+    box.querySelectorAll('[data-t]').forEach(b => b.onclick = async () => { const r = await exec(load()[+b.dataset.t], 'test'); toastM((r.ok ? '✓ ' : '✗ ') + r.text); });
+  }
+  function open() { render(); box.classList.add('on'); }
+  async function plan(raw, apps) {
+    const list = apps.map(a => ({ name: a.name, kind: a.kind, actions: T[a.kind].act, about: (a.f && a.f.desc) || '' }));
+    const p = 'You control the user\'s connected apps. Apps: ' + JSON.stringify(list) + '\nUser request: ' + raw + '\nReturn ONLY one JSON object and nothing else: {"app":"<app name>","action":"send|post|trigger|weather|call","params":{...},"say":"<one short Bengali sentence saying what you will do>"} or {"none":true} if the request does not fit any app. Params: send{text,to?,chat?}, post{text}, trigger{text}, weather{city}, call{method,path,body}. Write message text in the user\'s own language.';
+    const cfg = store.get('ai', null); const out = cfg && cfg.key ? await directChat(p, () => {}, cfg, true, true) : await streamAI(p, () => {});
+    const m = String(out || '').match(/\{[\s\S]*\}/); if (!m) return null; try { return JSON.parse(m[0]); } catch (e) { return null; }
+  }
+  function handle(raw) {
+    const apps = load(); if (!apps.length) return false;
+    const low = raw.toLowerCase(), hit = apps.find(a => a.name && low.includes(a.name.toLowerCase())) || apps.find(a => T[a.kind].kw && T[a.kind].kw.test(raw));
+    if (!hit) return false;
+    addMsg('u', raw); mood('listen', L('করছি', 'Working'));
+    (async () => {
+      const pl = await window.Apps.plan(raw, apps);
+      const app = pl && !pl.none && apps.find(a => a.name === pl.app);
+      if (!app) { say('এই কাজটা কোন অ্যাপে করব বুঝতে পারিনি। আবার একটু সহজ করে বলুন।', null, 'concern'); return; }
+      const act = pl.action, write = !(act === 'weather' || (act === 'call' && String((pl.params || {}).method || 'GET').toUpperCase() === 'GET'));
+      if (write && !confirm('Kaira ' + app.name + '-এ এটা করতে চায়:\n\n' + (pl.say || '') + '\n' + JSON.stringify(pl.params || {}).slice(0, 300) + '\n\nঅনুমতি দেবেন?')) { say('ঠিক আছে, করিনি।', null, 'happy'); return; }
+      const r = await exec(app, act, pl.params);
+      say(r.text, null, r.ok ? 'happy' : 'concern');
+    })().catch(() => say('অ্যাপে কাজটা করা গেল না।', null, 'concern'));
+    return true;
+  }
+  return { open, handle, plan, exec, load };
+})();
+window.VEdit = (() => {
+  const box = document.createElement('div'); box.id = 'kve'; box.className = 'kov'; document.body.appendChild(box);
+  box.innerHTML = '<button class="x" id="kvx">✕</button><h2>🎬 ভিডিও অটো-এডিট</h2><div class="card"><input type="file" id="vef" accept="video/*"><video id="vep" playsinline controls muted></video></div><div class="card"><div class="small">স্টাইল</div><select id="ves"><option value="auto">অটো (Kaira বেছে নেবে)</option><option value="cine">সিনেমাটিক</option><option value="warm">সোনালি গরম</option><option value="vivid">উজ্জ্বল রঙিন</option><option value="bw">সাদা-কালো</option></select><div class="small">গান</div><select id="vem"><option value="kaira">Kaira-র সুর</option><option value="file">আমার গান (ফাইল)</option><option value="none">গান ছাড়া</option></select><input type="file" id="vemf" accept="audio/*" style="display:none"><input id="vec" placeholder="ক্যাপশন (ঐচ্ছিক)"><div class="small">ভিডিওর আসল voice একই থাকে। গান আস্তে বাজে আর কেউ কথা বললে আরও কমে যায়।</div></div><button class="b" id="veg">✨ এডিট শুরু</button><div class="small" id="vet"></div><div id="ver"></div>';
+  const $ = i => box.querySelector('#' + i); let busy = false;
+  $('kvx').onclick = () => box.classList.remove('on'); $('vem').onchange = () => { $('vemf').style.display = $('vem').value === 'file' ? 'block' : 'none'; };
+  $('vef').onchange = () => { const f = $('vef').files[0]; if (f) { $('vep').src = URL.createObjectURL(f); } };
+  const ctxA = () => { const AC = window.AudioContext || window.webkitAudioContext; return window.__kctx || (window.__kctx = new AC()); };
+  function paint(c, v, W, H, t, dur, P) {
+    const dv = a => { c.save(); const z = 1 + 0.05 * (t / dur); c.translate(W / 2, H / 2); c.scale(z, z); c.drawImage(v, -W / 2, -H / 2, W, H); c.restore(); };
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; dv();
+    const boost = a => { c.globalCompositeOperation = 'overlay'; c.globalAlpha = a; dv(); c.globalAlpha = 1; };
+    const tint = (a, b, al) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); c.globalCompositeOperation = 'soft-light'; c.globalAlpha = al; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalAlpha = 1; };
+    if (P === 'cine') { boost(.3); tint('rgb(0,95,120)', 'rgb(255,140,60)', .5); }
+    else if (P === 'warm') { boost(.18); tint('rgb(255,190,90)', 'rgb(255,110,40)', .45); }
+    else if (P === 'vivid') { boost(.45); c.globalCompositeOperation = 'screen'; c.globalAlpha = .08; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+    else if (P === 'bw') { c.globalCompositeOperation = 'saturation'; c.fillStyle = '#808080'; c.fillRect(0, 0, W, H); boost(.3); }
+    c.globalCompositeOperation = 'source-over';
+    const vg = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    if (P === 'cine') { c.fillStyle = '#000'; c.fillRect(0, 0, W, H * .055); c.fillRect(0, H * .945, W, H * .055); }
+  }
+  async function make(file, o) {
+    const v = document.createElement('video'); v.src = URL.createObjectURL(file); v.playsInline = true; v.preload = 'auto'; v.style.cssText = 'position:fixed;left:-9999px;width:2px;height:2px;opacity:0'; document.body.appendChild(v);
+    await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('ভিডিও পড়া যায়নি')); });
+    const dur = v.duration, sc = Math.min(1, 1080 / Math.min(v.videoWidth, v.videoHeight)), W = Math.max(2, Math.round(v.videoWidth * sc / 2) * 2), H = Math.max(2, Math.round(v.videoHeight * sc / 2) * 2);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    const ctx = ctxA(); await ctx.resume(); const dest = ctx.createMediaStreamDestination();
+    const vs = ctx.createMediaElementSource(v), vg = ctx.createGain(), an = ctx.createAnalyser(); an.fftSize = 1024; vs.connect(vg); vg.connect(dest); vs.connect(an);
+    const mg = ctx.createGain(); mg.gain.value = .35; mg.connect(dest); let msrc = null;
+    if (o.music === 'file' && o.musicFile) { const buf = await ctx.decodeAudioData(await o.musicFile.arrayBuffer()); msrc = ctx.createBufferSource(); msrc.buffer = buf; msrc.loop = true; msrc.connect(mg); msrc.start(); }
+    else if (o.music === 'kaira') window.Music.start(mg);
+    let P = o.preset; if (P === 'auto') { try { v.currentTime = 0.1; await new Promise(r => { v.onseeked = r; setTimeout(r, 800); }); const t = document.createElement('canvas'); t.width = t.height = 16; const x = t.getContext('2d'); x.drawImage(v, 0, 0, 16, 16); const d = x.getImageData(0, 0, 16, 16).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; s /= 256; P = s < 70 ? 'vivid' : s > 175 ? 'warm' : 'cine'; v.currentTime = 0; await new Promise(r => { v.onseeked = r; setTimeout(r, 800); }); } catch (e) { P = 'cine'; } }
+    const stream = new MediaStream(cv.captureStream(30).getVideoTracks().concat(dest.stream.getAudioTracks()));
+    const mime = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6e6 } : { videoBitsPerSecond: 6e6 }), chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const done = new Promise(r => { rec.onstop = r; }); const buf8 = new Uint8Array(an.fftSize);
+    let stopped = false; const finish = () => { if (stopped) return; stopped = true; try { rec.stop(); } catch (e) {} };
+    v.onended = finish; rec.start(500); await v.play();
+    const fr = () => {
+      if (stopped) return; const t = v.currentTime; paint(c, v, W, H, t, dur, P);
+      const fa = Math.min(1, t / .6, Math.max(0, (dur - t) / .8)); if (fa < 1) { c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(0,0,0,' + (1 - fa) + ')'; c.fillRect(0, 0, W, H); }
+      if (o.caption) { c.globalCompositeOperation = 'source-over'; c.font = '700 ' + Math.round(H * .045) + 'px system-ui,sans-serif'; c.textAlign = 'center'; c.lineWidth = Math.round(H * .008); c.strokeStyle = 'rgba(0,0,0,.8)'; c.fillStyle = '#fff'; c.strokeText(o.caption, W / 2, H * .9, W * .9); c.fillText(o.caption, W / 2, H * .9, W * .9); }
+      an.getByteTimeDomainData(buf8); let s = 0; for (let i = 0; i < buf8.length; i++) { const d = (buf8[i] - 128) / 128; s += d * d; } const rms = Math.sqrt(s / buf8.length); mg.gain.setTargetAtTime(rms > .02 ? .1 : .35, ctx.currentTime, .15);
+      $('vet').textContent = 'এডিট হচ্ছে… ' + Math.round(t) + ' / ' + Math.round(dur) + ' সেকেন্ড (থামাবেন না)';
+      requestAnimationFrame(fr);
+    };
+    requestAnimationFrame(fr); await done;
+    try { if (msrc) msrc.stop(); } catch (e) {} if (o.music === 'kaira') window.Music.stop(); try { vs.disconnect(); } catch (e) {} v.remove();
+    return new Blob(chunks, { type: (rec.mimeType || mime || 'video/webm').split(';')[0] });
+  }
+  async function go() {
+    if (busy) return; const f = $('vef').files[0]; if (!f) { $('vet').textContent = 'আগে একটা ভিডিও বাছাই করুন।'; return; }
+    busy = true; $('ver').textContent = ''; $('veg').disabled = true;
+    try {
+      const blob = await make(f, { preset: $('ves').value, music: $('vem').value, musicFile: $('vemf').files[0], caption: $('vec').value.trim() });
+      const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? 'mp4' : 'webm', file = new File([blob], 'kaira-edit.' + ext, { type: blob.type });
+      $('ver').innerHTML = '<div class="card"><video controls playsinline src="' + url + '"></video><button class="b" id="ves2">💾 সেভ / শেয়ার</button></div>';
+      $('ves2').onclick = async () => { try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Kaira edit' }); return; } } catch (e) {} const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); };
+      $('vet').textContent = 'হয়ে গেছে ✓'; window.__veLast = blob; try { say('আপনার ভিডিও এডিট হয়ে গেছে।', null, 'happy'); } catch (e) {}
+    } catch (e) { $('vet').textContent = 'এডিট হয়নি: ' + String(e.message || e).slice(0, 80); }
+    $('veg').disabled = false; busy = false;
+  }
+  $('veg').onclick = go;
+  function open(o) { o = o || {}; if (o.preset) $('ves').value = o.preset; if (o.music) { $('vem').value = o.music; $('vem').onchange(); } if (o.caption) $('vec').value = o.caption; box.classList.add('on'); }
+  function handle(raw) {
+    if (!/ভিডিও.*(এডিট|গান দ|গান বসা|সুন্দর|বানিয়ে দ)|এডিট.*ভিডিও|video edit/i.test(raw)) return false;
+    addMsg('u', raw); const o = {}; if (/সিনেমাটিক|cine/i.test(raw)) o.preset = 'cine'; else if (/সাদা.?কালো|black|bw/i.test(raw)) o.preset = 'bw'; else if (/গরম|সোনালি|warm/i.test(raw)) o.preset = 'warm'; else if (/রঙিন|উজ্জ্বল|vivid/i.test(raw)) o.preset = 'vivid';
+    if (/গান ছাড়া|without song|no music/i.test(raw)) o.music = 'none'; const q = raw.match(/["“'‘]([^"”'’]{2,60})["”'’]/); if (q) o.caption = q[1];
+    open(o); say('ভিডিও বাছাই করুন, আমি গান আর effect দিয়ে সুন্দর করে দিচ্ছি।', null, 'happy'); return true;
+  }
+  return { open, handle, make };
+})();
+(() => {
+  const a = document.getElementById('appsBtn'), v = document.getElementById('veBtn');
+  if (a) a.onclick = () => window.Apps.open(); if (v) v.onclick = () => window.VEdit.open();
+})();
 (() => {
   const vt = document.getElementById('vtest'); if (!vt) return;
   vt.onclick = () => {
@@ -1197,6 +1354,8 @@ function run(raw) {
   if (window.Emo) window.Emo.sense(raw);
   if (window.Greet && window.Greet.intercept(raw)) return;
   { const sw = window.AvSwitch && window.AvSwitch(raw); if (sw === 'short') { addMsg('u', raw); say('জি, আমি ' + (window.kName || 'কাইরা') + '। বলুন, কী করতে পারি?', null, 'happy'); return; } }
+  if (window.Apps && window.Apps.handle(raw)) return;
+  if (window.VEdit && window.VEdit.handle(raw)) return;
   if (window.GS && window.GS.handle(raw)) return;
   if (KCam.handle(raw)) return;
   addMsg('u', raw);
@@ -1389,7 +1548,8 @@ function aiOr(t, miss) {
     const vis = visibleText(acc);
     if (vis.trim()) { if (first) { first = false; setStatus(''); } bubble.textContent = vis; const lg = $('log'); lg.scrollTop = lg.scrollHeight; }
     const rest = vis.slice(spokenLen);
-    const cut = Math.max(rest.lastIndexOf('।'), rest.lastIndexOf('!'), rest.lastIndexOf('?'), rest.lastIndexOf('\n'));
+    let cut = Math.max(rest.lastIndexOf('।'), rest.lastIndexOf('!'), rest.lastIndexOf('?'), rest.lastIndexOf('\n'));
+    if (cut < 0 && spokenLen === 0 && rest.length > 28) { const cm = Math.max(rest.lastIndexOf(','), rest.lastIndexOf('—'), rest.lastIndexOf(';')); cut = cm > 12 ? cm : (rest.length > 60 ? rest.lastIndexOf(' ') : -1); }
     if (cut >= 0) { speakPart(rest.slice(0, cut + 1)); spokenLen += cut + 1; }
   }).then(acc => {
     setStatus('');
@@ -1624,7 +1784,7 @@ async function directChat1(text, onText, cfg, noHist, quiet) {
   try {
     const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ac.signal });
     if (!r.ok) {
-      const m = r.status === 401 || r.status === 403 ? 'API key ঠিক নয় বা অনুমতি নেই।' : r.status === 429 ? 'অনেক বেশি রিকোয়েস্ট বা কোটা শেষ। একটু পরে চেষ্টা করুন।' : r.status === 404 || r.status === 400 ? 'মডেলের নাম ঠিক নয় বা অনুরোধ ভুল। "আরও" ট্যাবে মডেলের নাম দেখুন।' : 'AI সার্ভারে সমস্যা (' + r.status + ')।';
+      const m = r.status === 401 || r.status === 403 ? 'API key ঠিক নয় বা অনুমতি নেই।' : (r.status === 429 || r.status === 402) ? (cfg.p || 'AI') + '-এর ক্রেডিট বা কোটা শেষ (বা অনেক রিকোয়েস্ট)। "আরও" ট্যাবে আরেকটা key (যেমন বিনামূল্যের Gemini বা Groq) যোগ করুন, কায়রা নিজে সেটায় চলে যাবে।' : r.status === 404 || r.status === 400 ? 'মডেলের নাম ঠিক নয় বা অনুরোধ ভুল। "আরও" ট্যাবে মডেলের নাম দেখুন।' : 'AI সার্ভারে সমস্যা (' + r.status + ')।';
       clearTimeout(tm); if (quiet) return null; onText(m); return m;
     }
     let acc = '';
@@ -2180,6 +2340,7 @@ async function aiImg(f, raw, key) {
 }
 async function mediaRun(raw) {
   let imgKey = ''; try { imgKey = localStorage.getItem('kairaImgKey') || ''; } catch (e) {}
+  if (!imgKey && window.KKeys && window.KKeys.gemini()) imgKey = 'gemini';
   if (imgKey && pending && pending.type.startsWith('image')) return aiImg(pending, raw, imgKey);
   if (multi.length > 1 && multi[0] === pending) return gridCombo(raw);
   const f = pending; pending = null; showPending();
@@ -3226,7 +3387,7 @@ document.addEventListener('click',function(){p.classList.remove('open');});})();
 var $=function(i){return document.getElementById(i)},k=$('imgK'),busy=false;
 try{k.value=localStorage.getItem('kairaImgKey')||''}catch(e){}
 k.onchange=function(){try{localStorage.setItem('kairaImgKey',k.value.trim())}catch(e){}};
-function on(){return $('st_p').classList.contains('on')&&k.value.trim()&&$('stCmd').value.trim()}
+function on(){return $('st_p').classList.contains('on')&&(k.value.trim()||(window.KKeys&&window.KKeys.gemini()))&&$('stCmd').value.trim()}
 async function edit(){
  if(busy)return;var cv=$('stCv'),msg=$('stMsg');
  if(!cv.width){msg.textContent='আগে ছবি বাছাই করুন।';return}
@@ -3384,12 +3545,18 @@ var lv=0,bT=0,nextB=1500,bkv=0;
 function synth(t){var a=Math.sin(t/95)*.5+.5,b=Math.sin(t/230+1)*.5+.5,g=Math.sin(t/1300)>-.6?1:0;return a*(.35+.65*b)*g}
 function tick(t){requestAnimationFrame(tick);if(!PH.on||!document.body.classList.contains('kon'))return;
  var sp=st&&st.classList.contains('speak'),tg=0,A=window.kAud,E=window.kEnv;
- if(sp){if(A&&E&&!A.paused&&A.currentTime>0){var v=E.e[Math.floor(A.currentTime/.04)];tg=v===undefined?0:Math.min(1,Math.pow(v/E.p,.85))}else if(!(A&&!A.paused))tg=synth(t)}
+ if(sp){if(A&&E&&!A.paused&&A.currentTime>0){var v=E.e[Math.floor((A.currentTime+.03)/.04)];tg=v===undefined?0:Math.min(1,Math.pow(v/E.p,.85));if(tg<.07)tg=0}else if(!(A&&!A.paused))tg=synth(t)}
  lv+=(tg-lv)*(tg>lv?.6:.3);
  var hx=Math.sin(t/1700)*.003*(1+lv*2),hy=Math.sin(t/1100)*.002+lv*.003,hr=Math.sin(t/2300)*.006+(sp?Math.sin(t/410)*.004*lv:0);
  if(!bT&&t>nextB)bT=t;if(bT){var p=(t-bT)/170;if(p>=1){bT=0;nextB=t+2200+Math.random()*3500;bkv=0}else bkv=Math.sin(p*Math.PI)}
  render(lv,hx,hy,hr,bkv)}
 requestAnimationFrame(tick);
+var rn=document.getElementById('avRen');if(rn)rn.onclick=function(){var a=avs.filter(function(x){return x.id===cur})[0];if(!a||a.id==='d'){toast('ডিফল্ট Kaira-র নাম বদলানো যাবে না। নতুন Avatar বানান।');return}var n=prompt('নতুন নাম',a.name);if(!n||!n.trim())return;a.name=n.trim().slice(0,24);saveAv();apply();toast('নাম বদলে "'+a.name+'" হয়েছে')};
+var pin2=document.createElement('input');pin2.type='file';pin2.accept='image/*';pin2.hidden=true;document.body.appendChild(pin2);
+var rp=document.getElementById('avPic');if(rp)rp.onclick=function(){var a=avs.filter(function(x){return x.id===cur})[0];if(!a||a.kind!=='photo'){toast('এটা ছবির Avatar নয়। ➕ ছবি দিয়ে নতুন বানান।');return}pin2.value='';pin2.click()};
+pin2.onchange=function(){var f=pin2.files&&pin2.files[0];if(f)replacePhoto(f)};
+async function replacePhoto(f){try{toast('নতুন ছবি পড়ছি…');var im=await new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=URL.createObjectURL(f)});var lm=await window.KPhoto.detect(im);if(!lm){alert('ছবিতে মুখ পাওয়া যায়নি।');return}
+ put('photo',f);try{localStorage.setItem('kaira_lm_'+cur,JSON.stringify(lm.map(function(p){return[+p.x.toFixed(4),+p.y.toFixed(4)]})))}catch(e){}apply();toast('ছবি বদলানো হয়েছে')}catch(e){alert('ছবি বদলানো গেল না: '+String(e&&e.message||e).slice(0,80))}}
 window.AvSwitch=function(raw){var t=String(raw||'').toLowerCase();
  for(var i=0;i<avs.length;i++){var a=avs[i],names=a.id==='d'?['কাইরা','kaira']:[a.name.toLowerCase()];
   for(var j=0;j<names.length;j++){var n=names[j];if(n.length>1&&t.indexOf(n)>-1){if(cur===a.id)return false;cur=a.id;apply();return t.replace(n,'').replace(/[\s,।!?.]/g,'').length<4?'short':'switched';}}}
@@ -3407,6 +3574,36 @@ setInterval(function(){
   else if(v.classList.contains('on')){v.classList.remove('on');setTimeout(function(){if(!v.classList.contains('on'))try{v.pause()}catch(e){}},450);}});
 },120);
 fill();openDB(apply);
+})();
+</script>
+
+<script>
+(function(){
+var of=window.fetch.bind(window),bad=window.kBad=window.kBad||{};
+function J(k){try{return JSON.parse(localStorage.getItem('kaira_'+k)||'null')}catch(e){return null}}
+window.KKeys={gemini:function(){var c=J('ai');if(c&&c.p==='gemini'&&c.key)return c.key;var a=(J('aiAlt')||[]).filter(function(x){return x&&x.p==='gemini'&&x.key})[0];if(a)return a.key;var v=String(localStorage.getItem('kaira_vkey')||'').replace(/"/g,'').trim();return /^AIza/.test(v)?v:''}};
+async function gImg(key,fd){
+ var parts=[{text:String(fd.get('prompt')||'Edit this image')+'. Keep the same person or product identity and details unless asked otherwise. Return the edited image.'}],imgs=fd.getAll('image[]').slice(0,4);
+ for(var n=0;n<imgs.length;n++){var u8=new Uint8Array(await imgs[n].arrayBuffer()),s='';for(var i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));parts.push({inlineData:{mimeType:imgs[n].type||'image/png',data:btoa(s)}})}
+ var ms=['gemini-2.5-flash-image','gemini-2.5-flash-image-preview'];
+ for(var k=0;k<ms.length;k++){
+  var r=await of('https://generativelanguage.googleapis.com/v1beta/models/'+ms[k]+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{responseModalities:['TEXT','IMAGE']}})});
+  if(!r.ok){if(r.status===404)continue;throw new Error(r.status===429?'কোটা শেষ':'কোড '+r.status)}
+  var j=await r.json(),ps=(((j.candidates||[{}])[0].content||{}).parts)||[],im=ps.filter(function(p){return p.inlineData||p.inline_data})[0];
+  if(im)return(im.inlineData||im.inline_data).data;throw new Error('ছবি আসেনি')}
+ throw new Error('মডেল পাওয়া যায়নি')}
+window.fetch=async function(u,o){
+ var url=typeof u==='string'?u:(u&&u.url)||'';
+ if(!/api\.openai\.com\/v1\/images\/edits/.test(url))return of(u,o);
+ var h=(o&&o.headers)||{},key=String(h.Authorization||h.authorization||'').replace(/^Bearer\s*/,'').trim(),err='';
+ var skip=!key||key==='gemini'||(bad.openai&&Date.now()-bad.openai<1800000);
+ if(!skip){try{var r=await of(u,o);if(r.ok)return r;var j=await r.clone().json().catch(function(){return{}});err=(j.error&&j.error.message)||('OpenAI '+r.status);
+   if(/quota|credit|billing|insufficient/i.test(err)||r.status===429||r.status===402)bad.openai=Date.now();else return r}catch(e){err=String(e.message||e)}}
+ else if(bad.openai&&key&&key!=='gemini')err='OpenAI-র ক্রেডিট শেষ';
+ var g=window.KKeys.gemini(),fd=o&&o.body;
+ if(g&&fd&&typeof fd.getAll==='function'){try{var b=await gImg(g,fd);return new Response(JSON.stringify({data:[{b64_json:b}]}),{status:200,headers:{'Content-Type':'application/json'}})}catch(e){err+=' | Gemini: '+(e.message||e)}}
+ var msg=(/quota|credit|billing|insufficient|ক্রেডিট/i.test(err)?'OpenAI-র ক্রেডিট শেষ (billing লাগবে)।':'ছবি এডিট করা গেল না।')+(g?' Gemini দিয়েও হয়নি।':' বিনামূল্যে চালাতে "আরও" ট্যাবে Gemini key দিন (aistudio.google.com/apikey)।');
+ return new Response(JSON.stringify({error:{message:msg}}),{status:402,headers:{'Content-Type':'application/json'}})};
 })();
 </script>
 </body></html>
