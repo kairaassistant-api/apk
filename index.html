@@ -339,8 +339,8 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 </div>
 
 <div class="blk on" id="st_p">
-<div class="row"><input id="imgK" type="password" placeholder="AI ছবি এডিট: OpenAI API key" autocomplete="off"></div>
-<div class="note">key দিলে উপরের বক্সে যা লিখবেন, AI সেভাবে ছবি বদলাবে। key ছাড়া সাধারণ এডিট চলবে।</div>
+<div class="row"><input id="imgK" type="password" placeholder="AI ছবি এডিট: Gemini API key (ঐচ্ছিক)" autocomplete="off"></div>
+<div class="note">আরও ট্যাবে Gemini key থাকলে এখানে আবার লাগবে না। key ছাড়া সাধারণ এডিট ও অটো এডিট চলবে।</div>
 <div class="row"><button class="sm" id="pPick">🖼 ছবি বাছাই</button><button class="sm" id="pRot">⟳ ঘোরান</button><button class="sm" id="pReset">রিসেট</button></div>
 <input type="file" id="pF" accept="image/*" hidden>
 <canvas id="stCv" width="0" height="0"></canvas>
@@ -466,9 +466,10 @@ const normDigits = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭�
 
 /* ---------- Supabase sync ---------- */
 // এখানে আপনার Supabase প্রজেক্টের URL আর anon key বসান (Settings → API)
-const SB = { url: 'https://vblwowafytbzlmmjwizd.supabase.co', key: 'sb_publishable_eSL2ltpgX_fBiTBks62N9A_U2Vooj_F' };
+const SB_DEFAULT = { url: 'https://vblwowafytbzlmmjwizd.supabase.co', key: 'sb_publishable_eSL2ltpgX_fBiTBks62N9A_U2Vooj_F' };
+const SB = { url: SB_DEFAULT.url, key: SB_DEFAULT.key };
 const sbReady = () => SB.url.startsWith('https://') && !SB.url.includes('YOUR-') && !SB.key.includes('YOUR-');
-try { const _srv = store.get('servers', {}) || {}; if (_srv.supaUrl) SB.url = _srv.supaUrl.replace(/\/+$/, ''); if (_srv.supaKey) SB.key = _srv.supaKey; } catch (e) {}
+try { const _srv = store.get('servers', {}) || {}; const _u = String(_srv.supaUrl || '').replace(/\/+$/, ''); if (/^https:\/\/[^/\s]+\.[^/\s]+$/.test(_u) && String(_srv.supaKey || '').length >= 20) { SB.url = _u; SB.key = _srv.supaKey; } } catch (e) {}
 const srvBase = () => { try { return String((store.get('servers', {}) || {}).nodeUrl || '').replace(/\/+$/, ''); } catch (e) { return ''; } };
 let sess = store.get('sess', null), pushT = null;
 async function setSess(r) {
@@ -653,7 +654,7 @@ setInterval(() => { try {
 setInterval(() => { try { if (spkPending > 0 && !speechSynthesis.speaking && !speechSynthesis.pending && Date.now() - spkSeen > 4000) { spkPending = 0; speechIdle(); } else if (speechSynthesis.speaking) spkSeen = Date.now(); } catch (e) {} }, 1500);
 function speakBrowser(text) { if (muteVoice()) return;
   if (!('speechSynthesis' in window)) return;
-  try { const vs = speechSynthesis.getVoices(); if (vs.length && !vs.some(v => /^bn/i.test(v.lang)) && !window.__vHint) { window.__vHint = 1; addMsg('a', 'এই ডিভাইসে বাংলা ভয়েস নেই, তাই কথা শোনা যাচ্ছে না। "আরও" ট্যাবে Gemini বা OpenAI key দিন (ক্লাউড ভয়েস), অথবা গিয়ার থেকে 🔊 Voice test চাপুন।'); } } catch (e) {}
+  try { const vs = speechSynthesis.getVoices(); if (vs.length && !vs.some(v => /^bn/i.test(v.lang)) && !window.__vHint) { window.__vHint = 1; addMsg('a', 'এই ডিভাইসে বাংলা ভয়েস নেই, তাই কথা শোনা যাচ্ছে না। "আরও" ট্যাবে ElevenLabs বা Gemini key দিন (ক্লাউড ভয়েস), অথবা গিয়ার থেকে 🔊 Voice test চাপুন।'); } } catch (e) {}
   stopRec();
   try {
     speechSynthesis.cancel();
@@ -872,7 +873,7 @@ let introShown = false;
 function intro() {
   if (introShown) return; introShown = true;
   addMsg('a', L('আমি আপনার বিক্রি, খরচ, কন্টাক্ট আর নোট মনে রাখব। "help" বলুন।', 'I will remember your sales, expenses, contacts and notes. Say "help".'));
-  if (!hasAI()) addMsg('a', 'যেকোনো প্রশ্নের উত্তর দিতে আমার AI লাগবে। "আরও" ট্যাবে যেকোনো AI-এর (Gemini, ChatGPT, Claude, Grok, DeepSeek…) API key দিন।');
+  if (!hasAI()) addMsg('a', 'যেকোনো প্রশ্নের উত্তর দিতে আমার AI লাগবে। "আরও" ট্যাবে যেকোনো AI-এর (Gemini, Groq, OpenRouter…) API key দিন।');
 }
 const KCam = (() => {
   let stream = null, vEl = null;
@@ -924,7 +925,7 @@ const KCam = (() => {
     addMsg('u', raw); mood('listen', L('দেখছি', 'Looking'));
     const b = frame(); if (!b) { say('ক্যামেরা এখনো তৈরি হয়নি, একটু পরে বলুন।', null, 'concern'); return true; }
     vision(raw, b).then(t => {
-      if (t === null) say('ছবি দেখে বুঝতে Gemini, Claude বা ChatGPT-এর API key লাগবে। "আরও" ট্যাবে দিন।', null, 'concern');
+      if (t === null) say('ছবি দেখে বুঝতে ফ্রি Gemini API key লাগবে। "আরও" ট্যাবে দিন।', null, 'concern');
       else say(String(t).trim() || 'ঠিক বুঝতে পারলাম না।', null, 'happy');
     }).catch(e => say('ছবি দেখতে পারলাম না (' + String(e && e.message || e).slice(0, 40) + ')। এই মডেল ছবি নাও বুঝতে পারে।', null, 'concern'));
     return true;
@@ -1551,7 +1552,7 @@ async function streamAI(text, onText) {
     if (r.status === 401) { forceLogin('সেশন শেষ। আবার লগইন করুন।'); return null; }
     if (r.status === 503 || r.status === 502 || r.status === 504 || r.status === 546) {
       const m503 = (keyMissing || r.status === 503 ? 'AI সার্ভার এখনো চালু হয়নি (কোড ' + toBn(r.status) + ')। ' : 'সার্ভার এখন ব্যস্ত (কোড ' + toBn(r.status) + ')। ')
-        + 'এখনই চালাতে: ⚙️ → More → AI সেটিংস-এ Gemini বা Claude-এর API key বসান, তাহলে সার্ভার ছাড়াই কায়রা উত্তর দেবে। স্থায়ী সমাধান: Supabase-এ ANTHROPIC_API_KEY সেট করুন।';
+        + 'এখনই চালাতে: ⚙️ → More → AI সেটিংস-এ ফ্রি Gemini API key বসান, তাহলে সার্ভার ছাড়াই কায়রা উত্তর দেবে।';
       onText(m503); return m503;
     }
     // আমাদের ফাংশন JSON ফেরত দেয় ({reply, actions}); সেটাও গ্রহণ করি
@@ -1876,7 +1877,7 @@ function renderExtra() {
     el('span', {}, [el('button', { textContent: t.done ? 'ফিরিয়ে নিন' : 'সম্পন্ন', onclick: () => { t.done = !t.done; save(); renderExtra(); } }), ' ', delBtn('tasks', t.id, renderExtra)])])) : [em('এখনো কোনো কাজ নেই।')]));
   $('lsM').replaceChildren(...(db.facts.length ? db.facts.map(f => el('div', { className: 'li' }, [el('span', { textContent: f.topic + ' — ' + f.text }), delBtn('facts', f.id, renderExtra)])) : [em('এখনো কিছু মনে রাখা নেই।')]));
   $('lsN').replaceChildren(...(db.notes.length ? db.notes.map(n => el('div', { className: 'li' }, [el('span', { textContent: n.text + (n.date ? ' · ' + new Date(n.date).toLocaleDateString('bn-BD') : '') }), delBtn('notes', n.id, renderExtra)])) : [em('এখনো কোনো নোট নেই।')]));
-  { const c = store.get('ai', null), N = PN; $('aiSt').textContent = c && c.key ? N[c.p] + ' সংযুক্ত (' + (c.m || DEF[c.p] || 'মডেল') + ')। যেকোনো প্রশ্ন করতে পারেন।' : sess ? 'ক্লাউড AI সংযুক্ত আছে।' : srv ? 'সার্ভারের AI চালু আছে।' : 'AI এখনো সংযুক্ত নয়। নিচে যেকোনো AI-এর (Gemini, ChatGPT, Claude, Grok, DeepSeek…) API key দিন।'; }
+  { const c = store.get('ai', null), N = PN; $('aiSt').textContent = c && c.key ? N[c.p] + ' সংযুক্ত (' + (c.m || DEF[c.p] || 'মডেল') + ')। যেকোনো প্রশ্ন করতে পারেন।' : sess ? 'ক্লাউড AI সংযুক্ত আছে।' : srv ? 'সার্ভারের AI চালু আছে।' : 'AI এখনো সংযুক্ত নয়। নিচে যেকোনো AI-এর (Gemini, Groq, OpenRouter…) API key দিন।'; }
 }
 function addExtraEvents() {
   const key = (inp, btn) => $(inp).onkeydown = e => { if (e.key === 'Enter') $(btn).click(); };
@@ -2540,6 +2541,8 @@ $('kapiGen').onclick = async () => {
   store.set('kapihash', await kapiHash(key));
   $('kapiKey').value = key;
   kapiStatus();
+  mood('happy', 'API key তৈরি, এখনই কপি করে রাখুন', 3500);
+};
 
 /* ---------- server center: sob server ek jaygay ---------- */
 const srvFields = { supaUrl: 'srvSupaUrl', supaKey: 'srvSupaKey', apiUrl: 'srvApiUrl', apiKey: 'srvApiKey', gpuUrl: 'srvGpuUrl', nodeUrl: 'srvNodeUrl' };
@@ -2553,8 +2556,8 @@ const srvSaveAll = () => {
   Object.entries(srvFields).forEach(([k, id]) => { v[k] = $(id).value.replace(/\s+/g, ''); $(id).value = v[k]; });
   v.supaUrl = v.supaUrl.replace(/\/+$/, ''); v.nodeUrl = v.nodeUrl.replace(/\/+$/, '');
   store.set('servers', v);
-  if (v.supaUrl) SB.url = v.supaUrl;
-  if (v.supaKey) SB.key = v.supaKey;
+  if (!v.supaUrl && !v.supaKey) { SB.url = SB_DEFAULT.url; SB.key = SB_DEFAULT.key; }
+  else if (/^https:\/\/[^/\s]+\.[^/\s]+$/.test(v.supaUrl) && v.supaKey.length >= 20) { SB.url = v.supaUrl; SB.key = v.supaKey; }
   try { localStorage.setItem('kaira_gpu', v.gpuUrl || ''); const g = document.getElementById('gpuU'); if (g) g.value = v.gpuUrl || ''; } catch (e) {}
   return v;
 };
@@ -2574,20 +2577,17 @@ $('srvTest').onclick = async () => {
   }); else out.push('Kaira API: যোগ করা হয়নি');
   if (v.gpuUrl) await test('GPU lip-sync', async () => {
     await fetch(v.gpuUrl, { method: 'GET', mode: 'no-cors' });
-    return 'সাড়া দিয়েছে ✓';
+    return 'সাড়া পাওয়া গেছে (status যাচাই হয়নি)';
   }); else out.push('GPU lip-sync: যোগ করা হয়নি');
-  await test('Node সার্ভার', async () => {
+  if (v.nodeUrl) await test('Node সার্ভার', async () => {
     const r = await fetch(srvBase() + '/api/health');
     if (!r.ok) return 'নেই/বন্ধ (' + r.status + ')';
     const j = await r.json().catch(() => ({}));
     return j.aiConfigured ? 'চলছে, AI চালু ✓' : 'চলছে, AI key নেই';
-  });
+  }); else out.push('Node সার্ভার: যোগ করা হয়নি (খালি রাখলেও app চলবে)');
   $('srvSt').textContent = out.join(' · ');
 };
 srvLoad();
-
-  mood('happy', 'API key তৈরি, এখনই কপি করে রাখুন', 3500);
-};
 $('kapiCopy').onclick = async () => {
   const v = $('kapiKey').value.trim();
   if (!v) return mood('concern', 'আগে API key বানান', 2500);
@@ -2653,7 +2653,7 @@ const cleanKey = v => String(v || '').replace(/\s+/g, '').replace(/^["'`]+|["'`,
 const vcStatus = () => {
   const prov = $('vcP').value, k = cleanKey($('vcK').value), vid = cleanKey($('vcE').value), box = $('vcSt');
   $('vcE').style.display = prov === 'elevenlabs' ? '' : 'none';
-  $('vcK').placeholder = prov === 'elevenlabs' ? 'ElevenLabs API key' : prov === 'gemini' ? 'Gemini API key' : prov === 'openai' ? 'OpenAI API key' : 'ভয়েসের API key (ঐচ্ছিক)';
+  $('vcK').placeholder = prov === 'elevenlabs' ? 'ElevenLabs API key' : prov === 'gemini' ? 'Gemini API key' : prov === 'openai' ? 'ElevenLabs / Gemini API key' : 'ভয়েসের API key (ঐচ্ছিক)';
   if (prov === 'elevenlabs') {
     if (!k && !vid) box.textContent = 'ElevenLabs বেছে নিয়েছেন। এখন API key ও Voice ID বসান, নিজে নিজে সংরক্ষিত হবে।';
     else if (!k) box.textContent = 'আর শুধু ElevenLabs API key বাকি।';
@@ -3874,13 +3874,13 @@ window.fetch=async function(u,o){
  var url=typeof u==='string'?u:(u&&u.url)||'';
  if(!/api\.openai\.com\/v1\/images\/edits/.test(url))return of(u,o);
  var h=(o&&o.headers)||{},key=String(h.Authorization||h.authorization||'').replace(/^Bearer\s*/,'').trim(),err='';
- var skip=!key||key==='gemini'||(bad.openai&&Date.now()-bad.openai<1800000);
+ var skip=!key||key==='gemini'||/^AIza/.test(key)||(bad.openai&&Date.now()-bad.openai<1800000);
  if(!skip){try{var r=await of(u,o);if(r.ok)return r;var j=await r.clone().json().catch(function(){return{}});err=(j.error&&j.error.message)||('OpenAI '+r.status);
    if(/quota|credit|billing|insufficient/i.test(err)||r.status===429||r.status===402)bad.openai=Date.now();else return r}catch(e){err=String(e.message||e)}}
  else if(bad.openai&&key&&key!=='gemini')err='OpenAI-র ক্রেডিট শেষ';
- var g=window.KKeys.gemini(),fd=o&&o.body;
+ var g=/^AIza/.test(key)?key:window.KKeys.gemini(),fd=o&&o.body;
  if(g&&fd&&typeof fd.getAll==='function'){try{var b=await gImg(g,fd);return new Response(JSON.stringify({data:[{b64_json:b}]}),{status:200,headers:{'Content-Type':'application/json'}})}catch(e){err+=' | Gemini: '+(e.message||e)}}
- var msg=(/quota|credit|billing|insufficient|ক্রেডিট/i.test(err)?'OpenAI-র ক্রেডিট শেষ (billing লাগবে)।':'ছবি এডিট করা গেল না।')+(g?' Gemini দিয়েও হয়নি।':' বিনামূল্যে চালাতে "আরও" ট্যাবে Gemini key দিন (aistudio.google.com/apikey)।');
+ var msg='ছবি এডিট করা গেল না।'+(g?' Gemini key, কোটা আর ইন্টারনেট দেখুন।':' বিনামূল্যে চালাতে "আরও" ট্যাবে Gemini key দিন (aistudio.google.com/apikey)।');
  return new Response(JSON.stringify({error:{message:msg}}),{status:402,headers:{'Content-Type':'application/json'}})};
 })();
 </script>
