@@ -1,20 +1,14 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kaira — শুদ্ধ বাংলায় কথা বলা AI সহকারী">
+<meta name="color-scheme" content="dark light">
 <title>Kaira – AI Assistant</title>
-<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a0e2a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kaira">
-<link rel="apple-touch-icon" href="iphone-icon-180.png">
-<link rel="apple-touch-icon" sizes="152x152" href="iphone-icon-152.png">
-<link rel="apple-touch-icon" sizes="167x167" href="iphone-icon-167.png">
-<link rel="apple-touch-icon" sizes="120x120" href="iphone-icon-120.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="shortcut icon" href="favicon.ico">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23141a52%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23ff9ec4%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EK%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#0a0e2a;--bg2:#141a52;--card:#161d58;--tx:#eef0ff;--mu:#a3abe0;--ac:#6ee7ff;--ac2:#ff5d2e;--bd:#2c3585;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1ff;--bg2:#dfe4ff;--card:#fff;--tx:#14183a;--mu:#555c8f;--ac:#3a4cf0;--bd:#cfd5f5}}
@@ -112,10 +106,10 @@ body.kon h1{color:#ffc0dc;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 #studio video,#studio canvas{width:100%;border-radius:12px;background:#000;display:block}
 #studio .big{width:100%;border:0;border-radius:16px;background:var(--ac2);color:#fff;padding:13px;font-size:16px;font-weight:700;margin:10px 0}
 #studio .sm{padding:8px 12px;font-size:14px}
-:root{--kp:url(icon-192.png)}
-.klogo{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:var(--kp) center/cover;box-shadow:0 0 18px #b04cff}
+:root{--kp:linear-gradient(135deg,#ff9ec4,#6ee7ff)}
+.klogo{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:var(--kp);box-shadow:0 0 18px #b04cff}
 .m.a{position:relative;padding-left:46px;min-height:44px}
-.m.a::before{content:'';position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--kp) center/cover;box-shadow:0 0 6px #b04cff}
+.m.a::before{content:'';position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--kp);box-shadow:0 0 6px #b04cff}
 
 #kfbtn{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);font-size:20px;display:none}
 #kfbar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:30;display:none;gap:8px;overflow-x:auto;padding:8px 12px}
@@ -239,7 +233,7 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 </head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
-<header><h1 style="display:flex;align-items:center;gap:8px"><img alt="" src="icon-192.png" style="width:30px;height:30px;border-radius:50%;box-shadow:0 0 8px #b04cff">KAIRA</h1></header>
+<header><h1 style="display:flex;align-items:center;gap:8px"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23141a52'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ff9ec4' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E" style="width:30px;height:30px;border-radius:50%;box-shadow:0 0 8px #b04cff">KAIRA</h1></header>
 <div class="greet" id="greet"></div><div class="st" id="st"></div>
 <button id="ksing" aria-label="গান" title="কায়রা সাথে গাইবে">🎤</button><button id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button class="sm" id="lang" style="display:none">বাংলা</button><div class="gs"><span class="gl">ভয়েস</span><div class="gr"><button class="sm" id="av">Auto voice: ON</button><button class="sm" id="tgl">Wake: ON</button><button class="sm" id="vtest">🔊 Voice test</button></div></div><div class="gs"><span class="gl">Assistant Avatar</span><div class="gr av"><select id="avSel" aria-label="Assistant avatar"></select><button class="sm" id="avAdd">➕ ছবি</button></div><div class="gr"><button class="sm" id="avRen">✏️ নাম</button><button class="sm" id="avPic">🖼 ছবি বদল</button><button class="sm" id="avG" title="গলা">♀</button><button class="sm" id="avDel">🗑</button></div></div><div class="gs"><span class="gl">সংযোগ ও টুল</span><div class="gr"><button class="sm" id="appsBtn">🔌 অ্যাপ ও API key</button><button class="sm" id="veBtn">🎬 ভিডিও এডিট</button></div></div><div class="gs"><span class="gl">এই Avatar-এর ভিডিও</span><div class="gr g2"><button class="sm" id="mvI">🎬 Idle HD</button><button class="sm" id="mvT">🗣 Talk HD</button><button class="sm" id="mvH">😊 Happy</button><button class="sm" id="mvC">😟 Concern</button></div></div></div><div class="tabs"><button class="on" data-p="talk">Talk</button><button data-p="biz">Business</button><button data-p="ppl">Contacts</button><button data-p="tasks">Tasks</button><button data-p="mem">Memory</button><button data-p="nts">Notes</button><button data-p="docs">Docs</button><button data-p="studio">Studio</button><button data-p="more">More</button><button data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
 
@@ -386,14 +380,16 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div id="aiBox"><h3>AI সেটিংস</h3><div class="note" id="aiSt"></div>
 <div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google)</option><option value="claude">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option><option value="grok">Grok (xAI)</option><option value="deepseek">DeepSeek</option><option value="mistral">Mistral</option><option value="groq">Groq (Llama, দ্রুত)</option><option value="perplexity">Perplexity</option><option value="openrouter">OpenRouter (শত শত মডেল)</option><option value="together">Together AI</option><option value="fireworks">Fireworks</option><option value="cerebras">Cerebras (দ্রুত)</option><option value="sambanova">SambaNova</option><option value="moonshot">Kimi (Moonshot)</option><option value="qwen">Qwen (Alibaba)</option><option value="zhipu">GLM (Zhipu)</option><option value="nvidia">NVIDIA NIM</option><option value="huggingface">Hugging Face</option><option value="ollama">Ollama (নিজের পিসিতে)</option><option value="lmstudio">LM Studio (নিজের পিসিতে)</option><option value="cohere">Cohere</option><option value="ai21">AI21 (Jamba)</option><option value="minimax">MiniMax</option><option value="hyperbolic">Hyperbolic</option><option value="novita">Novita AI</option><option value="deepinfra">DeepInfra</option><option value="metallama">Meta Llama API</option><option value="github">GitHub Models</option><option value="custom">কাস্টম (OpenAI-compatible URL)</option></select></div>
 <div class="row" id="aiUr" style="display:none"><input id="aiU" placeholder="Base URL, যেমন https://api.together.xyz/v1" autocomplete="off"></div>
-<div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off"></div>
+<div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="AI API key"></div>
 <div class="row"><input id="aiM" placeholder="মডেলের নাম"><button class="send" id="aiS">✓</button></div>
 <div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
-<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="gemini">Gemini ভয়েস</option></select></div>
-<div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key (ঐচ্ছিক)" autocomplete="off"></div>
-<div class="row"><select id="vcV"></select></div>
+<h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="note" id="vcHelp">শুদ্ধ বাংলার জন্য ElevenLabs বেছে API key ও Voice ID দিন। key শুধু এই ফোনের ব্রাউজারে থাকে, কোথাও পাঠানো হয় না — শুধু ভয়েস বানাতে ElevenLabs-এ যায়।</div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="openai">ChatGPT (OpenAI) ভয়েস</option><option value="gemini">Gemini ভয়েস</option><option value="elevenlabs">ElevenLabs ভয়েস (শুদ্ধ বাংলা)</option></select></div>
+<div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ভয়েসের API key"></div>
+<div class="row"><input id="vcE" placeholder="ElevenLabs Voice ID (শুধু ElevenLabs-এর জন্য)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ElevenLabs Voice ID"></div>
+<div class="row"><button class="sm" id="vcClear" type="button">ভয়েস key মুছুন</button></div>
+<div class="row"><select id="vcV" aria-label="ফোনের বাংলা ভয়েস"></select></div>
 <div class="row"><select id="vcR"><option value="0.7">খুব ধীর</option><option value="0.85">ধীর ও পরিষ্কার</option><option value="1">স্বাভাবিক</option><option value="1.15">দ্রুত</option></select><button class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
-<audio id="vcP" controls playsinline style="width:100%;margin:6px 0"></audio>
+<audio id="vcA" controls playsinline style="width:100%;margin:6px 0"></audio>
 <h3>সংযোগ</h3>
 <div class="li"><span>Google (Gmail · Drive · Calendar)</span><span class="no">সংযুক্ত নয়</span></div>
 <div class="li"><span>Facebook Business</span><span class="no">সংযুক্ত নয়</span></div>
@@ -437,7 +433,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const mem = {};
 const store = {
   get(k, d) { try { const v = localStorage.getItem('kaira_' + k); if (v) return JSON.parse(v); } catch (e) {} return k in mem ? mem[k] : d; },
-  set(k, v) { mem[k] = v; try { localStorage.setItem('kaira_' + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { mem[k] = v; try { localStorage.setItem('kaira_' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 let db = store.get('db', { sales: [], expenses: [], cust: [], ppl: [], notes: [] });
 ['sales', 'expenses', 'cust', 'ppl', 'notes', 'facts', 'tasks'].forEach(k => db[k] = db[k] || []);
@@ -1817,7 +1813,7 @@ function addExtraEvents() {
   $('aiP').onchange = ph; ph();
   $('aiK').oninput = () => { const g = detectP($('aiK').value.trim()); if (g && !$('aiP').value) { $('aiP').value = g; ph(); } };
   $('aiS').onclick = () => {
-    const p = $('aiP').value, k = $('aiK').value.trim(), m = $('aiM').value.trim();
+    const p = $('aiP').value, k = $('aiK').value.replace(/\s+/g, ''), m = $('aiM').value.trim();
     if (!p) { store.set('ai', null); renderExtra(); return mood('happy', 'সংরক্ষিত', 2500); }
     if (!k && !/^(ollama|lmstudio)$/.test(p)) return mood('concern', 'API key দিন', 2500);
     const u = $('aiU').value.trim(); if (p === 'custom' && (!u || !m)) return mood('concern', 'URL আর মডেলের নাম দিন', 2500);
@@ -1953,8 +1949,9 @@ async function gpuClip(wav) {
 }
 let ttsOK = true, ttsBusy = false, ttsQ = [], curRes = null, lastTtsErr = '', lastTtsInfo = '', lastUrl = '';
 aud.volume = 1; aud.muted = false;
-const cloudOn = () => ttsOK && !!sess;
-const shortErr = e => { e = String(e || ''); console.warn('TTS error:', e);
+const cloudOn = () => ttsOK && (!!sess || (store.get('vprov','auto') === 'elevenlabs' && !!String(store.get('vkey','')||'').trim() && !!String(store.get('vvoiceid','')||'').trim()));
+const scrub = e => String(e || '').replace(/(sk-|AIza|xi-api-key|Bearer\s+)[A-Za-z0-9._\-]{8,}/gi, '$1•••');
+const shortErr = e => { e = scrub(e); console.warn('TTS error:', e);
   if (/quota|429|exceed|billing|rate/i.test(e)) return 'ক্লাউড ভয়েসের কোটা শেষ';
   return e.length > 50 ? e.slice(0, 50) + '…' : e; };
 function stopCloud() {
@@ -1988,12 +1985,41 @@ async function ttsOpenAI(text, key) {
     return { ok: true, status: 200, j: { audio: btoa(bin), rate: 24000 } };
   } catch (e) { return { ok: false, status: 0, j: { error: 'সংযোগ হয়নি' } }; }
 }
+
+async function ttsElevenLabs(text, key, voiceId) {
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(voiceId) + '?output_format=pcm_24000', {
+      method: 'POST', signal: ctl.signal,
+      headers: { 'Content-Type': 'application/json', 'xi-api-key': key },
+      body: JSON.stringify({
+        text: text,
+        model_id: 'eleven_v3',
+        language_code: 'bn',
+        voice_settings: { stability: 0.55, similarity_boost: 0.75, style: 0.15, use_speaker_boost: true, speed: Math.max(0.7, Math.min(1.2, vRate)) }
+      })
+    });
+    if (!r.ok) { const j = await r.json().catch(() => ({}));
+      const friendly = r.status === 401 || r.status === 403 ? 'ElevenLabs key ঠিক নেই, আবার কপি করে বসান'
+        : r.status === 404 ? 'Voice ID ঠিক নেই, ElevenLabs থেকে আবার কপি করুন'
+        : r.status === 429 ? 'ElevenLabs-এর ফ্রি ক্রেডিট শেষ বা বেশি চেষ্টা হয়েছে, একটু পরে আবার দেখুন'
+        : (j.detail && (j.detail.message || j.detail.status)) || j.detail || ('ElevenLabs কোড ' + r.status);
+      return { ok: false, status: r.status, j: { error: friendly } }; }
+    const u = new Uint8Array(await r.arrayBuffer()); let bin = '';
+    for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return { ok: true, status: 200, j: { audio: btoa(bin), rate: 24000 } };
+  } catch (e) { return { ok: false, status: 0, j: { error: e && e.name === 'AbortError' ? 'ElevenLabs উত্তর দিতে দেরি করছে, আবার চেষ্টা করুন' : 'ইন্টারনেট সংযোগ হয়নি' } }; }
+  finally { clearTimeout(tm); }
+}
 async function ttsFetch(text) {
   const cfg = store.get('ai', null), prov = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
   const own = p => (cfg && cfg.key && cfg.p === p) ? cfg.key : '';
-  if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
+  if (prov === 'elevenlabs') { const vid = String(store.get('vvoiceid', '') || '').trim(); if (vk && vid) return ttsElevenLabs(text, vk, vid); return { ok: false, status: 0, j: { error: 'ElevenLabs API key আর Voice ID দিন' } }; }
+  else if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
   else if (prov === 'gemini') { const k = vk || own('gemini'); if (k) return ttsGemini(text, k); }
+  else if (prov === 'gemini' || prov === 'openai') return { ok: false, status: 0, j: { error: 'ভয়েসের API key দিন, অথবা অটো বেছে নিন' } };
   else { if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
+  if (!sess) return { ok: false, status: 0, j: { error: 'ভয়েস সেট করা নেই। আরও ট্যাবে ElevenLabs key দিন' } };
   return callFn({ tts: text });
 }
 async function playCloud(text, pre) {
@@ -2180,11 +2206,11 @@ function voiceInfo() {
 }
 $('vcT').onclick = async () => {
   voiceInfo();
-  if (sess) {
+  if (cloudOn()) {
     const bx = $('vcSt'); bx.textContent = 'ক্লাউড ভয়েস পরীক্ষা হচ্ছে…'; stopCloud();
     let ok = false; try { ok = await playCloud('আমি কাইরা। আপনি কি আমার কথা শুনতে পাচ্ছেন?'); } catch (e) { lastTtsErr = 'সংযোগ হয়নি'; }
     if (ok) {
-      ttsOK = true; $('vcP').src = lastUrl;
+      ttsOK = true; $('vcA').src = lastUrl;
       bx.textContent = 'ক্লাউড ভয়েস চলেছে (' + lastTtsInfo + ')। শব্দ না এলে নিচের প্লেয়ারে ▶ চাপুন, আর ফোনের পাশের বোতামে ভলিউম বাড়ান।';
       return;
     }
@@ -2426,9 +2452,29 @@ async function appCmd(raw) {
 
 $('vcV').onchange = e => { vName = e.target.value; store.set('vname', vName); pickVoice(); };
 $('vcR').onchange = e => { vRate = Number(e.target.value) || 0.85; store.set('vrate', vRate); };
+const cleanKey = v => String(v || '').replace(/\s+/g, '');
+const vcStatus = () => {
+  const prov = $('vcP').value, k = cleanKey($('vcK').value), vid = cleanKey($('vcE').value), box = $('vcSt');
+  $('vcE').style.display = prov === 'elevenlabs' ? '' : 'none';
+  $('vcK').placeholder = prov === 'elevenlabs' ? 'ElevenLabs API key' : prov === 'gemini' ? 'Gemini API key' : prov === 'openai' ? 'OpenAI API key' : 'ভয়েসের API key (ঐচ্ছিক)';
+  if (prov === 'elevenlabs') {
+    if (!k && !vid) box.textContent = 'ElevenLabs বেছে নিয়েছেন। এখন API key ও Voice ID বসান, নিজে নিজে সংরক্ষিত হবে।';
+    else if (!k) box.textContent = 'আর শুধু ElevenLabs API key বাকি।';
+    else if (k.length < 20) box.textContent = 'API key-টা ছোট মনে হচ্ছে, পুরোটা কপি হয়েছে তো?';
+    else if (!vid) box.textContent = 'আর শুধু Voice ID বাকি। ElevenLabs-এ Voices থেকে পছন্দের ভয়েসের ID কপি করুন।';
+    else if (!/^[A-Za-z0-9_-]{10,}$/.test(vid)) box.textContent = 'Voice ID-টা ঠিক মনে হচ্ছে না, আবার কপি করে বসান।';
+    else box.textContent = 'ElevenLabs তৈরি ✓ নিচে ভয়েস পরীক্ষা করুন চাপুন।';
+  } else if (prov === 'gemini' || prov === 'openai') {
+    box.textContent = k ? 'ভয়েস key সংরক্ষিত ✓ ভয়েস পরীক্ষা করুন চাপুন।' : 'এই ভয়েসের API key বসান, নিজে নিজে সংরক্ষিত হবে।';
+  } else voiceInfo();
+};
 $('vcP').value = store.get('vprov', 'auto'); $('vcK').value = store.get('vkey', '') || '';
-$('vcP').onchange = e => { store.set('vprov', e.target.value); ttsOK = true; };
-$('vcK').onchange = e => { store.set('vkey', e.target.value.trim()); ttsOK = true; };
+$('vcE').value = store.get('vvoiceid', '') || '';
+$('vcP').onchange = e => { store.set('vprov', e.target.value); ttsOK = true; vcStatus(); };
+$('vcK').addEventListener('input', e => { const v = cleanKey(e.target.value); store.set('vkey', v); ttsOK = true; vcStatus(); });
+$('vcE').addEventListener('input', e => { const v = cleanKey(e.target.value); store.set('vvoiceid', v); ttsOK = true; vcStatus(); });
+$('vcClear').onclick = () => { if (!confirm('ভয়েস key ও Voice ID মুছে ফেলবেন?')) return; $('vcK').value = ''; $('vcE').value = ''; store.set('vkey', ''); store.set('vvoiceid', ''); ttsOK = true; vcStatus(); };
+vcStatus();
 fillVoiceUI();
 
 /* ---------- গান: কায়রা আপনার সাথে গায় / নিজে সুরে গায় ---------- */
@@ -3471,7 +3517,7 @@ function get(k,cb){if(!db)return cb();try{var q=db.transaction('v').objectStore(
 function letterFace(n){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,160,160);g.addColorStop(0,'#ff9ec4');g.addColorStop(1,'#ffc79a');x.fillStyle=g;x.fillRect(0,0,160,160);x.fillStyle='#3a1446';x.font='700 84px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText((n||'?').trim().charAt(0).toUpperCase(),80,88);return c.toDataURL('image/png')}
 function ident(face){var h=document.querySelector('header h1'),img=h&&h.querySelector('img'),a=avs.filter(function(x){return x.id===cur})[0]||avs[0];
  window.kName=cur==='d'?'Kaira':a.name;window.kGender=a.g||'f';var gb=document.getElementById('avG');if(gb)gb.textContent=window.kGender==='m'?'♂':'♀';if(h&&h.lastChild&&h.lastChild.nodeType===3)h.lastChild.textContent=cur==='d'?'KAIRA':a.name.toUpperCase();
- if(img)img.src=face||'icon-192.png';document.documentElement.style.setProperty('--kp',face?'url('+face+')':'url(icon-192.png)');
+ if(img)img.src=face||'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23141a52%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23ff9ec4%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EK%3C/text%3E%3C/svg%3E';document.documentElement.style.setProperty('--kp',face?'url('+face+')':'linear-gradient(135deg,#ff9ec4,#6ee7ff)');
  var g=document.getElementById('greet');if(g&&cur!=='d'&&g.textContent.indexOf('কাইরা')>-1)g.textContent=g.textContent.replace('কাইরা',a.name);}
 function poster(){if(!kr)return;if(cur==='d'){kr.style.backgroundImage='';ident(null);return}
  try{var w=ki.videoWidth||540,h=ki.videoHeight||960,c=document.createElement('canvas');c.width=360;c.height=640;c.getContext('2d').drawImage(ki,0,0,360,640);kr.style.backgroundImage='url('+c.toDataURL('image/jpeg',.8)+')';
