@@ -4140,4 +4140,137 @@ make(noti,'🔔','নোটিফিকেশন','rgba(245,158,11,.42)','kaira_
 if(noti){var obs=new MutationObserver(function(){if(noti.textContent.includes('নোটিফিকেশন'))noti.textContent='🔔'});obs.observe(noti,{childList:true,characterData:true,subtree:true})}
 })();
 </script>
+<script>
+/* smaller water-glass icons, close buttons, voice/text order & message commands, caption overlay, delivered->business */
+(function(){
+var css=document.createElement('style');
+css.textContent='.kGlass{width:44px!important;height:44px!important;font-size:20px!important;background:rgba(255,255,255,.16)!important;backdrop-filter:blur(16px) saturate(150%)!important;-webkit-backdrop-filter:blur(16px) saturate(150%)!important;border:1px solid rgba(255,255,255,.65)!important}'
++'#kCaption{position:fixed;left:14px;right:14px;bottom:120px;z-index:10001;max-width:520px;margin:auto;background:rgba(20,10,40,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.65;text-align:center;display:none;box-shadow:0 14px 40px rgba(0,0,0,.45)}'
++'.kClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font-size:16px;cursor:pointer;z-index:2}';
+document.head.appendChild(css);
+/* caption overlay: full reply text, auto remove 4s */
+var cap=document.createElement('div');cap.id='kCaption';document.body.appendChild(cap);var capTimer=null;
+function showCap(t){if(!t)return;cap.textContent=t;cap.style.display='block';clearTimeout(capTimer);capTimer=setTimeout(function(){cap.style.display='none'},4000)}
+var origSay=window.KairaSay;
+window.KairaSay=function(t){showCap(t);if(origSay)origSay(t)};
+/* close X on shop + message panels */
+['shopBox'].forEach(function(id){var b=document.getElementById(id);if(b&&!b.querySelector('.kClose')){var x=document.createElement('button');x.className='kClose';x.textContent='✕';x.onclick=function(){b.style.display='none'};b.appendChild(x)}});
+document.querySelectorAll('div').forEach(function(d){if(d.textContent&&d.textContent.includes('Facebook Page ও WhatsApp মেসেজ')&&d.style&&d.style.position==='fixed'&&!d.querySelector('.kClose')){var x=document.createElement('button');x.className='kClose';x.textContent='✕';x.onclick=function(){d.style.display='none'};d.appendChild(x)}});
+/* order / message commands from text box */
+var SB='https://yiewhwcobngvscavalrv.supabase.co',KEY='sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH';
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function panel(html){var d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 10px 110px 10px;z-index:10000;max-width:480px;margin:auto;background:rgba(27,16,48,.92);backdrop-filter:blur(16px);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:18px;padding:16px;max-height:66vh;overflow:auto;font-size:15px;line-height:1.65';
+d.innerHTML=html;var x=document.createElement('button');x.className='kClose';x.textContent='✕';x.onclick=function(){d.remove()};d.appendChild(x);document.body.appendChild(d);return d}
+async function ordersCmd(riyadh){
+ try{var r=await fetch(SB+'/rest/v1/orders?select=*&order=created_at.desc&limit=200',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});
+ var list=await r.json();if(!Array.isArray(list))throw new Error('login');
+ var t=today();list=list.filter(function(o){return (o.ddate||String(o.created_at||'').slice(0,10))===t&&o.status!=='cancelled'&&(riyadh===null||((o.zone==='riyadh')===riyadh))});
+ var total=list.reduce(function(s,o){return s+(o.total||0)},0);
+ var title=riyadh===null?'আজকের সব অর্ডার':riyadh?'আজ Riyadh City অর্ডার':'আজ Riyadh-এর বাইরের অর্ডার';
+ var html='<b>'+title+': '+list.length+'টি · মোট ৳'+total+'</b>';
+ list.forEach(function(o){html+='<div style="border:1px solid #555;border-radius:14px;padding:10px;margin:10px 0"><b>'+(o.rname||o.name||'')+'</b> · '+(o.city||'')+'<br>📱 '+(o.rphone||o.phone||'')+'<br>💰 মোট ৳'+(o.total||0)+' · বাকি ৳'+(o.due||0);
+ (o.items||[]).forEach(function(it){html+='<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+(it.img?'<img src="'+it.img+'" style="width:52px;height:52px;object-fit:cover;border-radius:10px">':'🎁')+'<span>'+(it.name||'')+' ×'+(it.qty||1)+'<br>৳'+(it.price||0)+'</span></div>'});
+ html+='</div>'});
+ if(!list.length)html+='<p>আজ কোনো অর্ডার নেই।</p>';
+ panel(html);window.KairaSay(title+' '+list.length+'টি, মোট '+total+' টাকা।');
+ }catch(e){window.KairaSay('Boss, order list ante parlam na. Shop-e login ache kina dekhen.')}
+}
+async function fbCmd(){
+ var pid=localStorage.getItem('kairaFbPage'),tok=localStorage.getItem('kairaFbToken');
+ if(!pid||!tok){window.KairaSay('Boss, Facebook Page ID ar Token bosano nai. Message button-e bosan.');return}
+ try{var r=await fetch('https://graph.facebook.com/v21.0/'+encodeURIComponent(pid)+'/conversations?fields=participants,updated_time,snippet&limit=50&access_token='+encodeURIComponent(tok));
+ var j=await r.json();if(!r.ok)throw new Error('token');
+ var t=today(),list=(j.data||[]).filter(function(c){return String(c.updated_time||'').slice(0,10)===t});
+ var html='<b>📩 আজ Facebook Page-এ '+list.length+' জন customer message koreche</b>';
+ list.forEach(function(c){var names=(c.participants&&c.participants.data||[]).filter(function(p){return p.id!==pid}).map(function(p){return p.name}).join(', ');
+ html+='<div style="border:1px solid #555;border-radius:14px;padding:10px;margin:10px 0"><b>'+names+'</b><br>'+(c.snippet||'')+'</div>'});
+ panel(html);window.KairaSay('Boss, ajke Facebook page-e '+list.length+' jon customer message koreche.');
+ }catch(e){window.KairaSay('Boss, Facebook message ante parlam na. Token thik ache kina dekhen.')}
+}
+function handle(q){
+ var t=q.toLowerCase();
+ if(/order|অর্ডার/.test(t)&&/riyadh|রিয়াদ/.test(t)&&!/বাইরে|out/.test(t)){ordersCmd(true);return true}
+ if(/order|অর্ডার/.test(t)&&(/বাইরে|out/.test(t))){ordersCmd(false);return true}
+ if(/order|অর্ডার/.test(t)&&/আজ|today|list|লিস্ট|কয়টা|কোয়টা/.test(t)){ordersCmd(null);return true}
+ if(/facebook|page|পেজ/.test(t)&&/message|মেসেজ|কয়জন|কোয়জন/.test(t)){fbCmd();return true}
+ if(/whatsapp|হোয়াটস/.test(t)&&/message|মেসেজ|কয়জন/.test(t)){window.KairaSay('Boss, WhatsApp list dekhte message button chap din. Webhook bosano thakle naam number dekhabe.');return true}
+ return false;
+}
+var tx=document.getElementById('tx'),go=document.getElementById('go');
+if(go)go.addEventListener('click',function(e){if(tx&&handle(tx.value)){e.stopImmediatePropagation();e.preventDefault();tx.value=''}},true);
+if(tx)tx.addEventListener('keydown',function(e){if(e.key==='Enter'&&handle(tx.value)){e.stopImmediatePropagation();e.preventDefault();tx.value=''}},true);
+/* delivered orders -> business sales auto add */
+async function syncDelivered(){
+ try{var r=await fetch(SB+'/rest/v1/orders?select=id,rname,name,city,total,status,ddate&status=eq.delivered&order=created_at.desc&limit=100',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});
+ var list=await r.json();if(!Array.isArray(list))return;
+ var done=JSON.parse(localStorage.getItem('kairaDeliveredSynced')||'[]'),added=0;
+ list.forEach(function(o){if(done.includes(String(o.id)))return;done.push(String(o.id));
+  try{db.sales.unshift({id:'shop-'+o.id,amt:o.total||0,note:'🚚 ডেলিভারি: '+(o.rname||o.name||'customer')+(o.city?' ('+o.city+')':''),date:Date.now()});added++}catch(e){}});
+ localStorage.setItem('kairaDeliveredSynced',JSON.stringify(done.slice(-300)));
+ if(added){try{save()}catch(e){}window.KairaSay('Boss, '+added+'ti delivered order business-e add korechi.')}
+ }catch(e){}
+}
+setTimeout(syncDelivered,4000);setInterval(syncDelivered,120000);
+window.KairaCmd={orders:ordersCmd,fb:fbCmd,handle:handle};
+})();
+</script>
+<script>
+(function(){
+var done=false,interacted=false,greetedAt=0;
+document.addEventListener('pointerdown',function(){interacted=true},true);
+document.addEventListener('keydown',function(){interacted=true},true);
+function text(){var h=new Date().getHours(),s=h<5?'শুভ রাত্রি':h<12?'শুভ সকাল':h<18?'শুভ বিকেল':h<22?'শুভ সন্ধ্যা':'শুভ রাত্রি';return 'আসসালামু আলাইকুম, Boss। '+s+'। আমি কাইরা, প্রশ্ন করুন, আমি উত্তর দিচ্ছি।'}
+function speaking(){try{var st=document.getElementById('stage');if(st&&st.classList.contains('speak'))return true;if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))return true}catch(e){}return false}
+function greet(){if(done)return;var lg=document.getElementById('login');if(document.hidden||(lg&&lg.classList.contains('on'))){setTimeout(greet,600);return}done=true;greetedAt=Date.now();var wasInteracted=interacted;try{if(window.KairaSay)window.KairaSay(text())}catch(e){}
+if(!wasInteracted){var replay=function(e){document.removeEventListener('pointerdown',replay,true);if(Date.now()-greetedAt>30000)return;if(e.target&&e.target.closest&&e.target.closest('button,input,textarea,select,a,label'))return;if(speaking()){setTimeout(function(){if(!speaking()){try{if(window.KairaSay)window.KairaSay(text())}catch(err){}}},4000);return}try{if(window.KairaSay)window.KairaSay(text())}catch(err){}};document.addEventListener('pointerdown',replay,true);setTimeout(function(){document.removeEventListener('pointerdown',replay,true)},31000)}}
+setTimeout(greet,1200);
+})();
+</script>
+<script>
+/* product price edit + description from photo */
+(function(){
+var main=document.getElementById('shopMain');if(!main)return;
+var sec=document.createElement('div');
+sec.innerHTML='<h3>💰 প্রোডাক্টের দাম বদলান</h3><button id="shPriceList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">📋 সব প্রোডাক্ট ও দাম দেখাও</button><div id="shPrices" style="margin-top:10px"></div>';
+main.appendChild(sec);
+var SB='https://yiewhwcobngvscavalrv.supabase.co',KEY='sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH';
+document.getElementById('shPriceList').onclick=async function(){
+ var out=document.getElementById('shPrices');out.innerHTML='আনা হচ্ছে…';
+ try{var r=await fetch(SB+'/rest/v1/products?select=id,name_bn,name_en,price,image_url&order=created_at.desc&limit=100',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});
+ var list=await r.json();if(!Array.isArray(list))throw new Error('login');
+ out.innerHTML='';
+ list.forEach(function(p){
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;border:1px solid #555;border-radius:14px;padding:8px;margin:8px 0';
+  row.innerHTML=(p.image_url?'<img src="'+p.image_url+'" style="width:48px;height:48px;object-fit:cover;border-radius:10px">':'🎁')
+   +'<span style="flex:1">'+(p.name_bn||p.name_en||'')+'</span>';
+  var inp=document.createElement('input');inp.inputMode='numeric';inp.value=p.price;inp.style.cssText='width:86px;padding:9px;border-radius:10px';
+  var btn=document.createElement('button');btn.textContent='সেভ';btn.style.cssText='padding:9px 12px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:700';
+  btn.onclick=async function(){var v=parseInt(inp.value);if(!v)return;btn.textContent='…';
+   try{var c=window.supabase&&window.supabase.createClient(SB,KEY);
+    var res=c?await c.from('products').update({price:v}).eq('id',p.id):{error:new Error('login')};
+    if(res.error)throw res.error;btn.textContent='✓ সেভ';
+    try{if(window.KairaSay)window.KairaSay((p.name_bn||'প্রোডাক্ট')+'-এর দাম এখন '+v+' টাকা।')}catch(e){}
+   }catch(e){btn.textContent='হয়নি';alert('দাম বদল হয়নি: '+e.message+' — শপে লগইন আছে কিনা দেখুন')}};
+  row.append(inp,btn);out.appendChild(row)});
+ if(!list.length)out.innerHTML='কোনো প্রোডাক্ট নেই।';
+ }catch(e){out.innerHTML='আনা যায়নি: '+e.message}
+};
+/* description from photo using Gemini vision when key available */
+var descBtn=document.getElementById('shDescBtn');
+if(descBtn){var old=descBtn.onclick;
+descBtn.onclick=async function(){
+ var f=document.getElementById('shPhoto').files[0],n=document.getElementById('shName').value.trim();
+ var key='';try{key=window.KKeys&&window.KKeys.gemini()}catch(e){}
+ if(f&&key){var msg=document.getElementById('shMsg');msg.textContent='ছবি দেখে কাইরা বিবরণ লিখছে…';
+  try{var buf=new Uint8Array(await f.arrayBuffer()),bin='';for(var i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
+  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+   body:JSON.stringify({contents:[{parts:[{text:'এই ছবির প্রোডাক্ট দেখে ROYAL GIFT BOX SA গিফট শপের জন্য সুন্দর বাংলা বিবরণ লিখুন ২-৩ লাইনে। প্রোডাক্টের নাম: '+(n||'ছবিতে যা আছে')+'। শুধু বিবরণ দিন, দাম নয়, মিথ্যা কথা নয়।'},{inlineData:{mimeType:f.type||'image/jpeg',data:btoa(bin)}}]}]})});
+  var j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+  var txt=((j.candidates||[])[0]||{}).content?.parts?.map(function(p){return p.text||''}).join('').trim();
+  if(txt){document.getElementById('shDesc').value=txt;msg.textContent='ছবি অনুযায়ী বিবরণ তৈরি ✓';return}
+  }catch(e){msg.textContent='ছবি থেকে বিবরণ হয়নি, নাম দিয়ে লিখছি…'}}
+ if(old)old();
+}}
+})();
+</script>
 </body></html>
