@@ -2073,7 +2073,7 @@ async function gpuClip(wav) {
 let ttsOK = true, ttsBusy = false, ttsQ = [], curRes = null, lastTtsErr = '', lastTtsInfo = '', lastUrl = '', lastTtsStatus = 0;
 aud.volume = 1; aud.muted = false;
 const cloudOn = () => ttsOK && (!!sess || (store.get('vprov','auto') === 'elevenlabs' && !!String(store.get('vkey','')||'').trim() && !!String(store.get('vvoiceid','cgSgspJ2msm6clMCkdW9')||'').trim()));
-const scrub = e => String(e || '').replace(/(sk[-_]|AIza|xi-api-key|Bearer\s+)[A-Za-z0-9._\-]{8,}/gi, '$1•••');
+const scrub = e => String(e || '').replace(/(sk[-_]|AIza|AQ\.|xi-api-key|Bearer\s+)[A-Za-z0-9._\-]{8,}/gi, '$1•••');
 const shortErr = e => { e = scrub(e); console.warn('TTS error:', e);
   if (/quota|429|exceed|billing|rate/i.test(e)) return 'ক্লাউড ভয়েসের কোটা শেষ';
   return e.length > 50 ? e.slice(0, 50) + '…' : e; };
@@ -2483,8 +2483,8 @@ async function aiImg(f, raw, key) {
     if (/^(AQ\.|AIza)/.test(key)) {
       const png = await new Promise(ok => c.toBlob(ok, 'image/png'));
       const buf = new Uint8Array(await png.arrayBuffer()); let bin = ''; for (let i = 0; i < buf.length; i += 8192) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
-      const gr = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts: [{ text: fd.get('prompt') }, { inlineData: { mimeType: 'image/png', data: btoa(bin) } }] }] }) });
-      const gj = await gr.json(); if (!gr.ok) throw new Error((gj.error && gj.error.message) || gr.status);
+      const gr = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts: [{ text: fd.get('prompt') }, { inlineData: { mimeType: 'image/png', data: btoa(bin) } }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }) });
+      const gj = await gr.json(); if (!gr.ok) throw new Error(gr.status === 429 ? 'Gemini free key-te AI ছবি এডিটের কোটা নেই (এটা billing ছাড়া চলে না)। নিচের বোতামে ফ্রি অটো এডিট করুন।' : ((gj.error && gj.error.message) || gr.status));
       const part = (((gj.candidates || [])[0] || {}).content || {}).parts || [];
       const ip = part.find(x => x.inlineData && x.inlineData.data); if (!ip) throw new Error('AI ছবি ফেরত দেয়নি, আবার চেষ্টা করুন');
       b64 = ip.inlineData.data;
@@ -2498,7 +2498,12 @@ async function aiImg(f, raw, key) {
     img.src = u; a.href = u; a.download = lastImg.name; a.className = 'act'; a.textContent = '⬇ সেভ';
     box.textContent = 'হয়ে গেছে ✓'; box.append(img, a); img.onload = () => { log.scrollTop = log.scrollHeight; };
     try { speak('আপনার ছবি এডিট হয়ে গেছে।'); } catch (e) {}
-  } catch (e) { box.textContent = 'এডিট হয়নি: ' + e.message; lastImg = f; }
+  } catch (e) { box.textContent = 'এডিট হয়নি: ' + e.message; lastImg = f;
+    const fb = document.createElement('button'); fb.className = 'act'; fb.textContent = '✨ ফ্রি অটো এডিট করুন (key লাগবে না)';
+    fb.onclick = () => { const tb = document.querySelector('.tabs button[data-p="studio"]'); if (tb) tb.click();
+      try { const inp = document.getElementById('pF'), dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; inp.dispatchEvent(new Event('change')); } catch (err) {}
+      setTimeout(() => { const pa = document.getElementById('pAuto'); if (pa) pa.click(); }, 900); };
+    box.append(document.createElement('br'), fb); }
   busyMedia = false;
 }
 async function mediaRun(raw) {
@@ -3720,8 +3725,8 @@ async function edit(){
   var blob=await new Promise(function(r){cv.toBlob(r,'image/png')}),key=k.value.trim()||(window.KKeys&&window.KKeys.gemini())||'',b64;
   if(/^(AQ\.|AIza)/.test(key)){
    var buf=new Uint8Array(await blob.arrayBuffer()),bin='';for(var i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
-   var gr=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:$('stCmd').value.trim()},{inlineData:{mimeType:'image/png',data:btoa(bin)}}]}]})});
-   var gj=await gr.json();if(!gr.ok)throw new Error(gj.error&&gj.error.message||gr.status);
+   var gr=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:$('stCmd').value.trim()},{inlineData:{mimeType:'image/png',data:btoa(bin)}}]}],generationConfig:{responseModalities:['TEXT','IMAGE']}})});
+   var gj=await gr.json();if(!gr.ok)throw new Error(gr.status===429?'Gemini free key-te AI ছবি এডিটের কোটা নেই (billing ছাড়া চলে না)। উপরের ✨ অটো এডিট ফ্রিতে চলবে।':(gj.error&&gj.error.message||gr.status));
    var parts=(((gj.candidates||[])[0]||{}).content||{}).parts||[],ip=parts.find(function(x){return x.inlineData&&x.inlineData.data});
    if(!ip)throw new Error('AI ছবি ফেরত দেয়নি, আবার চেষ্টা করুন');b64=ip.inlineData.data;
   }else{
@@ -3913,7 +3918,7 @@ fill();openDB(apply);
 (function(){
 var of=window.fetch.bind(window),bad=window.kBad=window.kBad||{};
 function J(k){try{return JSON.parse(localStorage.getItem('kaira_'+k)||'null')}catch(e){return null}}
-window.KKeys={gemini:function(){var c=J('ai');if(c&&c.p==='gemini'&&c.key)return c.key;var a=(J('aiAlt')||[]).filter(function(x){return x&&x.p==='gemini'&&x.key})[0];if(a)return a.key;var v=String(localStorage.getItem('kaira_vkey')||'').replace(/"/g,'').trim();return /^AIza/.test(v)?v:''}};
+window.KKeys={gemini:function(){var c=J('ai');if(c&&c.p==='gemini'&&c.key)return c.key;var a=(J('aiAlt')||[]).filter(function(x){return x&&x.p==='gemini'&&x.key})[0];if(a)return a.key;var v=String(localStorage.getItem('kaira_vkey')||'').replace(/"/g,'').trim();return /^(AIza|AQ\.)/.test(v)?v:''}};
 async function gImg(key,fd){
  var parts=[{text:String(fd.get('prompt')||'Edit this image')+'. Keep the same person or product identity and details unless asked otherwise. Return the edited image.'}],imgs=fd.getAll('image[]').slice(0,4);
  for(var n=0;n<imgs.length;n++){var u8=new Uint8Array(await imgs[n].arrayBuffer()),s='';for(var i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));parts.push({inlineData:{mimeType:imgs[n].type||'image/png',data:btoa(s)}})}
@@ -3928,14 +3933,211 @@ window.fetch=async function(u,o){
  var url=typeof u==='string'?u:(u&&u.url)||'';
  if(!/api\.openai\.com\/v1\/images\/edits/.test(url))return of(u,o);
  var h=(o&&o.headers)||{},key=String(h.Authorization||h.authorization||'').replace(/^Bearer\s*/,'').trim(),err='';
- var skip=!key||key==='gemini'||/^AIza/.test(key)||(bad.openai&&Date.now()-bad.openai<1800000);
+ var skip=!key||key==='gemini'||/^(AIza|AQ\.)/.test(key)||(bad.openai&&Date.now()-bad.openai<1800000);
  if(!skip){try{var r=await of(u,o);if(r.ok)return r;var j=await r.clone().json().catch(function(){return{}});err=(j.error&&j.error.message)||('OpenAI '+r.status);
    if(/quota|credit|billing|insufficient/i.test(err)||r.status===429||r.status===402)bad.openai=Date.now();else return r}catch(e){err=String(e.message||e)}}
  else if(bad.openai&&key&&key!=='gemini')err='OpenAI-র ক্রেডিট শেষ';
- var g=/^AIza/.test(key)?key:window.KKeys.gemini(),fd=o&&o.body;
+ var g=/^(AIza|AQ\.)/.test(key)?key:window.KKeys.gemini(),fd=o&&o.body;
  if(g&&fd&&typeof fd.getAll==='function'){try{var b=await gImg(g,fd);return new Response(JSON.stringify({data:[{b64_json:b}]}),{status:200,headers:{'Content-Type':'application/json'}})}catch(e){err+=' | Gemini: '+(e.message||e)}}
  var msg='ছবি এডিট করা গেল না।'+(g?' Gemini key, কোটা আর ইন্টারনেট দেখুন।':' বিনামূল্যে চালাতে "আরও" ট্যাবে Gemini key দিন (aistudio.google.com/apikey)।');
  return new Response(JSON.stringify({error:{message:msg}}),{status:402,headers:{'Content-Type':'application/json'}})};
+})();
+</script>
+<script>
+(function(){
+var SB_URL='https://yiewhwcobngvscavalrv.supabase.co',SB_KEY='sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH',sb=null;
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e[k]=a[k];if(h)e.innerHTML=h;return e}
+var btn=el('button',{id:'shopBtn',textContent:'🛍️ শপ'},'');
+btn.style.cssText='position:fixed;left:14px;bottom:96px;z-index:9999;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:0;border-radius:999px;padding:11px 15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)';
+var box=el('div',{id:'shopBox'},'');
+box.style.cssText='position:fixed;inset:auto 10px 150px 10px;z-index:9999;max-width:460px;margin:auto;background:#1b1030;color:#fff;border:1px solid #ec4899;border-radius:18px;padding:16px;display:none;max-height:72vh;overflow:auto;box-shadow:0 12px 36px rgba(0,0,0,.5);font-size:15px;line-height:1.6';
+box.innerHTML='<b style="font-size:18px">🛍️ ROYAL GIFT BOX SA — কাইরা শপ</b>'
++'<div id="shopLogin"><p>দোকানের অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। একবার লগইন করলে মনে থাকবে।</p>'
++'<input id="shEmail" type="email" placeholder="ইমেইল" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
++'<input id="shPass" type="password" placeholder="পাসওয়ার্ড" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
++'<button id="shLoginBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:#ec4899;color:#fff;font-weight:700">লগইন</button></div>'
++'<div id="shopMain" style="display:none">'
++'<h3>🎁 নতুন প্রোডাক্ট যোগ</h3>'
++'<input id="shName" placeholder="প্রোডাক্টের নাম" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
++'<input id="shPrice" inputmode="numeric" placeholder="দাম (৳)" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
++'<select id="shCat" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0"><option value="combo">🎁 সারপ্রাইজ গিফট কম্বো</option><option value="anniv">💑 অ্যানিভার্সারি গিফট</option><option value="bday">🎂 বার্থডে গিফট</option><option value="choco">🍫 চকলেট বুকে</option><option value="flower">💐 ফুলের বুকে</option><option value="shirt">👔 শার্ট</option><option value="panjabi">👘 পাঞ্জাবি</option><option value="polo">👕 পোলো টি-শার্ট</option><option value="watch">⌚ ওয়াচ</option><option value="wallet">👛 ওয়ালেট</option><option value="perfume">🧴 পারফিউম</option><option value="sunglass">🕶️ সানগ্লাস</option><option value="hoodie">🧥 হুডি</option><option value="jacket">🧥 জ্যাকেট</option><option value="blazer">🤵 ব্লেজার</option></select>'
++'<input id="shPhoto" type="file" accept="image/*" style="width:100%;margin:8px 0">'
++'<textarea id="shDesc" rows="3" placeholder="বিবরণ — কাইরা লিখে দিবে, চাইলে নিজে বদলাতে পারবেন" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0"></textarea>'
++'<button id="shDescBtn" style="width:49%;padding:12px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-weight:700">✨ কাইরা বিবরণ লিখুক</button> '
++'<button id="shAddBtn" style="width:49%;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:700">✅ শপে যোগ করুন</button>'
++'<h3>🚚 আজকের ডেলিভারি অর্ডার</h3>'
++'<button id="shRiyadh" style="width:49%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">🏙️ আজ Riyadh</button> '
++'<button id="shOut" style="width:49%;padding:12px;border:0;border-radius:12px;background:#ea580c;color:#fff;font-weight:700">🚚 Riyadh-এর বাইরে</button>'
++'<div id="shOrders" style="margin-top:12px"></div>'
++'<button id="shLogout" style="margin-top:14px;padding:9px 14px;border:0;border-radius:12px;background:#444;color:#fff">লগআউট</button></div>'
++'<p id="shMsg"></p>';
+document.body.append(btn,box);
+var $=function(i){return document.getElementById(i)},msg=function(t){$('shMsg').textContent=t};
+function loadSb(){return new Promise(function(ok,no){if(window.supabase)return ok();var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
+async function client(){await loadSb();if(!sb)sb=window.supabase.createClient(SB_URL,SB_KEY);return sb}
+async function refresh(){try{var c=await client(),r=await c.auth.getSession();var on=!!(r.data&&r.data.session);$('shopLogin').style.display=on?'none':'block';$('shopMain').style.display=on?'block':'none';if(on)msg('লগইন আছে ✓')}catch(e){msg('সংযোগ হয়নি: '+e.message)}}
+btn.onclick=function(){box.style.display=box.style.display==='block'?'none':'block';if(box.style.display==='block')refresh()};
+$('shLoginBtn').onclick=async function(){msg('লগইন হচ্ছে…');try{var c=await client(),r=await c.auth.signInWithPassword({email:$('shEmail').value.trim(),password:$('shPass').value});if(r.error)throw r.error;msg('লগইন হয়েছে ✓');refresh()}catch(e){msg('লগইন হয়নি: '+e.message)}};
+$('shLogout').onclick=async function(){var c=await client();await c.auth.signOut();refresh()};
+$('shDescBtn').onclick=async function(){var n=$('shName').value.trim(),p=$('shPrice').value.trim();if(!n)return msg('আগে প্রোডাক্টের নাম লিখুন');msg('কাইরা বিবরণ লিখছে…');
+try{if(window.KairaAI&&window.KairaAI.has()){var out=await window.KairaAI.ask('ROYAL GIFT BOX SA গিফট শপের জন্য এই প্রোডাক্টের সুন্দর বাংলা বিবরণ লিখুন, ২-৩ লাইনে, প্রিয়জনের জন্য উপহার হিসেবে আকর্ষণীয় করে। শুধু বিবরণ দিন, দাম বা মিথ্যা প্রতিশ্রুতি নয়। প্রোডাক্ট: '+n+(p?', দাম ৳'+p:''));$('shDesc').value=String(out||'').split('@@ACTIONS@@')[0].trim()}
+if(!$('shDesc').value)$('shDesc').value='🎁 '+n+' — প্রিয়জনের মুখে হাসি ফোটাতে সুন্দর একটি উপহার। সৌদি আরবে যত্নে ডেলিভারি দেওয়া হয়। অর্ডার করতে কার্টে যোগ করুন বা WhatsApp করুন।';
+msg('বিবরণ তৈরি ✓ চাইলে বদলে নিন')}catch(e){msg('বিবরণ হয়নি, নিজে লিখুন')}};
+function shrink(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(function(b){ok(b)},'image/jpeg',.85)};i.onerror=no;i.src=URL.createObjectURL(f)})}
+$('shAddBtn').onclick=async function(){var n=$('shName').value.trim(),p=parseInt($('shPrice').value),f=$('shPhoto').files[0];
+if(!n||!p)return msg('নাম ও দাম দিন');if(!f)return msg('প্রোডাক্টের ছবি বাছাই করুন');
+if(!$('shDesc').value.trim())await $('shDescBtn').onclick();
+msg('শপে যোগ হচ্ছে…');
+try{var c=await client(),blob=await shrink(f),path='p'+Date.now()+'.jpg';
+var up=await c.storage.from('products').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+var url=c.storage.from('products').getPublicUrl(path).data.publicUrl;
+var row={name_bn:n,name_en:n,price:p,icon:'🎁',cat:$('shCat').value,image_url:url,description:$('shDesc').value.trim()||null};
+var r=await c.from('products').insert(row);if(r.error)throw r.error;
+msg('✅ প্রোডাক্ট শপে যোগ হয়েছে: '+n+' — ৳'+p);$('shName').value='';$('shPrice').value='';$('shDesc').value='';$('shPhoto').value='';
+try{if(window.KairaSay)window.KairaSay('প্রোডাক্ট শপে যোগ হয়ে গেছে।')}catch(e){}
+}catch(e){msg('যোগ হয়নি: '+e.message)}};
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+async function orders(riyadh){msg('অর্ডার আনা হচ্ছে…');$('shOrders').innerHTML='';
+try{var c=await client(),r=await c.from('orders').select('*').order('created_at',{ascending:false}).limit(200);if(r.error)throw r.error;
+var t=today(),list=(r.data||[]).filter(function(o){var d=(o.ddate||String(o.created_at||'').slice(0,10));return d===t&&o.status!=='cancelled'&&((o.zone==='riyadh')===riyadh)});
+var title=riyadh?'🏙️ আজ Riyadh City':'🚚 আজ Riyadh-এর বাইরে';
+var total=list.reduce(function(s,o){return s+(o.total||0)},0);
+var html='<b>'+title+': '+list.length+'টি অর্ডার · মোট ৳'+total+'</b>';
+list.forEach(function(o){html+='<div style="border:1px solid #555;border-radius:14px;padding:10px;margin:10px 0"><b>'+(o.rname||o.name||'')+'</b> · '+(o.city||'')+'<br>📱 '+(o.rphone||o.phone||'')+'<br>📍 '+(o.address||'')+'<br>💰 মোট ৳'+(o.total||0)+' · অগ্রিম ৳'+(o.advance||0)+' · বাকি ৳'+(o.due||0)+' · '+(o.status||'');
+(o.items||[]).forEach(function(it){html+='<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+(it.img?'<img src="'+it.img+'" style="width:56px;height:56px;object-fit:cover;border-radius:10px">':'🎁')+'<span>'+(it.name||'')+' ×'+(it.qty||1)+'<br>৳'+(it.price||0)+'</span></div>'});
+html+='</div>'});
+if(!list.length)html+='<p>আজ এই এলাকায় কোনো ডেলিভারি অর্ডার নেই।</p>';
+$('shOrders').innerHTML=html;msg('');
+try{if(window.KairaSay)window.KairaSay((riyadh?'আজ রিয়াদে ':'আজ রিয়াদের বাইরে ')+list.length+'টি অর্ডার আছে।')}catch(e){}
+}catch(e){msg('অর্ডার আনা যায়নি: '+e.message+' — লগইন ঠিক আছে কিনা দেখুন')}}
+$('shRiyadh').onclick=function(){orders(true)};
+$('shOut').onclick=function(){orders(false)};
+window.KairaShop={orders:orders,open:function(){box.style.display='block';refresh()}};
+})();
+</script>
+<script>
+(function(){
+var btn=document.createElement('button');btn.textContent='📩 মেসেজ';
+btn.style.cssText='position:fixed;left:14px;bottom:48px;z-index:9999;background:linear-gradient(135deg,#2563eb,#16a34a);color:#fff;border:0;border-radius:999px;padding:11px 15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)';
+var box=document.createElement('div');
+box.style.cssText='position:fixed;inset:auto 10px 104px 10px;z-index:9999;max-width:460px;margin:auto;background:#1b1030;color:#fff;border:1px solid #2563eb;border-radius:18px;padding:16px;display:none;max-height:72vh;overflow:auto;box-shadow:0 12px 36px rgba(0,0,0,.5);font-size:15px;line-height:1.6';
+box.innerHTML='<b style="font-size:18px">📩 Facebook Page ও WhatsApp মেসেজ</b>'
++'<p>Facebook Page-এর মেসেজ দেখতে Page ID ও Page Access Token দিন। Token শুধু এই ফোনে থাকবে।</p>'
++'<input id="fbPageId" placeholder="Facebook Page ID" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
++'<input id="fbToken" type="password" placeholder="Page Access Token" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
++'<button id="fbList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">👥 কারা মেসেজ করেছে দেখাও</button>'
++'<div id="fbOut" style="margin-top:12px"></div>'
++'<h3 style="margin-top:16px">💬 WhatsApp মেসেজ</h3><p>Webhook server বসানোর পর WhatsApp-এ যারা মেসেজ করেছে তাদের নাম, নম্বর ও শেষ মেসেজ এখানে দেখাবে। আগে 🛍️ শপ-এ লগইন থাকতে হবে।</p>'
++'<button id="waList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:700">💬 WhatsApp-এ কারা মেসেজ করেছে দেখাও</button>'
++'<div id="waOut" style="margin-top:12px"></div>'
++'<p id="fbMsg"></p>';
+document.body.append(btn,box);
+var $=function(i){return document.getElementById(i)};
+try{$('fbPageId').value=localStorage.getItem('kairaFbPage')||'';$('fbToken').value=localStorage.getItem('kairaFbToken')||''}catch(e){}
+btn.onclick=function(){box.style.display=box.style.display==='block'?'none':'block'};
+$('fbList').onclick=async function(){
+var pid=$('fbPageId').value.trim(),tok=$('fbToken').value.trim();
+if(!pid||!tok){$('fbMsg').textContent='Page ID ও Token দিন';return}
+try{localStorage.setItem('kairaFbPage',pid);localStorage.setItem('kairaFbToken',tok)}catch(e){}
+$('fbMsg').textContent='মেসেজ আনা হচ্ছে…';$('fbOut').innerHTML='';
+try{
+var url='https://graph.facebook.com/v21.0/'+encodeURIComponent(pid)+'/conversations?fields=participants,updated_time,snippet&limit=50&access_token='+encodeURIComponent(tok);
+var r=await fetch(url),j=await r.json();
+if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+var list=j.data||[],html='<b>মোট '+list.length+'টি কথোপকথন</b>';
+list.forEach(function(c){var names=(c.participants&&c.participants.data||[]).filter(function(p){return p.id!==pid}).map(function(p){return p.name+' (ID: '+p.id+')'}).join(', ');
+html+='<div style="border:1px solid #555;border-radius:14px;padding:10px;margin:10px 0"><b>'+names+'</b><br><span style="opacity:.85">'+(c.snippet||'')+'</span><br><small>'+(c.updated_time||'')+'</small></div>'});
+if(!list.length)html+='<p>কোনো মেসেজ পাওয়া যায়নি।</p>';
+$('fbOut').innerHTML=html;$('fbMsg').textContent='';
+try{if(window.KairaSay)window.KairaSay('ফেসবুক পেজে '+list.length+'টি কথোপকথন আছে।')}catch(e){}
+}catch(e){$('fbMsg').textContent='আনা যায়নি: '+e.message+' — Token ঠিক আছে কিনা ও pages_messaging অনুমতি আছে কিনা দেখুন'}};
+var WA_SB_URL='https://yiewhwcobngvscavalrv.supabase.co',WA_SB_KEY='sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH';
+function escH(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+$('waList').onclick=async function(){
+$('fbMsg').textContent='WhatsApp মেসেজ আনা হচ্ছে…';$('waOut').innerHTML='';
+try{
+if(!window.supabase)await new Promise(function(ok,no){var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)});
+var c=window.supabase.createClient(WA_SB_URL,WA_SB_KEY);
+var ses=await c.auth.getSession();
+if(!(ses.data&&ses.data.session)){$('fbMsg').textContent='আগে 🛍️ শপ বাটনে লগইন করুন, তারপর আবার চাপ দিন।';return}
+var r=await c.from('wa_messages').select('*').order('created_at',{ascending:false}).limit(200);
+if(r.error)throw r.error;
+var seen={},list=[];
+(r.data||[]).forEach(function(x){var k=x.wa_id||x.name||'';if(k&&!seen[k]){seen[k]=1;list.push(x)}});
+var html='<b>মোট '+list.length+' জন WhatsApp-এ মেসেজ করেছে</b>';
+list.forEach(function(x){html+='<div style="border:1px solid #555;border-radius:14px;padding:10px;margin:10px 0"><b>'+escH(x.name||'নাম নেই')+'</b><br>📱 +'+escH(x.wa_id||'')+'<br><span style="opacity:.85">'+escH(x.message||'')+'</span><br><small>'+escH(x.created_at||'')+'</small></div>'});
+if(!list.length)html+='<p>এখনো কোনো WhatsApp মেসেজ জমা হয়নি। Webhook বসানোর পর নতুন মেসেজ এলে দেখাবে।</p>';
+$('waOut').innerHTML=html;$('fbMsg').textContent='';
+try{if(window.KairaSay)window.KairaSay('হোয়াটসঅ্যাপে '+list.length+' জন মেসেজ করেছে।')}catch(e){}
+}catch(e){$('fbMsg').textContent='WhatsApp মেসেজ আনা যায়নি: '+e.message+' — wa_messages table ও webhook বসানো হয়েছে কিনা দেখুন'}};
+})();
+</script>
+<script>
+(function(){
+var btn=document.createElement('button');btn.textContent='🔔 নোটিফিকেশন';
+btn.style.cssText='position:fixed;right:14px;bottom:48px;z-index:9999;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border:0;border-radius:999px;padding:11px 15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35)';
+document.body.appendChild(btn);
+var on=false,timer=null,seenFb=localStorage.getItem('kairaSeenFb')||'',seenOrder=localStorage.getItem('kairaSeenOrder')||'';
+function alertBoss(text){
+ try{if(window.KairaSay)window.KairaSay(text)}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification('🌸 কাইরা',{body:text})}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500])}catch(e){}
+ var d=document.createElement('div');d.textContent='🔔 '+text;
+ d.style.cssText='position:fixed;inset:70px 16px auto 16px;z-index:10000;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border-radius:20px;padding:20px;font-size:20px;font-weight:700;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.5)';
+ d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},20000);
+}
+async function checkFb(){
+ var pid=localStorage.getItem('kairaFbPage'),tok=localStorage.getItem('kairaFbToken');if(!pid||!tok)return;
+ try{var r=await fetch('https://graph.facebook.com/v21.0/'+encodeURIComponent(pid)+'/conversations?fields=participants,updated_time,snippet&limit=5&access_token='+encodeURIComponent(tok));
+ var j=await r.json();if(!r.ok||!j.data||!j.data.length)return;
+ var c=j.data[0];if(c.updated_time&&c.updated_time!==seenFb){var first=!seenFb;seenFb=c.updated_time;localStorage.setItem('kairaSeenFb',seenFb);
+ if(!first){var names=(c.participants&&c.participants.data||[]).filter(function(p){return p.id!==pid}).map(function(p){return p.name}).join(', ');
+ alertBoss('Boss, Facebook page-e new customer message koreche'+(names?', '+names:'')+'।');}}}catch(e){}
+}
+async function checkOrders(){
+ try{var r=await fetch('https://yiewhwcobngvscavalrv.supabase.co/rest/v1/orders?select=id,created_at,rname,city,total&order=created_at.desc&limit=1',{headers:{apikey:'sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH',Authorization:'Bearer sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH'}});
+ var j=await r.json();if(!Array.isArray(j)||!j.length)return;var o=j[0],id=String(o.id);
+ if(id!==seenOrder){var first=!seenOrder;seenOrder=id;localStorage.setItem('kairaSeenOrder',id);
+ if(!first)alertBoss('Boss, web app-e new customer order koreche'+(o.city?', '+o.city+' theke':'')+'।');}}catch(e){}
+}
+function tick(){checkFb();checkOrders()}
+btn.onclick=async function(){
+ on=!on;btn.textContent=on?'🔔 নোটিফিকেশন চালু':'🔔 নোটিফিকেশন';
+ if(on){try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
+ tick();timer=setInterval(tick,60000);
+ try{if(window.KairaSay)window.KairaSay('Boss, notification chalu korechi. New customer message ba order ele ami voice diye janabo.')}catch(e){}}
+ else if(timer)clearInterval(timer);
+};
+window.KairaNotify={alert:alertBoss,check:tick};
+})();
+</script>
+<script>
+/* round glass draggable buttons: shop, message, notification */
+(function(){
+var css=document.createElement('style');
+css.textContent='@keyframes kFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
++'.kGlass{width:58px!important;height:58px!important;border-radius:50%!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.65)!important;color:#fff!important;animation:kFloat 3.2s ease-in-out infinite;transition:left .18s ease,top .18s ease,transform .25s ease;touch-action:none}'
++'.kGlass:active{animation:none;transform:scale(1.12)}';
+document.head.appendChild(css);
+function make(el,icon,label,bg,key,delay){
+ if(!el)return;el.classList.add('kGlass');el.textContent=icon;el.title=label;el.setAttribute('aria-label',label);
+ el.style.background=bg;el.style.animationDelay=delay;
+ try{var pos=JSON.parse(localStorage.getItem(key)||'null');if(pos){el.style.left=pos.x+'px';el.style.top=pos.y+'px';el.style.right='auto';el.style.bottom='auto'}}catch(e){}
+ var sx,sy,ox,oy,moved=false;
+ el.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;var r=el.getBoundingClientRect();ox=r.left;oy=r.top;moved=false;try{el.setPointerCapture(e.pointerId)}catch(err){}});
+ el.addEventListener('pointermove',function(e){if(sx===undefined)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>8)moved=true;
+  if(moved){el.style.left=Math.max(4,Math.min(innerWidth-62,ox+dx))+'px';el.style.top=Math.max(4,Math.min(innerHeight-62,oy+dy))+'px';el.style.right='auto';el.style.bottom='auto'}});
+ el.addEventListener('pointerup',function(){if(moved){try{localStorage.setItem(key,JSON.stringify({x:parseInt(el.style.left),y:parseInt(el.style.top)}))}catch(err){}
+  el.dataset.dragged='1';setTimeout(function(){delete el.dataset.dragged},350)}sx=undefined});
+ el.addEventListener('click',function(e){if(el.dataset.dragged){e.preventDefault();e.stopPropagation()}},true);
+}
+var shop=document.getElementById('shopBtn');
+var msg=[].slice.call(document.querySelectorAll('button')).find(function(b){return b.textContent.includes('মেসেজ')});
+var noti=[].slice.call(document.querySelectorAll('button')).find(function(b){return b.textContent.includes('নোটিফিকেশন')});
+make(shop,'🛍️','শপ','rgba(236,72,153,.38)','kaira_shop_pos','0s');
+make(msg,'📩','মেসেজ','rgba(37,99,235,.38)','kaira_msg_pos','.7s');
+make(noti,'🔔','নোটিফিকেশন','rgba(245,158,11,.42)','kaira_noti_pos','1.3s');
+if(noti){var obs=new MutationObserver(function(){if(noti.textContent.includes('নোটিফিকেশন'))noti.textContent='🔔'});obs.observe(noti,{childList:true,characterData:true,subtree:true})}
 })();
 </script>
 </body></html>
