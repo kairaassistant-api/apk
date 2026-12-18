@@ -1038,7 +1038,7 @@ window.Emo = (() => {
   return { sense, pre, gesture };
 })();
 window.Greet = (() => {
-  let state = '', held = '', done = false, tries = 0;
+  let state = '', held = '', done = true, tries = 0; /* greeting disabled: only one salam is used */
   const NAME = 'ইমরান';
   const OK = /সালাম|ওয়ালাইকুম|ভালো|ভাল|আছি|আলহামদুলিল্লাহ|কেমন|কি খবর|হ্যালো|salam|walaikum|valo|bhalo|achi|kemon|kmn|ki khobor|\bfine\b|\bgood\b|\bhello\b|\bhi\b/i;
   const SORRY = /সরি|দুঃখিত|মাফ|ভুল হয়েছে|sorry|sori|\bmaf\b|\bsry\b/i;
@@ -4218,10 +4218,14 @@ window.KairaCmd={orders:ordersCmd,fb:fbCmd,handle:handle};
 var done=false,interacted=false,greetedAt=0;
 document.addEventListener('pointerdown',function(){interacted=true},true);
 document.addEventListener('keydown',function(){interacted=true},true);
-function text(){var h=new Date().getHours(),s=h<5?'শুভ রাত্রি':h<12?'শুভ সকাল':h<18?'শুভ বিকেল':h<22?'শুভ সন্ধ্যা':'শুভ রাত্রি';return 'আসসালামু আলাইকুম, Boss। '+s+'। আমি কাইরা, প্রশ্ন করুন, আমি উত্তর দিচ্ছি।'}
+function text(){return 'আসসালামু আলাইকুম।'}
+function hideCap(){var c=document.getElementById('kCaption');if(c)c.style.display='none'}
 function speaking(){try{var st=document.getElementById('stage');if(st&&st.classList.contains('speak'))return true;if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))return true}catch(e){}return false}
-function greet(){if(done)return;var lg=document.getElementById('login');if(document.hidden||(lg&&lg.classList.contains('on'))){setTimeout(greet,600);return}done=true;greetedAt=Date.now();var wasInteracted=interacted;try{if(window.KairaSay)window.KairaSay(text())}catch(e){}
-if(!wasInteracted){var replay=function(e){document.removeEventListener('pointerdown',replay,true);if(Date.now()-greetedAt>30000)return;if(e.target&&e.target.closest&&e.target.closest('button,input,textarea,select,a,label'))return;if(speaking()){setTimeout(function(){if(!speaking()){try{if(window.KairaSay)window.KairaSay(text())}catch(err){}}},4000);return}try{if(window.KairaSay)window.KairaSay(text())}catch(err){}};document.addEventListener('pointerdown',replay,true);setTimeout(function(){document.removeEventListener('pointerdown',replay,true)},31000)}}
+/* first time: text bubble + voice. replay (voice only, no new bubble) if the browser blocked voice before the first tap */
+function sayOnce(){try{if(window.KairaSay)window.KairaSay(text());hideCap()}catch(e){}}
+function sayVoiceOnly(){var lg=document.getElementById('log'),n=lg?lg.children.length:0;sayOnce();if(lg&&lg.children.length>n)lg.lastChild.remove()}
+function greet(){if(done)return;var lg=document.getElementById('login');if(document.hidden||(lg&&lg.classList.contains('on'))){setTimeout(greet,600);return}done=true;greetedAt=Date.now();var wasInteracted=interacted;sayOnce();
+if(!wasInteracted){var replay=function(e){document.removeEventListener('pointerdown',replay,true);if(Date.now()-greetedAt>120000)return;if(e.target&&e.target.closest&&e.target.closest('button,input,textarea,select,a,label'))return;setTimeout(function(){if(!speaking())sayVoiceOnly()},300)};document.addEventListener('pointerdown',replay,true);setTimeout(function(){document.removeEventListener('pointerdown',replay,true)},121000)}}
 setTimeout(greet,1200);
 })();
 </script>
@@ -4275,6 +4279,6 @@ descBtn.onclick=async function(){
 
 <script>
 (function(){function clearOld(){var log=document.getElementById('log');if(log)log.innerHTML=''}
-clearOld();setTimeout(clearOld,600);setTimeout(clearOld,1800);})();
+clearOld();setTimeout(clearOld,600);})();
 </script>
 </body></html>
