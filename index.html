@@ -380,7 +380,7 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 
 <div class="pane" id="more"><div class="pad">
 <div id="aiBox"><h3>AI সেটিংস</h3><div class="note" id="aiSt"></div>
-<div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google) — ফ্রি</option><option value="groq">Groq (Llama, দ্রুত) — ফ্রি</option><option value="openrouter">OpenRouter (ফ্রি মডেল) — ফ্রি</option><option value="cerebras">Cerebras (দ্রুত) — ফ্রি</option><option value="sambanova">SambaNova — ফ্রি</option><option value="huggingface">Hugging Face — ফ্রি</option><option value="github">GitHub Models — ফ্রি</option><option value="ollama">Ollama (নিজের পিসিতে) — ফ্রি</option><option value="lmstudio">LM Studio (নিজের পিসিতে) — ফ্রি</option></select></div>
+<div class="row"><select id="aiP"><option value="">ক্লাউড / সার্ভার AI</option><option value="gemini">Gemini (Google) — ফ্রি</option><option value="groq">Groq (GPT-OSS, দ্রুত) — ফ্রি</option><option value="openrouter">OpenRouter (ফ্রি মডেল) — ফ্রি</option><option value="cerebras">Cerebras (দ্রুত) — ফ্রি</option><option value="sambanova">SambaNova — ফ্রি</option><option value="huggingface">Hugging Face — ফ্রি</option><option value="github">GitHub Models — ফ্রি</option><option value="ollama">Ollama (নিজের পিসিতে) — ফ্রি</option><option value="lmstudio">LM Studio (নিজের পিসিতে) — ফ্রি</option></select></div>
 <div class="row" id="aiUr" style="display:none"><input id="aiU" placeholder="Base URL, যেমন https://api.together.xyz/v1" autocomplete="off"></div>
 <div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="AI API key"></div>
 <div class="row"><select id="aiModelSel" aria-label="AI মডেল বেছে নিন"></select></div>
@@ -1752,7 +1752,7 @@ async function srvChat(text, onText) {
 }
 
 /* ---------- direct AI (Gemini / Claude / ChatGPT) ---------- */
-const DEF = { gemini: 'gemini-3.5-flash', claude: 'claude-sonnet-5-5', openai: 'gpt-5.5', grok: 'grok-4', deepseek: 'deepseek-chat', mistral: 'mistral-large-latest', groq: 'llama-3.3-70b-versatile', perplexity: 'sonar', openrouter: 'openrouter/free', together: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', fireworks: 'accounts/fireworks/models/llama-v3p3-70b-instruct', cerebras: 'llama-3.3-70b', sambanova: 'Meta-Llama-3.3-70B-Instruct', moonshot: 'kimi-k2-0905-preview', qwen: 'qwen-plus', zhipu: 'glm-4.6', nvidia: 'meta/llama-3.3-70b-instruct', huggingface: 'meta-llama/Llama-3.3-70B-Instruct', ollama: 'llama3.2', lmstudio: '', custom: '', cohere: 'command-a-03-2025', ai21: 'jamba-large', minimax: 'MiniMax-M2', hyperbolic: 'meta-llama/Llama-3.3-70B-Instruct', novita: 'meta-llama/llama-3.3-70b-instruct', deepinfra: 'meta-llama/Llama-3.3-70B-Instruct', metallama: 'Llama-3.3-70B-Instruct', github: 'openai/gpt-4.1' };
+const DEF = { gemini: 'gemini-3.5-flash', claude: 'claude-sonnet-5-5', openai: 'gpt-5.5', grok: 'grok-4', deepseek: 'deepseek-chat', mistral: 'mistral-large-latest', groq: 'openai/gpt-oss-120b', perplexity: 'sonar', openrouter: 'openrouter/free', together: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', fireworks: 'accounts/fireworks/models/llama-v3p3-70b-instruct', cerebras: 'llama-3.3-70b', sambanova: 'Meta-Llama-3.3-70B-Instruct', moonshot: 'kimi-k2-0905-preview', qwen: 'qwen-plus', zhipu: 'glm-4.6', nvidia: 'meta/llama-3.3-70b-instruct', huggingface: 'meta-llama/Llama-3.3-70B-Instruct', ollama: 'llama3.2', lmstudio: '', custom: '', cohere: 'command-a-03-2025', ai21: 'jamba-large', minimax: 'MiniMax-M2', hyperbolic: 'meta-llama/Llama-3.3-70B-Instruct', novita: 'meta-llama/llama-3.3-70b-instruct', deepinfra: 'meta-llama/Llama-3.3-70B-Instruct', metallama: 'Llama-3.3-70B-Instruct', github: 'openai/gpt-4.1' };
 const MODELS = {
   gemini: ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-pro'],
   claude: ['claude-sonnet-5-5', 'claude-sonnet-4-5', 'claude-haiku-4-5'],
@@ -1760,7 +1760,7 @@ const MODELS = {
   grok: ['grok-4', 'grok-4-fast'],
   deepseek: ['deepseek-chat', 'deepseek-reasoner'],
   mistral: ['mistral-large-latest', 'mistral-small-latest'],
-  groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+  groq: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
   perplexity: ['sonar', 'sonar-pro'],
   openrouter: ['openrouter/free'],
   together: ['meta-llama/Llama-3.3-70B-Instruct-Turbo'],
@@ -1783,7 +1783,7 @@ const MODELS = {
   github: ['openai/gpt-4.1']
 };
 const OAI = { openai: 'https://api.openai.com/v1/chat/completions', grok: 'https://api.x.ai/v1/chat/completions', deepseek: 'https://api.deepseek.com/chat/completions', mistral: 'https://api.mistral.ai/v1/chat/completions', groq: 'https://api.groq.com/openai/v1/chat/completions', perplexity: 'https://api.perplexity.ai/chat/completions', openrouter: 'https://openrouter.ai/api/v1/chat/completions', together: 'https://api.together.xyz/v1/chat/completions', fireworks: 'https://api.fireworks.ai/inference/v1/chat/completions', cerebras: 'https://api.cerebras.ai/v1/chat/completions', sambanova: 'https://api.sambanova.ai/v1/chat/completions', moonshot: 'https://api.moonshot.ai/v1/chat/completions', qwen: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions', zhipu: 'https://api.z.ai/api/paas/v4/chat/completions', nvidia: 'https://integrate.api.nvidia.com/v1/chat/completions', huggingface: 'https://router.huggingface.co/v1/chat/completions', ollama: 'http://localhost:11434/v1/chat/completions', lmstudio: 'http://localhost:1234/v1/chat/completions', cohere: 'https://api.cohere.ai/compatibility/v1/chat/completions', ai21: 'https://api.ai21.com/studio/v1/chat/completions', minimax: 'https://api.minimax.io/v1/chat/completions', hyperbolic: 'https://api.hyperbolic.xyz/v1/chat/completions', novita: 'https://api.novita.ai/v3/openai/chat/completions', deepinfra: 'https://api.deepinfra.com/v1/openai/chat/completions', metallama: 'https://api.llama.com/compat/v1/chat/completions', github: 'https://models.github.ai/inference/chat/completions' };
-const PN = { gemini: 'Gemini', claude: 'Claude', openai: 'ChatGPT', grok: 'Grok (xAI)', deepseek: 'DeepSeek', mistral: 'Mistral', groq: 'Groq (Llama)', perplexity: 'Perplexity', openrouter: 'OpenRouter (সব মডেল)', together: 'Together AI', fireworks: 'Fireworks', cerebras: 'Cerebras', sambanova: 'SambaNova', moonshot: 'Kimi (Moonshot)', qwen: 'Qwen (Alibaba)', zhipu: 'GLM (Zhipu)', nvidia: 'NVIDIA NIM', huggingface: 'Hugging Face', ollama: 'Ollama (লোকাল)', lmstudio: 'LM Studio (লোকাল)', custom: 'কাস্টম AI', cohere: 'Cohere', ai21: 'AI21 (Jamba)', minimax: 'MiniMax', hyperbolic: 'Hyperbolic', novita: 'Novita AI', deepinfra: 'DeepInfra', metallama: 'Meta Llama API', github: 'GitHub Models' };
+const PN = { gemini: 'Gemini', claude: 'Claude', openai: 'ChatGPT', grok: 'Grok (xAI)', deepseek: 'DeepSeek', mistral: 'Mistral', groq: 'Groq', perplexity: 'Perplexity', openrouter: 'OpenRouter (সব মডেল)', together: 'Together AI', fireworks: 'Fireworks', cerebras: 'Cerebras', sambanova: 'SambaNova', moonshot: 'Kimi (Moonshot)', qwen: 'Qwen (Alibaba)', zhipu: 'GLM (Zhipu)', nvidia: 'NVIDIA NIM', huggingface: 'Hugging Face', ollama: 'Ollama (লোকাল)', lmstudio: 'LM Studio (লোকাল)', custom: 'কাস্টম AI', cohere: 'Cohere', ai21: 'AI21 (Jamba)', minimax: 'MiniMax', hyperbolic: 'Hyperbolic', novita: 'Novita AI', deepinfra: 'DeepInfra', metallama: 'Meta Llama API', github: 'GitHub Models' };
 const oaiUrl = c => { if (c.p !== 'custom') return OAI[c.p]; let u = String(c.u || '').trim().replace(/\/+$/, ''); return /\/chat\/completions$/.test(u) ? u : u + '/chat/completions'; };
 const KSYS = `SPEECH STYLE: when you reply in Bengali, use correct standard Bengali (শুদ্ধ চলিত ভাষা) with correct spelling and short, clear sentences; no emojis or markdown symbols. Your answers are read aloud.\n\nYou are Kaira, a smart, warm personal AI assistant created by Imran sir. You answer any question as well as the best AI assistants (ChatGPT, Gemini, Claude): general knowledge, explanations, math, coding, writing, translation, business advice, planning, learning, ideas, decisions, and careful general information on health, law and money. Think carefully and give correct, useful, complete answers.
 
@@ -1807,7 +1807,7 @@ async function directChat(text, onText, cfg, noHist, forceAlt) {
   }
   return '';
 }
-function detectP(k) { return /^sk-ant-/.test(k) ? 'claude' : /^AIza/.test(k) ? 'gemini' : /^gsk_/.test(k) ? 'groq' : /^xai-/.test(k) ? 'grok' : /^pplx-/.test(k) ? 'perplexity' : /^sk-or-/.test(k) ? 'openrouter' : /^csk-/.test(k) ? 'cerebras' : /^nvapi-/.test(k) ? 'nvidia' : /^hf_/.test(k) ? 'huggingface' : /^fw_/.test(k) ? 'fireworks' : /^sk-/.test(k) ? 'openai' : ''; }
+function detectP(k) { return /^sk-ant-/.test(k) ? 'claude' : /^(AIza|AQ\.)/.test(k) ? 'gemini' : /^gsk_/.test(k) ? 'groq' : /^xai-/.test(k) ? 'grok' : /^pplx-/.test(k) ? 'perplexity' : /^sk-or-/.test(k) ? 'openrouter' : /^csk-/.test(k) ? 'cerebras' : /^nvapi-/.test(k) ? 'nvidia' : /^hf_/.test(k) ? 'huggingface' : /^fw_/.test(k) ? 'fireworks' : /^sk-/.test(k) ? 'openai' : ''; }
 window.KairaAI = { has: () => hasAI(), ask: t => streamAI(t, () => {}) };
 window.KairaSay = t => say(t, null, 'happy');
 function hasAI() { const c = store.get('ai', null); return !!((c && c.key) || sess || srv); }
@@ -1848,6 +1848,7 @@ async function directChat1(text, onText, cfg, noHist, quiet) {
     url = oaiUrl(cfg);
     headers.Authorization = 'Bearer ' + cfg.key;
     body = { model, messages: [{ role: 'system', content: sys }].concat(msgs), stream: true };
+    if (cfg.p === 'groq') { body.reasoning_effort = 'low'; body.max_completion_tokens = 1200; }
     pick = ev => ev.choices && ev.choices[0] && ev.choices[0].delta ? ev.choices[0].delta.content : '';
   } else {
     url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse';
@@ -1877,7 +1878,7 @@ function renderExtra() {
     el('span', {}, [el('button', { textContent: t.done ? 'ফিরিয়ে নিন' : 'সম্পন্ন', onclick: () => { t.done = !t.done; save(); renderExtra(); } }), ' ', delBtn('tasks', t.id, renderExtra)])])) : [em('এখনো কোনো কাজ নেই।')]));
   $('lsM').replaceChildren(...(db.facts.length ? db.facts.map(f => el('div', { className: 'li' }, [el('span', { textContent: f.topic + ' — ' + f.text }), delBtn('facts', f.id, renderExtra)])) : [em('এখনো কিছু মনে রাখা নেই।')]));
   $('lsN').replaceChildren(...(db.notes.length ? db.notes.map(n => el('div', { className: 'li' }, [el('span', { textContent: n.text + (n.date ? ' · ' + new Date(n.date).toLocaleDateString('bn-BD') : '') }), delBtn('notes', n.id, renderExtra)])) : [em('এখনো কোনো নোট নেই।')]));
-  { const c = store.get('ai', null), N = PN; $('aiSt').textContent = c && c.key ? N[c.p] + ' সংযুক্ত (' + (c.m || DEF[c.p] || 'মডেল') + ')। যেকোনো প্রশ্ন করতে পারেন।' : sess ? 'ক্লাউড AI সংযুক্ত আছে।' : srv ? 'সার্ভারের AI চালু আছে।' : 'AI এখনো সংযুক্ত নয়। নিচে যেকোনো AI-এর (Gemini, Groq, OpenRouter…) API key দিন।'; }
+  { const c = store.get('ai', null), N = PN, alt = (store.get('aiAlt', []) || []).filter(a => a && a.key && (!c || a.p !== c.p)); $('aiSt').textContent = (c && c.key ? N[c.p] + ' সংযুক্ত (' + (c.m || DEF[c.p] || 'মডেল') + ')। যেকোনো প্রশ্ন করতে পারেন।' : sess ? 'ক্লাউড AI সংযুক্ত আছে।' : srv ? 'সার্ভারের AI চালু আছে।' : 'AI এখনো সংযুক্ত নয়। নিচে যেকোনো AI-এর (Gemini, Groq, OpenRouter…) API key দিন।') + (alt.length ? ' ব্যাকআপ সেভ করা আছে: ' + alt.map(a => N[a.p] || a.p).join(', ') + '। একটা কাজ না করলে Kaira নিজে অন্যটা ব্যবহার করবে।' : ''); }
 }
 function addExtraEvents() {
   const key = (inp, btn) => $(inp).onkeydown = e => { if (e.key === 'Enter') $(btn).click(); };
@@ -1900,20 +1901,52 @@ function addExtraEvents() {
     sel.value = list.includes($('aiM').value.trim()) ? $('aiM').value.trim() : ($('aiM').value.trim() ? '__custom' : '');
   };
   $('aiModelSel').onchange = e => { if (e.target.value === '__custom') { $('aiM').focus(); } else { $('aiM').value = e.target.value; } };
-  $('aiP').onchange = ph; ph();
-  $('aiK').oninput = () => { const g = detectP($('aiK').value.trim()); if (g && !$('aiP').value) { $('aiP').value = g; ph(); } };
+  const loadP = () => {
+    const p = $('aiP').value, cur = store.get('ai', null), alt = store.get('aiAlt', []) || [];
+    const saved = cur && cur.p === p ? cur : alt.find(a => a && a.p === p);
+    $('aiK').value = saved && saved.key !== 'local' ? saved.key : '';
+    $('aiM').value = saved ? (saved.m || '') : '';
+    $('aiU').value = saved ? (saved.u || '') : '';
+    ph();
+    if (p) $('aiR').textContent = saved ? (PN[p] || p) + ' key আগেই সেভ করা আছে। বদলাতে চাইলে নতুন key বসিয়ে ✓ চাপুন।' : 'এখন ' + (PN[p] || p) + ' key paste করে ✓ চাপুন। আগের key ব্যাকআপে থেকে যাবে, মুছে যাবে না।';
+  };
+  $('aiP').onchange = loadP; ph();
+  $('aiK').oninput = () => {
+    const g = detectP($('aiK').value.replace(/[\s"']/g, ''));
+    if (g && g !== $('aiP').value && [...$('aiP').options].some(o => o.value === g)) {
+      $('aiP').value = g; $('aiM').value = ''; ph();
+      $('aiR').textContent = 'Key দেখে ' + (PN[g] || g) + ' নিজে select করে দিলাম। এখন ✓ চাপুন, আগের key ব্যাকআপে থাকবে।';
+    }
+  };
   $('aiS').onclick = () => {
-    const p = $('aiP').value, k = $('aiK').value.replace(/\s+/g, ''), m = $('aiM').value.trim();
+    let p = $('aiP').value, m = $('aiM').value.trim();
+    const k = $('aiK').value.replace(/[\s"']/g, ''), g = detectP(k);
+    if (g && g !== p && [...$('aiP').options].some(o => o.value === g)) { p = g; $('aiP').value = g; }
+    if (m && MODELS[p] && !MODELS[p].includes(m) && Object.values(MODELS).some(list => list.includes(m))) { m = ''; $('aiM').value = ''; }
     if (!p) { store.set('ai', null); renderExtra(); return mood('happy', 'সংরক্ষিত', 2500); }
     if (!k && !/^(ollama|lmstudio)$/.test(p)) return mood('concern', 'API key দিন', 2500);
     const u = $('aiU').value.trim(); if (p === 'custom' && (!u || !m)) return mood('concern', 'URL আর মডেলের নাম দিন', 2500);
-    { const old = store.get('ai', null), alt = (store.get('aiAlt', []) || []).filter(a => a && a.p !== p); if (old && old.key && old.p !== p) alt.unshift(old); store.set('aiAlt', alt.slice(0, 5)); }
-    store.set('ai', { p, key: k || 'local', m, u }); renderExtra(); mood('happy', 'AI সংযুক্ত', 2500);
+    const old = store.get('ai', null);
+    let alt = (store.get('aiAlt', []) || []).filter(a => a && a.p !== p);
+    const already = (store.get('aiAlt', []) || []).find(a => a && a.p === p && a.key === (k || 'local') && (a.m || '') === m);
+    if (old && old.key && old.p !== p && !already) {
+      // নতুন provider ব্যাকআপে যাবে, আগের প্রধান AI-ই প্রধান থাকবে (Gemini থাকলে ছবি/ভয়েসও চলবে)
+      alt.unshift({ p, key: k || 'local', m, u }); alt = alt.slice(0, 5); store.set('aiAlt', alt);
+      ph(); renderExtra(); mood('happy', 'ব্যাকআপ সেভ হয়েছে', 2500);
+      $('aiR').textContent = (PN[p] || p) + ' ব্যাকআপে সেভ হয়েছে, ' + (PN[old.p] || old.p) + '-ই প্রধান থাকবে। এখন পরীক্ষা করুন চাপলে ' + (PN[p] || p) + '-ই পরীক্ষা হবে। ' + (PN[p] || p) + '-কে প্রধান করতে চাইলে আবার ✓ চাপুন।';
+      return;
+    }
+    if (old && old.key && old.p !== p) alt.unshift(old);
+    alt = alt.slice(0, 5); store.set('aiAlt', alt);
+    store.set('ai', { p, key: k || 'local', m, u }); ph(); renderExtra(); mood('happy', 'AI সংযুক্ত', 2500);
+    $('aiR').textContent = (PN[p] || p) + ' প্রধান AI হিসেবে সেভ হয়েছে।' + (alt.length ? ' ব্যাকআপে আছে: ' + alt.map(a => PN[a.p] || a.p).join(', ') + '।' : '') + ' এখন পরীক্ষা করুন চাপুন।';
   };
   $('aiT').onclick = async () => {
-    const c = store.get('ai', null);
-    if (!c || !c.key) { $('aiR').textContent = 'আগে provider আর key দিয়ে ✓ চাপুন।'; return; }
-    $('aiR').textContent = 'পরীক্ষা চলছে…'; let out = '';
+    const cur = store.get('ai', null), p = $('aiP').value;
+    const c = cur && cur.p === p ? cur : (store.get('aiAlt', []) || []).find(a => a && a.p === p);
+    if (!c || !c.key) { $('aiR').textContent = 'আগে provider আর key দিয়ে গোলাপি ✓ চাপুন, তারপর পরীক্ষা করুন।'; return; }
+    if ($('aiK').value.replace(/[\s"']/g, '') !== c.key && c.key !== 'local') { $('aiR').textContent = 'নতুন key এখনো সেভ হয়নি। আগে গোলাপি ✓ চাপুন, তারপর পরীক্ষা করুন।'; return; }
+    $('aiR').textContent = (PN[c.p] || c.p) + ' পরীক্ষা চলছে…'; let out = '';
     await directChat('এক বাক্যে বলো, তুমি কে আর কী কী পারো?', t => { out = t; }, c, true);
     $('aiR').textContent = out || 'কোনো উত্তর আসেনি।';
   };
@@ -2445,9 +2478,22 @@ async function aiImg(f, raw, key) {
     fd.append('prompt', many ? 'Make one attractive gift combo poster using all these product photos, keeping each product exactly as it is. Request: ' + raw : raw);
     if (many) multi.slice(1).forEach((x, n) => fd.append('image[]', x, x.name || ('p' + n + '.jpg')));
     fd.append('image[]', await new Promise(ok => c.toBlob(ok, 'image/png')), 'photo.png');
-    const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd });
-    const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || r.status);
-    lastImg = new File([Uint8Array.from(atob(j.data[0].b64_json), ch => ch.charCodeAt(0))], 'kaira-ai.png', { type: 'image/png' });
+    if (key === 'gemini' && window.KKeys) key = window.KKeys.gemini();
+    let b64;
+    if (/^(AQ\.|AIza)/.test(key)) {
+      const png = await new Promise(ok => c.toBlob(ok, 'image/png'));
+      const buf = new Uint8Array(await png.arrayBuffer()); let bin = ''; for (let i = 0; i < buf.length; i += 8192) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
+      const gr = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify({ contents: [{ parts: [{ text: fd.get('prompt') }, { inlineData: { mimeType: 'image/png', data: btoa(bin) } }] }] }) });
+      const gj = await gr.json(); if (!gr.ok) throw new Error((gj.error && gj.error.message) || gr.status);
+      const part = (((gj.candidates || [])[0] || {}).content || {}).parts || [];
+      const ip = part.find(x => x.inlineData && x.inlineData.data); if (!ip) throw new Error('AI ছবি ফেরত দেয়নি, আবার চেষ্টা করুন');
+      b64 = ip.inlineData.data;
+    } else {
+      const r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd });
+      const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || r.status);
+      b64 = j.data[0].b64_json;
+    }
+    lastImg = new File([Uint8Array.from(atob(b64), ch => ch.charCodeAt(0))], 'kaira-ai.png', { type: 'image/png' });
     const u = URL.createObjectURL(lastImg), img = document.createElement('img'), a = document.createElement('a');
     img.src = u; a.href = u; a.download = lastImg.name; a.className = 'act'; a.textContent = '⬇ সেভ';
     box.textContent = 'হয়ে গেছে ✓'; box.append(img, a); img.onload = () => { log.scrollTop = log.scrollHeight; };
@@ -3671,11 +3717,19 @@ async function edit(){
  if(!cv.width){msg.textContent='আগে ছবি বাছাই করুন।';return}
  busy=true;msg.textContent='AI ছবি এডিট করছে…';
  try{
-  var blob=await new Promise(function(r){cv.toBlob(r,'image/png')}),f=new FormData();
-  f.append('model','gpt-image-2.6-flare');f.append('image[]',blob,'photo.png');f.append('prompt',$('stCmd').value.trim());
-  var r=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{Authorization:'Bearer '+k.value.trim()},body:f});
-  var j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
-  var bytes=Uint8Array.from(atob(j.data[0].b64_json),function(c){return c.charCodeAt(0)});
+  var blob=await new Promise(function(r){cv.toBlob(r,'image/png')}),key=k.value.trim()||(window.KKeys&&window.KKeys.gemini())||'',b64;
+  if(/^(AQ\.|AIza)/.test(key)){
+   var buf=new Uint8Array(await blob.arrayBuffer()),bin='';for(var i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
+   var gr=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:$('stCmd').value.trim()},{inlineData:{mimeType:'image/png',data:btoa(bin)}}]}]})});
+   var gj=await gr.json();if(!gr.ok)throw new Error(gj.error&&gj.error.message||gr.status);
+   var parts=(((gj.candidates||[])[0]||{}).content||{}).parts||[],ip=parts.find(function(x){return x.inlineData&&x.inlineData.data});
+   if(!ip)throw new Error('AI ছবি ফেরত দেয়নি, আবার চেষ্টা করুন');b64=ip.inlineData.data;
+  }else{
+   var f=new FormData();f.append('model','gpt-image-2.6-flare');f.append('image[]',blob,'photo.png');f.append('prompt',$('stCmd').value.trim());
+   var r=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{Authorization:'Bearer '+key},body:f});
+   var j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);b64=j.data[0].b64_json;
+  }
+  var bytes=Uint8Array.from(atob(b64),function(c){return c.charCodeAt(0)});
   var file=new File([bytes],'kaira-ai.png',{type:'image/png'}),dt=new DataTransfer();dt.items.add(file);
   var inp=$('st_p').querySelector('input[type=file]')||$('pF');
   if(!inp)throw new Error('photo input not found');
