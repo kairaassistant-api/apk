@@ -872,8 +872,7 @@ const extractName = s => s.replace(STOP, ' ').replace(/\d+/g, ' ').replace(/\s+/
 let introShown = false;
 function intro() {
   if (introShown) return; introShown = true;
-  addMsg('a', L('আমি আপনার বিক্রি, খরচ, কন্টাক্ট আর নোট মনে রাখব। "help" বলুন।', 'I will remember your sales, expenses, contacts and notes. Say "help".'));
-  if (!hasAI()) addMsg('a', 'যেকোনো প্রশ্নের উত্তর দিতে আমার AI লাগবে। "আরও" ট্যাবে যেকোনো AI-এর (Gemini, Groq, OpenRouter…) API key দিন।');
+  /* salam only on open; no intro messages */
 }
 const KCam = (() => {
   let stream = null, vEl = null;
@@ -1053,7 +1052,7 @@ window.Greet = (() => {
     if (/আবার বল|আবার শোন|আরেকবার|আরেক বার|ধীরে বল|repeat|abar bol|ekbar bol/i.test(raw) && lastA) { addMsg('u', raw); addMsg('a', lastA); $('rep').click(); return true; }
     if (state === 'await') {
       state = '';
-      if (OK.test(raw) && raw.length < 45) { addMsg('u', raw); say('আলহামদুলিল্লাহ, শুনে খুব ভালো লাগলো! আজ কী নিয়ে কথা বলবে, ' + NAME + '?', null, 'happy'); return true; }
+      if (OK.test(raw) && raw.length < 45) { addMsg('u', raw); say('ওয়ালাইকুম আসসালাম, Boss।', null, 'happy'); return true; }
       if (OK.test(raw)) return false;
       held = raw; state = 'sulk'; addMsg('u', raw);
       window.kEmoR = { m: 'concern', tone: ', in a hurt, sulky, slightly pouty tone', g: 'tilt', until: Date.now() + 10000 };
@@ -4272,5 +4271,10 @@ descBtn.onclick=async function(){
  if(old)old();
 }}
 })();
+</script>
+
+<script>
+(function(){function clearOld(){var log=document.getElementById('log');if(log)log.innerHTML=''}
+clearOld();setTimeout(clearOld,600);setTimeout(clearOld,1800);})();
 </script>
 </body></html>
