@@ -230,6 +230,11 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 
 
 
+<link rel="preconnect" href="https://api.groq.com"><link rel="preconnect" href="https://generativelanguage.googleapis.com"><link rel="preconnect" href="https://api.elevenlabs.io">
+<script>
+/* Kaira fast mode: shortest replies, instant turn-taking */
+(function(){try{localStorage.setItem('kaira_fast','1')}catch(e){}})();
+</script>
 </head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
@@ -770,7 +775,7 @@ async function cloudListen() {
       if (rms > thr) { spoke = true; lastVoice = now; }
       try { $('mic').style.transform = 'scale(' + (1 + Math.min(0.35, rms * 6)).toFixed(2) + ')'; } catch (e2) {}
       chunks.push(d); if (!spoke && chunks.length > 3) chunks.shift();
-      if (spoke && now - lastVoice > (convo ? 900 : 1200)) finish(true);
+      if (spoke && now - lastVoice > (convo ? 450 : 700)) finish(true);
       else if (!spoke && now - t0 > 7000) finish(false);
       else if (now - t0 > 25000) finish(spoke);
     };
@@ -1751,7 +1756,7 @@ async function srvChat(text, onText) {
 }
 
 /* ---------- direct AI (Gemini / Claude / ChatGPT) ---------- */
-const DEF = { gemini: 'gemini-3.5-flash', claude: 'claude-sonnet-5-5', openai: 'gpt-5.5', grok: 'grok-4', deepseek: 'deepseek-chat', mistral: 'mistral-large-latest', groq: 'openai/gpt-oss-120b', perplexity: 'sonar', openrouter: 'openrouter/free', together: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', fireworks: 'accounts/fireworks/models/llama-v3p3-70b-instruct', cerebras: 'llama-3.3-70b', sambanova: 'Meta-Llama-3.3-70B-Instruct', moonshot: 'kimi-k2-0905-preview', qwen: 'qwen-plus', zhipu: 'glm-4.6', nvidia: 'meta/llama-3.3-70b-instruct', huggingface: 'meta-llama/Llama-3.3-70B-Instruct', ollama: 'llama3.2', lmstudio: '', custom: '', cohere: 'command-a-03-2025', ai21: 'jamba-large', minimax: 'MiniMax-M2', hyperbolic: 'meta-llama/Llama-3.3-70B-Instruct', novita: 'meta-llama/llama-3.3-70b-instruct', deepinfra: 'meta-llama/Llama-3.3-70B-Instruct', metallama: 'Llama-3.3-70B-Instruct', github: 'openai/gpt-4.1' };
+const DEF = { gemini: 'gemini-3.5-flash', claude: 'claude-sonnet-5-5', openai: 'gpt-5.5', grok: 'grok-4', deepseek: 'deepseek-chat', mistral: 'mistral-large-latest', groq: 'openai/gpt-oss-20b', perplexity: 'sonar', openrouter: 'openrouter/free', together: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', fireworks: 'accounts/fireworks/models/llama-v3p3-70b-instruct', cerebras: 'llama-3.3-70b', sambanova: 'Meta-Llama-3.3-70B-Instruct', moonshot: 'kimi-k2-0905-preview', qwen: 'qwen-plus', zhipu: 'glm-4.6', nvidia: 'meta/llama-3.3-70b-instruct', huggingface: 'meta-llama/Llama-3.3-70B-Instruct', ollama: 'llama3.2', lmstudio: '', custom: '', cohere: 'command-a-03-2025', ai21: 'jamba-large', minimax: 'MiniMax-M2', hyperbolic: 'meta-llama/Llama-3.3-70B-Instruct', novita: 'meta-llama/llama-3.3-70b-instruct', deepinfra: 'meta-llama/Llama-3.3-70B-Instruct', metallama: 'Llama-3.3-70B-Instruct', github: 'openai/gpt-4.1' };
 const MODELS = {
   gemini: ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.5-pro'],
   claude: ['claude-sonnet-5-5', 'claude-sonnet-4-5', 'claude-haiku-4-5'],
@@ -1759,7 +1764,7 @@ const MODELS = {
   grok: ['grok-4', 'grok-4-fast'],
   deepseek: ['deepseek-chat', 'deepseek-reasoner'],
   mistral: ['mistral-large-latest', 'mistral-small-latest'],
-  groq: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
+  groq: ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'],
   perplexity: ['sonar', 'sonar-pro'],
   openrouter: ['openrouter/free'],
   together: ['meta-llama/Llama-3.3-70B-Instruct-Turbo'],
@@ -1847,7 +1852,7 @@ async function directChat1(text, onText, cfg, noHist, quiet) {
     url = oaiUrl(cfg);
     headers.Authorization = 'Bearer ' + cfg.key;
     body = { model, messages: [{ role: 'system', content: sys }].concat(msgs), stream: true };
-    if (cfg.p === 'groq') { body.reasoning_effort = 'low'; body.max_completion_tokens = 1200; }
+    if (cfg.p === 'groq') { body.reasoning_effort = 'low'; body.max_completion_tokens = 350; }
     pick = ev => ev.choices && ev.choices[0] && ev.choices[0].delta ? ev.choices[0].delta.content : '';
   } else {
     url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse';
