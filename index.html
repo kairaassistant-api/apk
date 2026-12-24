@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kaira — শুদ্ধ বাংলায় কথা বলা AI সহকারী">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Kaira — শুদ্ধ বাংলায় কথা বলা AI সহকারী · ROYAL GIFT BOX SA">
 <meta name="color-scheme" content="dark light">
 <title>Kaira – AI Assistant</title>
-<meta name="theme-color" content="#0a0e2a">
+<meta name="theme-color" content="#0a0e2a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef1ff" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kaira">
+<meta name="application-name" content="Kaira">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23141a52%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23ff9ec4%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EK%3C/text%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23141a52%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23ff9ec4%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EK%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kaira%22%2C%22short_name%22%3A%22Kaira%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0e2a%22%2C%22theme_color%22%3A%22%230a0e2a%22%2C%22orientation%22%3A%22portrait%22%7D">
 <style>
 :root{--bg:#0a0e2a;--bg2:#141a52;--card:#161d58;--tx:#eef0ff;--mu:#a3abe0;--ac:#6ee7ff;--ac2:#ff5d2e;--bd:#2c3585;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1ff;--bg2:#dfe4ff;--card:#fff;--tx:#14183a;--mu:#555c8f;--ac:#3a4cf0;--bd:#cfd5f5}}
@@ -587,7 +593,7 @@ const setStatus = t => { $('st').textContent = t || ''; try { if (window.KairaSt
 /* ---------- speech out ---------- */
 let talking = false, singOn = false;
 let bnVoice = null;
-let vRate = Number(store.get('vrate', 0.85)) || 0.85, vName = store.get('vname', '');
+let vRate = Number(store.get('vrate', 0.80)) || 0.80, vName = store.get('vname', '');
 const BNM = ['', 'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
 /* উচ্চারণ ঠিক রাখতে: ড়/ঢ়/য় এক অক্ষরে জোড়া, অদৃশ্য চিহ্ন বাদ, সংক্ষেপ ও টাকা/তারিখ কথায় */
 const bnClean = t => t.normalize('NFC').replace(/[\u200B\u2060\uFEFF]/g, '')
@@ -624,12 +630,25 @@ function pickEn() { const vs = speechSynthesis.getVoices().filter(v => /^en/i.te
 if ('speechSynthesis' in window) { pickEn(); const o = speechSynthesis.onvoiceschanged; speechSynthesis.onvoiceschanged = () => { if (o) o(); pickEn(); }; }
 function mkUtts(spoken) {
   const parts = spoken.split(/([A-Za-z][A-Za-z0-9'’&.\-]*(?:\s+[A-Za-z][A-Za-z0-9'’&.\-]*)*)/).filter(x => x && x.trim());
+  // Slightly slower default for clearer Bengali on iPhone
+  const rateBn = Math.max(0.65, Math.min(1.05, (vRate || 0.85) * 0.95));
+  const rateEn = Math.min(1.05, rateBn + 0.06);
   return chunkAll(parts).map(p => {
     p = p.trim(); const u = new SpeechSynthesisUtterance(p);
     u.onboundary = e => { try { if (window.KairaMouth && (e.name === 'word' || !e.name)) { const w = (p.slice(e.charIndex).match(/^\S+/) || [''])[0].replace(/[,।!?.]/g, ''); KairaMouth.word(w.length || 3, u.rate); } } catch (x) {} };
-    if (/^[A-Za-z]/.test(p)) { u.lang = enVoice ? enVoice.lang : 'en-US'; if (enVoice) u.voice = enVoice; u.rate = Math.min(1, vRate + .05); }
-    else { u.lang = bnVoice ? bnVoice.lang : 'bn-IN'; if (bnVoice) u.voice = bnVoice; u.rate = vRate; }
-    u.pitch = window.kGender === 'm' ? 0.72 : 1.05; u.volume = 1; return u;
+    if (/^[A-Za-z]/.test(p)) {
+      u.lang = enVoice ? enVoice.lang : 'en-US';
+      if (enVoice) u.voice = enVoice;
+      u.rate = rateEn;
+    } else {
+      u.lang = bnVoice ? bnVoice.lang : 'bn-BD';
+      if (bnVoice) u.voice = bnVoice;
+      u.rate = rateBn;
+    }
+    // Optimized pitch: female slightly higher for clarity, male deeper
+    u.pitch = window.kGender === 'm' ? 0.78 : 1.08;
+    u.volume = 1;
+    return u;
   });
 }
 function fillVoiceUI() {
@@ -643,11 +662,28 @@ function fillVoiceUI() {
   } catch (e) {}
 }
 function pickVoice() {
-  const vs = speechSynthesis.getVoices().filter(v => /^bn/i.test(v.lang));
-  bnVoice = vs.find(v => vName && v.name === vName) || vs.find(v => /premium|enhanced|neural|natural|google/i.test(v.name)) || vs.find(v => /female|\bbn-BD\b/i.test(v.name + v.lang)) || vs[0] || null;
+  const all = speechSynthesis.getVoices();
+  // Prefer pure Bengali / Bangla voices first
+  let vs = all.filter(v => /^bn(-|_|$)/i.test(v.lang) || /bengali|bangla/i.test(v.name + ' ' + v.lang));
+  if (!vs.length) vs = all.filter(v => /bn/i.test(v.lang));
+  // Priority order optimized for iPhone clarity
+  bnVoice = vs.find(v => vName && v.name === vName)
+    || vs.find(v => /premium|enhanced|neural|natural|siri|google/i.test(v.name))
+    || vs.find(v => /female|মহিলা|woman/i.test(v.name) && /bn-BD|bn_BD|bn-IN|bn_IN/i.test(v.lang + v.name))
+    || vs.find(v => /bn-BD|bn_BD/i.test(v.lang))
+    || vs.find(v => /bn-IN|bn_IN/i.test(v.lang))
+    || vs.find(v => /female|মহিলা|woman/i.test(v.name))
+    || vs[0] || null;
+  // iOS often needs delayed reloads to get the full voice list
+  if (!bnVoice && all.length === 0) setTimeout(pickVoice, 500);
   fillVoiceUI();
 }
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+if ('speechSynthesis' in window) {
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+  setTimeout(pickVoice, 900);
+  setTimeout(pickVoice, 2800);
+}
 function chunkAll(ps) { const o = []; ps.forEach(p => { p = p.trim(); if (p.length <= 130) { o.push(p); return; } let cur = ''; (p.match(/[^,।!?;:\n]+[,।!?;:\n]*\s*/g) || [p]).forEach(c => { if ((cur + c).length > 130 && cur) { o.push(cur.trim()); cur = ''; } if (c.length > 130) { c.split(/\s+/).forEach(w => { if ((cur + ' ' + w).length > 130 && cur) { o.push(cur.trim()); cur = ''; } cur += ' ' + w; }); } else cur += c; }); if (cur.trim()) o.push(cur.trim()); }); return o.filter(x => x); }
 let spkGen = 0, spkSeen = Date.now();
 const TOUCH_TTS = /iP(hone|ad|od)|Android/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
