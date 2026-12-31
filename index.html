@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+<!-- Kaira v6 2026-12-31 professional fix -->
 <html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="description" content="Kaira — শুদ্ধ বাংলায় কথা বলা AI সহকারী · ROYAL GIFT BOX SA">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kaira — শুদ্ধ বাংলায় কথা বলা AI সহকারী · ROYAL GIFT SHOP">
 <meta name="color-scheme" content="dark light">
 <title>Kaira – AI Assistant</title>
 <meta name="theme-color" content="#0a0e2a" media="(prefers-color-scheme: dark)">
@@ -12,9 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="Kaira">
 <meta name="application-name" content="Kaira">
 <meta name="format-detection" content="telephone=no">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23141a52%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23ff9ec4%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EK%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="iphone-icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%23141a52%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2758%27 text-anchor=%27middle%27 fill=%27%23ff9ec4%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3EK%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kaira%22%2C%22short_name%22%3A%22Kaira%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0e2a%22%2C%22theme_color%22%3A%22%230a0e2a%22%2C%22orientation%22%3A%22portrait%22%7D">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#0a0e2a;--bg2:#141a52;--card:#161d58;--tx:#eef0ff;--mu:#a3abe0;--ac:#6ee7ff;--ac2:#ff5d2e;--bd:#2c3585;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1ff;--bg2:#dfe4ff;--card:#fff;--tx:#14183a;--mu:#555c8f;--ac:#3a4cf0;--bd:#cfd5f5}}
@@ -237,16 +238,20 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 
 
 <link rel="preconnect" href="https://api.groq.com"><link rel="preconnect" href="https://generativelanguage.googleapis.com"><link rel="preconnect" href="https://api.elevenlabs.io">
-<script>
-/* Kaira fast mode: shortest replies, instant turn-taking */
-(function(){try{localStorage.setItem('kaira_fast','1')}catch(e){}})();
-</script>
+<script> /* Kaira fast mode + saved-setting migration (keys stay on this device, key names unchanged) */ (function(){try{localStorage.setItem('kaira_fast','1');
+function J(k){try{return JSON.parse(localStorage.getItem('kaira_'+k)||'null')}catch(e){return null}}
+function S(k,v){try{localStorage.setItem('kaira_'+k,JSON.stringify(v))}catch(e){}}
+var ai=J('ai');if(ai&&ai.p==='groq'&&ai.m==='openai/gpt-oss-120b'){ai.m='openai/gpt-oss-20b';S('ai',ai)}
+var alt=J('aiAlt');if(Array.isArray(alt)){var ch=false;alt.forEach(function(a){if(a&&a.p==='groq'&&a.m==='openai/gpt-oss-120b'){a.m='openai/gpt-oss-20b';ch=true}});if(ch)S('aiAlt',alt)}
+var vp=J('vprov'),vk=String(J('vkey')||'').trim(),vid=String(J('vvoiceid')||'').trim();
+if((!vp||vp==='auto')&&vk){if(/^sk[_-]/.test(vk)&&vid)S('vprov','elevenlabs');else if(/^(AIza|AQ\.)/.test(vk))S('vprov','gemini')}
+}catch(e){}})(); </script>
 </head>
 <body id="app">
 <div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
 <header><h1 style="display:flex;align-items:center;gap:8px"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23141a52'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23ff9ec4' font-family='sans-serif' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E" style="width:30px;height:30px;border-radius:50%;box-shadow:0 0 8px #b04cff">KAIRA</h1></header>
 <div class="greet" id="greet"></div><div class="st" id="st"></div>
-<button id="ksing" aria-label="গান" title="কায়রা সাথে গাইবে">🎤</button><button id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button class="sm" id="lang" style="display:none">বাংলা</button><div class="gs"><span class="gl">ভয়েস</span><div class="gr"><button class="sm" id="av">Auto voice: ON</button><button class="sm" id="tgl">Wake: ON</button><button class="sm" id="vtest">🔊 Voice test</button></div></div><div class="gs"><span class="gl">Assistant Avatar</span><div class="gr av"><select id="avSel" aria-label="Assistant avatar"></select><button class="sm" id="avAdd">➕ ছবি</button></div><div class="gr"><button class="sm" id="avRen">✏️ নাম</button><button class="sm" id="avPic">🖼 ছবি বদল</button><button class="sm" id="avG" title="গলা">♀</button><button class="sm" id="avDel">🗑</button></div></div><div class="gs"><span class="gl">সংযোগ ও টুল</span><div class="gr"><button class="sm" id="appsBtn">🔌 অ্যাপ ও API key</button><button class="sm" id="veBtn">🎬 ভিডিও এডিট</button></div></div><div class="gs"><span class="gl">এই Avatar-এর ভিডিও</span><div class="gr g2"><button class="sm" id="mvI">🎬 Idle HD</button><button class="sm" id="mvT">🗣 Talk HD</button><button class="sm" id="mvH">😊 Happy</button><button class="sm" id="mvC">😟 Concern</button></div></div></div><div class="tabs"><button class="on" data-p="talk">Talk</button><button data-p="biz">Business</button><button data-p="ppl">Contacts</button><button data-p="tasks">Tasks</button><button data-p="mem">Memory</button><button data-p="nts">Notes</button><button data-p="docs">Docs</button><button data-p="studio">Studio</button><button data-p="more">More</button><button data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
+<button type="button" id="ksing" aria-label="গান" title="কায়রা সাথে গাইবে">🎤</button><button type="button" id="gearBtn" aria-label="Settings">⚙️</button><div id="gearP"><div id="gearTop"><button type="button" class="sm" id="lang" style="display:none">বাংলা</button><div class="gs"><span class="gl">ভয়েস</span><div class="gr"><button type="button" class="sm" id="av">Auto voice: ON</button><button type="button" class="sm" id="tgl">Wake: ON</button><button type="button" class="sm" id="vtest">🔊 Voice test</button></div></div><div class="gs"><span class="gl">Assistant Avatar</span><div class="gr av"><select id="avSel" aria-label="Assistant avatar"></select><button type="button" class="sm" id="avAdd">➕ ছবি</button></div><div class="gr"><button type="button" class="sm" id="avRen">✏️ নাম</button><button type="button" class="sm" id="avPic">🖼 ছবি বদল</button><button type="button" class="sm" id="avG" title="গলা">♀</button><button type="button" class="sm" id="avDel">🗑</button></div></div><div class="gs"><span class="gl">সংযোগ ও টুল</span><div class="gr"><button type="button" class="sm" id="appsBtn">🔌 অ্যাপ ও API key</button><button type="button" class="sm" id="veBtn">🎬 ভিডিও এডিট</button></div></div><div class="gs"><span class="gl">এই Avatar-এর ভিডিও</span><div class="gr g2"><button type="button" class="sm" id="mvI">🎬 Idle HD</button><button type="button" class="sm" id="mvT">🗣 Talk HD</button><button type="button" class="sm" id="mvH">😊 Happy</button><button type="button" class="sm" id="mvC">😟 Concern</button></div></div></div><div class="tabs"><button type="button" class="on" data-p="talk">Talk</button><button type="button" data-p="biz">Business</button><button type="button" data-p="ppl">Contacts</button><button type="button" data-p="tasks">Tasks</button><button type="button" data-p="mem">Memory</button><button type="button" data-p="nts">Notes</button><button type="button" data-p="docs">Docs</button><button type="button" data-p="studio">Studio</button><button type="button" data-p="more">More</button><button type="button" data-p="adm" id="admTab" style="display:none">Admin</button></div></div>
 
 <div class="pane on" id="talk">
 <div class="stage" id="stage"><svg class="av" viewBox="0 0 200 250">
@@ -264,31 +269,31 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <ellipse class="mo" cx="100" cy="147" rx="6" ry="2" fill="#c4545c"/></g></svg><div class="chip" id="mood">Calm</div></div>
 <div id="log"></div>
 <div id="pend" class="pend"></div>
-<div class="bar"><button class="send" id="att" title="ছবি/ভিডিও">📎</button><input type="file" id="fil" accept="image/*" multiple hidden><input id="tx" autocomplete="off"><button class="send" id="rep" title="আবার শোনান">🔊</button><button class="send" id="go">➤</button><button class="mic" id="mic">🎤</button></div>
+<div class="bar"><button type="button" class="send" id="att" title="ছবি/ভিডিও">📎</button><input type="file" id="fil" accept="image/*" multiple hidden><input id="tx" autocomplete="off"><button type="button" class="send" id="rep" title="আবার শোনান">🔊</button><button type="button" class="send" id="go">➤</button><button type="button" class="mic" id="mic">🎤</button></div>
 </div>
 
 <div class="pane" id="biz"><div class="pad">
 <div class="cards"><div class="c"><b id="tS">0</b><span id="lS"></span></div><div class="c"><b id="tE">0</b><span id="lE"></span></div><div class="c"><b id="tP">0</b><span id="lP"></span></div><div class="c"><b id="tC">0</b><span id="lC"></span></div></div>
 <div class="row"><select id="bt" style="flex:none;width:100px"><option value="sales">Sale</option><option value="expenses">Expense</option></select><input id="ba" type="number" inputmode="decimal" placeholder="Amount"></div>
-<div class="row"><input id="bn"><button class="send" id="bad">＋</button></div>
+<div class="row"><input id="bn"><button type="button" class="send" id="bad">＋</button></div>
 <h3 id="hS"></h3><div id="lsS"></div><h3 id="hE"></h3><div id="lsE"></div>
-<h3 id="hC"></h3><div class="row"><input id="cn"><input id="cp" placeholder="+8801..." inputmode="tel"></div><div class="row"><input id="cd"><button class="send" id="cad">＋</button></div><div id="lsC"></div>
+<h3 id="hC"></h3><div class="row"><input id="cn"><input id="cp" placeholder="+8801..." inputmode="tel"></div><div class="row"><input id="cd"><button type="button" class="send" id="cad">＋</button></div><div id="lsC"></div>
 </div></div>
 
 <div class="pane" id="ppl"><div class="pad">
-<div class="row"><input id="pn"><input id="pp" placeholder="+8801..." inputmode="tel"><button class="send" id="pad">＋</button></div><div id="lsP"></div></div></div>
+<div class="row"><input id="pn"><input id="pp" placeholder="+8801..." inputmode="tel"><button type="button" class="send" id="pad">＋</button></div><div id="lsP"></div></div></div>
 
 <div class="pane" id="tasks"><div class="pad">
-<div class="row"><input id="tkx" placeholder="নতুন কাজ লিখুন…" autocomplete="off"><button class="send" id="tka">＋</button></div>
+<div class="row"><input id="tkx" placeholder="নতুন কাজ লিখুন…" autocomplete="off"><button type="button" class="send" id="tka">＋</button></div>
 <div id="lsT"></div></div></div>
 
 <div class="pane" id="mem"><div class="pad">
 <div class="note">কাইরাকে যা শেখাবেন, সে এখানে মনে রাখে। পাসওয়ার্ড, OTP বা ব্যাংকের তথ্য রাখবেন না।</div>
-<div class="row"><input id="mkt" placeholder="বিষয় (যেমন: দোকানের সময়)"><input id="mkx" placeholder="কী মনে রাখব"><button class="send" id="mka">＋</button></div>
+<div class="row"><input id="mkt" placeholder="বিষয় (যেমন: দোকানের সময়)"><input id="mkx" placeholder="কী মনে রাখব"><button type="button" class="send" id="mka">＋</button></div>
 <div id="lsM"></div></div></div>
 
 <div class="pane" id="nts"><div class="pad">
-<div class="row"><input id="nkx" placeholder="নোট লিখুন…" autocomplete="off"><button class="send" id="nka">＋</button></div>
+<div class="row"><input id="nkx" placeholder="নোট লিখুন…" autocomplete="off"><button type="button" class="send" id="nka">＋</button></div>
 <div id="lsN"></div></div></div>
 
 <div class="pane" id="docs"><div class="pad">
@@ -298,20 +303,20 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div id="dcL"></div></div></div>
 
 <div class="pane" id="studio"><div class="pad">
-<div class="seg" id="stSeg"><button class="on" data-m="p">🖼 ছবি</button><button data-m="v">🎬 ভিডিও</button><button data-m="c">🛍 কম্বো</button><button data-m="o">📤 পাঠান <span id="stCnt"></span></button></div>
-<div class="row"><input id="stCmd" placeholder="কমান্ড লিখুন বা 🎤 চেপে বলুন" autocomplete="off"><button class="send" id="stGo">➤</button><button class="send" id="stMic" style="background:var(--ac2);color:#fff">🎤</button></div>
+<div class="seg" id="stSeg"><button type="button" class="on" data-m="p">🖼 ছবি</button><button type="button" data-m="v">🎬 ভিডিও</button><button type="button" data-m="c">🛍 কম্বো</button><button type="button" data-m="o">📤 পাঠান <span id="stCnt"></span></button></div>
+<div class="row"><input id="stCmd" placeholder="কমান্ড লিখুন বা 🎤 চেপে বলুন" autocomplete="off"><button type="button" class="send" id="stGo">➤</button><button type="button" class="send" id="stMic" style="background:var(--ac2);color:#fff">🎤</button></div>
 <div class="note" id="stMsg">ছবি বাছাই করে লিখুন, যেমন: "ব্যাকগ্রাউন্ড সাদা করো"। তারপর ➤ চাপুন।</div>
 
 <div class="blk" id="st_v">
-<div class="row"><button class="sm" id="stPickV">📹 ভিডিও বাছাই</button><button class="sm" id="stPickM">🎵 গান বাছাই</button><button class="sm" id="stNoM">গান বাদ</button></div>
+<div class="row"><button type="button" class="sm" id="stPickV">📹 ভিডিও বাছাই</button><button type="button" class="sm" id="stPickM">🎵 গান বাছাই</button><button type="button" class="sm" id="stNoM">গান বাদ</button></div>
 <input type="file" id="stVF" accept="video/*" hidden><input type="file" id="stMF" accept="audio/*,video/*,.mp3,.m4a,.wav,.aac,.ogg,.mov,.mp4" hidden>
 <div class="note" id="stMn"></div>
 <div id="vw" style="position:relative"><video id="stVid" controls playsinline style="max-height:34vh"></video><div id="vcap"></div></div>
-<div class="row" style="margin-top:8px"><button class="sm" id="stPrev">▶ গানসহ প্রিভিউ</button></div>
+<div class="row" style="margin-top:8px"><button type="button" class="sm" id="stPrev">▶ গানসহ প্রিভিউ</button></div>
 <div id="tl"><div id="tlF"></div><div id="tlSel"></div><div class="th" id="thA"></div><div class="th" id="thB"></div><div id="tlPh"></div></div><div class="lb"><span id="tlT">0:00.0</span><span id="tlD"></span></div>
-<div id="ccTb"><button class="on" data-t="trim"><b>✂️</b>কাট</button><button data-t="fil"><b>🎨</b>ফিল্টার</button><button data-t="spd"><b>⏩</b>গতি</button><button data-t="txt"><b>🔤</b>লেখা</button><button data-t="aud"><b>🎵</b>অডিও</button><button data-t="look"><b>✨</b>লুক</button><button data-t="sty"><b>💾</b>স্টাইল</button></div>
+<div id="ccTb"><button type="button" class="on" data-t="trim"><b>✂️</b>কাট</button><button type="button" data-t="fil"><b>🎨</b>ফিল্টার</button><button type="button" data-t="spd"><b>⏩</b>গতি</button><button type="button" data-t="txt"><b>🔤</b>লেখা</button><button type="button" data-t="aud"><b>🎵</b>অডিও</button><button type="button" data-t="look"><b>✨</b>লুক</button><button type="button" data-t="sty"><b>💾</b>স্টাইল</button></div>
 <div class="cp on" id="cp_trim">
-<div class="row"><button class="sm" id="stSetA">⇤ এখান থেকে শুরু</button><button class="sm" id="stSetB">এখানে শেষ ⇥</button></div>
+<div class="row"><button type="button" class="sm" id="stSetA">⇤ এখান থেকে শুরু</button><button type="button" class="sm" id="stSetB">এখানে শেষ ⇥</button></div>
 <div class="lb"><span>কাট (সেকেন্ড) — টাইমলাইনের হ্যান্ডেল টেনেও করা যায়</span></div>
 <div class="row"><input id="stA" type="number" inputmode="decimal" placeholder="শুরু"><input id="stB" type="number" inputmode="decimal" placeholder="শেষ"></div>
 </div>
@@ -341,10 +346,10 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 </div>
 <div class="cp" id="cp_sty">
 <div class="lb"><span>সেভ করা স্টাইল (নতুন ভিডিওতে একই এডিট)</span></div>
-<div class="row"><select id="stPre"></select><button class="sm" id="stPreUse">প্রয়োগ</button><button class="sm" id="stPreSave">💾 সেভ</button><button class="sm" id="stPreDef" title="ডিফল্ট">⭐</button><button class="sm" id="stPreDel">✕</button></div>
+<div class="row"><select id="stPre"></select><button type="button" class="sm" id="stPreUse">প্রয়োগ</button><button type="button" class="sm" id="stPreSave">💾 সেভ</button><button type="button" class="sm" id="stPreDef" title="ডিফল্ট">⭐</button><button type="button" class="sm" id="stPreDel">✕</button></div>
 </div>
-<button class="big" id="stAutoV" style="background:var(--ac);color:#06102e">✨ অটো এডিট — এক চাপে ভিডিও তৈরি</button>
-<button class="big" id="stExp">🎬 ভিডিও তৈরি করুন</button>
+<button type="button" class="big" id="stAutoV" style="background:var(--ac);color:#06102e">✨ অটো এডিট — এক চাপে ভিডিও তৈরি</button>
+<button type="button" class="big" id="stExp">🎬 ভিডিও তৈরি করুন</button>
 <div id="stPW" style="display:none"><div class="prog"><i id="stPB"></i></div><div class="note" id="stPT"></div></div>
 <div id="stOut"></div>
 </div>
@@ -352,7 +357,7 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="blk on" id="st_p">
 <div class="row"><input id="imgK" type="password" placeholder="AI ছবি এডিট: Gemini API key (ঐচ্ছিক)" autocomplete="off"></div>
 <div class="note">আরও ট্যাবে Gemini key থাকলে এখানে আবার লাগবে না। key ছাড়া সাধারণ এডিট ও অটো এডিট চলবে।</div>
-<div class="row"><button class="sm" id="pPick">🖼 ছবি বাছাই</button><button class="sm" id="pRot">⟳ ঘোরান</button><button class="sm" id="pReset">রিসেট</button></div>
+<div class="row"><button type="button" class="sm" id="pPick">🖼 ছবি বাছাই</button><button type="button" class="sm" id="pRot">⟳ ঘোরান</button><button type="button" class="sm" id="pReset">রিসেট</button></div>
 <input type="file" id="pF" accept="image/*" hidden>
 <canvas id="stCv" width="0" height="0"></canvas>
 <div class="lb"><span>উজ্জ্বলতা</span></div><input type="range" id="pB" min="-100" max="100" value="0">
@@ -360,13 +365,13 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="lb"><span>রঙের গাঢ়তা</span></div><input type="range" id="pS" min="-100" max="100" value="0">
 <div class="row"><select id="pFil"><option value="none">ফিল্টার নেই</option><option value="bw">সাদা-কালো</option><option value="warm">গরম / ভিন্টেজ</option><option value="cool">ঠান্ডা</option><option value="vivid">ভিভিড</option><option value="cine">সিনেমাটিক</option><option value="drama">ড্রামাটিক</option><option value="soft">সফট</option><option value="reel">রিল (গরম + ভিভিড)</option></select><select id="pCrop"><option value="orig">মূল মাপ</option><option value="1:1">স্কোয়ার ১:১</option><option value="4:5">৪:৫</option><option value="16:9">১৬:৯</option><option value="9:16">৯:১৬ রিলস</option></select></div>
 <div class="row"><input id="pTx" placeholder="ছবিতে লেখা"><select id="pPos" style="flex:none;width:96px"><option value="bottom">নিচে</option><option value="middle">মাঝে</option><option value="top">উপরে</option></select></div>
-<button class="big" id="pAuto" style="background:var(--ac);color:#06102e">✨ অটো এডিট — এক চাপে ছবি তৈরি</button>
-<button class="big" id="pExp">💾 ছবি তৈরি করুন</button>
+<button type="button" class="big" id="pAuto" style="background:var(--ac);color:#06102e">✨ অটো এডিট — এক চাপে ছবি তৈরি</button>
+<button type="button" class="big" id="pExp">💾 ছবি তৈরি করুন</button>
 </div>
 
 <div class="blk" id="st_c">
 <div class="note">আপনার কম্বো প্রোডাক্টের ছবি বাছাই করুন (২ থেকে ৬টি)। কায়রা সুন্দর অফার পোস্টার বানিয়ে দেবে, তারপর WhatsApp বা Facebook-এ পাঠাতে পারবেন।</div>
-<div class="row"><button class="sm" id="cbPick">🖼 প্রোডাক্টের ছবি বাছাই</button><button class="sm" id="cbClr">খালি করুন</button></div>
+<div class="row"><button type="button" class="sm" id="cbPick">🖼 প্রোডাক্টের ছবি বাছাই</button><button type="button" class="sm" id="cbClr">খালি করুন</button></div>
 <input type="file" id="cbF" accept="image/*" multiple hidden>
 <div class="thumbs" id="cbTh"></div>
 <div class="row"><input id="cbN" placeholder="কম্বোর নাম (যেমন: ঈদ স্পেশাল কম্বো)" autocomplete="off"></div>
@@ -374,18 +379,18 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="row"><input id="cbT" placeholder="প্রোডাক্টের নাম, কমা দিয়ে (ঐচ্ছিক, ছবির ক্রমে)" autocomplete="off"></div>
 <div class="row"><input id="cbW" placeholder="অর্ডারের নম্বর / ঠিকানা (ঐচ্ছিক)" autocomplete="off"></div>
 <div class="row"><select id="cbS"><option value="gold">কালো-সোনালি</option><option value="pink">গোলাপি</option><option value="green">সবুজ</option><option value="blue">নীল</option><option value="light">সাদা</option></select></div>
-<button class="big" id="cbGo">✨ পোস্টার তৈরি করুন</button>
+<button type="button" class="big" id="cbGo">✨ পোস্টার তৈরি করুন</button>
 <canvas id="cbCv" width="0" height="0" style="display:none"></canvas>
-<div class="row" id="cbAct" style="display:none"><button class="sm" id="cbSend">📤 পাঠান</button><button class="sm" id="cbDl">⬇ সেভ</button><button class="sm" id="cbCap">✍️ ক্যাপশন</button></div>
+<div class="row" id="cbAct" style="display:none"><button type="button" class="sm" id="cbSend">📤 পাঠান</button><button type="button" class="sm" id="cbDl">⬇ সেভ</button><button type="button" class="sm" id="cbCap">✍️ ক্যাপশন</button></div>
 <div class="note" id="cbCaption" style="display:none;white-space:pre-wrap"></div>
 </div>
 
 <div class="blk" id="st_o">
 <div class="note">ছবি, ভিডিও, PDF বা যেকোনো ডকুমেন্ট একসাথে বেছে একবারে পাঠান। ফোনে চাপলে WhatsApp, ইমেইল, টেলিগ্রাম সব অপশন খুলবে। Docs ট্যাব থেকেও ফাইলে "পাঠান" চাপা যায়।</div>
-<div class="row"><button class="sm" id="stAdd">＋ ফাইল যোগ</button><button class="sm" id="stClr">তালিকা খালি</button></div>
+<div class="row"><button type="button" class="sm" id="stAdd">＋ ফাইল যোগ</button><button type="button" class="sm" id="stClr">তালিকা খালি</button></div>
 <input type="file" id="stAF" multiple hidden>
 <div id="stBox"></div>
-<button class="big" id="stShare" style="background:var(--ac);color:#06102e">📤 সব পাঠান</button>
+<button type="button" class="big" id="stShare" style="background:var(--ac);color:#06102e">📤 সব পাঠান</button>
 </div>
 </div></div>
 
@@ -395,14 +400,14 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <div class="row" id="aiUr" style="display:none"><input id="aiU" placeholder="Base URL, যেমন https://api.together.xyz/v1" autocomplete="off"></div>
 <div class="row"><input id="aiK" type="password" placeholder="API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="AI API key"></div>
 <div class="row"><select id="aiModelSel" aria-label="AI মডেল বেছে নিন"></select></div>
-<div class="row"><input id="aiM" placeholder="মডেলের নাম (খালি রাখলে অটো)" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="send" id="aiS">✓</button></div>
-<div class="row"><button class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
+<div class="row"><input id="aiM" placeholder="মডেলের নাম (খালি রাখলে অটো)" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="send" id="aiS">✓</button></div>
+<div class="row"><button type="button" class="sm" id="aiT">পরীক্ষা করুন</button></div><div class="note" id="aiR">key শুধু এই ডিভাইসের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। অন্যের ডিভাইসে key দেবেন না, আর খরচের সীমা দেওয়া key ব্যবহার করুন।</div></div>
 <h3>GPU সার্ভার (lip-sync)</h3><div class="row"><input id="gpuU" placeholder="https://....trycloudflare.com/lipsync?key=..." autocomplete="off"></div><h3>ভয়েস</h3><div class="note" id="vcSt"></div><div class="note" id="vcHelp">শুদ্ধ বাংলার জন্য ElevenLabs বেছে API key ও Voice ID দিন। key শুধু এই ফোনের ব্রাউজারে থাকে, কোথাও পাঠানো হয় না — শুধু ভয়েস বানাতে ElevenLabs-এ যায়।</div><div class="row"><select id="vcP"><option value="auto">ক্লাউড ভয়েস: অটো</option><option value="gemini">Gemini ভয়েস — ফ্রি</option><option value="elevenlabs">ElevenLabs ভয়েস (শুদ্ধ বাংলা) — ফ্রি</option></select></div>
 <div class="row"><input id="vcK" type="password" placeholder="ভয়েসের API key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ভয়েসের API key"></div>
 <div class="row"><input id="vcE" placeholder="ElevenLabs Voice ID (শুধু ElevenLabs-এর জন্য)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ElevenLabs Voice ID"></div>
 <div class="row"><button class="sm" id="vcClear" type="button">ভয়েস key মুছুন</button></div>
 <div class="row"><select id="vcV" aria-label="ফোনের বাংলা ভয়েস"></select></div>
-<div class="row"><select id="vcR"><option value="0.7">খুব ধীর</option><option value="0.85">ধীর ও পরিষ্কার</option><option value="1">স্বাভাবিক</option><option value="1.15">দ্রুত</option></select><button class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
+<div class="row"><select id="vcR"><option value="0.7">খুব ধীর</option><option value="0.85">ধীর ও পরিষ্কার</option><option value="1">স্বাভাবিক</option><option value="1.15">দ্রুত</option></select><button type="button" class="sm" id="vcT">ভয়েস পরীক্ষা করুন</button></div>
 <audio id="vcA" controls playsinline style="width:100%;margin:6px 0"></audio>
 <h3>সংযোগ</h3>
 <div class="li"><span>Google (Gmail · Drive · Calendar)</span><span class="no">সংযুক্ত নয়</span></div>
@@ -412,7 +417,7 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <h3>আমার অ্যাপ / ওয়েব অ্যাপ</h3>
 <div class="row"><input id="maN" placeholder="নাম (যেমন: দোকান)"></div>
 <div class="row"><input id="maU" placeholder="অ্যাপের লিংক (https://...)" inputmode="url"></div>
-<div class="row"><input id="maW" placeholder="ওয়েবহুক/API লিংক (ঐচ্ছিক)" inputmode="url"><button class="send" id="maA">+</button></div>
+<div class="row"><input id="maW" placeholder="ওয়েবহুক/API লিংক (ঐচ্ছিক)" inputmode="url"><button type="button" class="send" id="maA">+</button></div>
 <div id="maL"></div>
 <div class="note">বলুন: "দোকান খোলো" — লিংক খুলে দেবে। ওয়েবহুক দিলে: "দোকানে পাঠাও: আজকের অর্ডার ৫টা" — আপনার অনুমতি নিয়ে JSON পাঠাবে। লিংক শুধু এই ডিভাইসে থাকে, গোপন key এখানে দেবেন না।</div>
 <h3>Kaira API (অন্য সফটওয়্যার সংযোগ)</h3>
@@ -434,22 +439,22 @@ body.kph #kv,body.kph #kvi,body.kph #kvh,body.kph #kvc,body.kph #klip{visibility
 <h3>নিরাপত্তা</h3>
 <div class="li"><span>মেসেজ পাঠানো, পোস্ট, কেনাকাটা, টাকা লেনদেন, ফাইল মোছার আগে আপনার অনুমতি লাগবে</span><span class="ok">ON</span></div>
 <div class="note">কাজ, নোট আর মেমোরি এই ডিভাইসে থাকে। ক্লাউডে সংযুক্ত থাকলে (Contacts ট্যাবে) সব ডিভাইসে সিঙ্ক হয়।</div>
-<button class="dn" id="lgo">লগআউট</button> <button class="dn" id="erase">কাজ, মেমোরি আর নোট মুছে ফেলুন</button>
+<button type="button" class="dn" id="lgo">লগআউট</button> <button type="button" class="dn" id="erase">কাজ, মেমোরি আর নোট মুছে ফেলুন</button>
 </div></div>
 
 <div class="pane" id="adm"><div class="pad">
 <div class="note" id="admWho"></div>
 <h3>নতুন ইউজার</h3>
 <div class="row"><input id="auE" type="email" placeholder="ইমেইল" autocomplete="off"></div>
-<div class="row"><input id="auP" type="text" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="off"><button class="send" id="auA">＋</button></div>
+<div class="row"><input id="auP" type="text" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="off"><button type="button" class="send" id="auA">＋</button></div>
 <h3>ইউজার তালিকা</h3><div id="auL"></div>
-<button class="dn" id="lgo2">লগআউট</button>
+<button type="button" class="dn" id="lgo2">লগআউট</button>
 </div></div>
 
 <div id="login"><div class="box"><div class="klogo"></div><h2>KAIRA</h2><div class="note">চালিয়ে যেতে লগইন করুন।</div>
 <input id="lgE" type="email" placeholder="ইমেইল" autocomplete="username">
 <input id="lgP" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
-<button class="lgb" id="lgB">লগইন</button><div class="lgm" id="lgM"></div></div></div>
+<button type="button" class="lgb" id="lgB">লগইন</button><div class="lgm" id="lgM"></div></div></div>
 
 <script>
 (() => {
@@ -978,7 +983,7 @@ const Call = (() => {
   css.textContent = '#kcall{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 136px);z-index:30;width:44px;height:44px;border-radius:50%;border:0;background:#2fbf71;color:#fff;font-size:20px}#kcbar{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:40;display:none;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:30px;background:rgba(20,20,22,.78);color:#fff;font-size:15px}#kcbar button{width:40px;height:40px;border-radius:50%;border:0;font-size:18px;background:rgba(255,255,255,.18);color:#fff}#kcbar #kcend{background:#e5392f}body.incall #kcbar{display:flex}body.incall #kcall,body.incall #kcam{display:none}body.incall #kcamv{left:auto;right:12px;top:calc(env(safe-area-inset-top,0px) + 64px);width:112px;height:150px}body:not(.kon) #kcall,body:not(.kon) #kcbar{display:none!important}';
   const call = document.createElement('button'); call.id = 'kcall'; call.textContent = '📞'; call.title = 'Live AI call'; call.setAttribute('aria-label', 'Kaira live AI call শুরু করুন');
   const bar = document.createElement('div'); bar.id = 'kcbar';
-  bar.innerHTML = '<span id="kct">0:00</span><span id="kcstate">লাইভ</span><button id="kcmute" aria-label="Mute">🎙</button><button id="kcend" aria-label="End call">✕</button>';
+  bar.innerHTML = '<span id="kct">0:00</span><span id="kcstate">লাইভ</span><button type="button" id="kcmute" aria-label="Mute">🎙</button><button type="button" id="kcend" aria-label="End call">✕</button>';
   css.textContent += '#klivecap{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:35;display:none;text-align:center;color:#fff;font-size:17px;font-weight:600;line-height:1.45;text-shadow:0 1px 8px #000,0 0 3px #000;pointer-events:none}body.incall #klivecap{display:block}#kcstate{font-size:13px;background:rgba(47,191,113,.85);padding:3px 10px;border-radius:20px}';
   const cap = document.createElement('div'); cap.id = 'klivecap'; cap.setAttribute('aria-live', 'polite');
   document.head.appendChild(css); document.body.append(call, bar, cap);
@@ -1152,7 +1157,7 @@ window.Cap = (() => {
 window.GS = (() => {
   const INTENT = /গুগল|google|সার্চ করো|সার্চ কর|search|আজকের|দাম কত|price|খবর|news|আবহাওয়া|weather|ফলাফল|রেজাল্ট|স্কোর|score|রেট কত|সর্বশেষ|latest|কত তারিখ|কে জিতল/i;
   const box = document.createElement('div'); box.id = 'kgs';
-  box.innerHTML = '<div class="gh"><b>Google থেকে</b><button id="kgsx" aria-label="Close">✕</button></div><div class="gq"></div><div class="ga"></div><div class="gl2"></div><a class="go" target="_blank" rel="noopener">Google-এ খুলুন</a>';
+  box.innerHTML = '<div class="gh"><b>Google থেকে</b><button type="button" id="kgsx" aria-label="Close">✕</button></div><div class="gq"></div><div class="ga"></div><div class="gl2"></div><a class="go" target="_blank" rel="noopener">Google-এ খুলুন</a>';
   document.body.appendChild(box);
   const q$ = s => box.querySelector(s); q$('#kgsx').onclick = () => box.classList.remove('on');
   function key() {
@@ -1249,7 +1254,7 @@ window.kSys = b => {
     const act = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
     if (q) run(q); else if (call) Call.start(); else if (sing) run('একটা গান গাও'); else if (mic) listen('manual');
     if (!act) {
-      const hint = document.createElement('div'); hint.id = 'ktoast'; hint.className = 'on'; hint.textContent = 'শুনতে স্ক্রিনে একবার ট্যাপ করুন'; document.body.appendChild(hint); setTimeout(() => hint.classList.remove('on'), 5000);
+      const hint = document.getElementById('ktoast') || document.createElement('div'); hint.id = 'ktoast'; hint.className = 'on'; hint.textContent = 'শুনতে স্ক্রিনে একবার ট্যাপ করুন'; document.body.appendChild(hint); setTimeout(() => hint.classList.remove('on'), 5000);
       const once = () => { ['touchend', 'click'].forEach(e => document.removeEventListener(e, once, true)); if (q) setTimeout(() => { try { $('rep').click(); } catch (e) {} }, 900); };
       ['touchend', 'click'].forEach(e => document.addEventListener(e, once, true));
     }
@@ -1310,9 +1315,9 @@ window.Apps = (() => {
   function fields() { const k = box.querySelector('#kat').value, d = box.querySelector('#kaf'); d.innerHTML = '<div class="small">' + esc(T[k].hint) + '</div><input id="kan" placeholder="অ্যাপের নাম (যেমন ' + esc(T[k].n.split(' ')[0]) + ')">' + T[k].f.map(x => '<input data-f="' + x[0] + '" placeholder="' + esc(x[1]) + '" autocomplete="off">').join(''); }
   function render() {
     const apps = load();
-    box.innerHTML = '<button class="x" id="kax">✕</button><h2>🔌 অ্যাপ ও API key</h2><div class="small">অন্য অ্যাপের key বসালে Kaira তাদের হয়ে কাজ করবে, যেমন: "টেলিগ্রামে লেখো কাল দেখা হবে"। key শুধু এই ফোনে থাকে, AI-কে পাঠানো হয় না। লেখা পাঠানোর আগে Kaira আপনার অনুমতি চাইবে।</div>'
-      + apps.map((a, i) => '<div class="card"><b>' + esc(a.name) + '</b> <span class="small">(' + esc(T[a.kind].n) + ')</span><div><button class="b b2" data-t="' + i + '">টেস্ট</button><button class="b b2" data-d="' + i + '">মুছুন</button></div></div>').join('')
-      + '<div class="card"><b>নতুন অ্যাপ যোগ করুন</b><select id="kat">' + Object.keys(T).map(k => '<option value="' + k + '">' + T[k].n + '</option>').join('') + '</select><div id="kaf"></div><button class="b" id="kasv">সংযুক্ত করুন</button></div>'
+    box.innerHTML = '<button type="button" class="x" id="kax">✕</button><h2>🔌 অ্যাপ ও API key</h2><div class="small">অন্য অ্যাপের key বসালে Kaira তাদের হয়ে কাজ করবে, যেমন: "টেলিগ্রামে লেখো কাল দেখা হবে"। key শুধু এই ফোনে থাকে, AI-কে পাঠানো হয় না। লেখা পাঠানোর আগে Kaira আপনার অনুমতি চাইবে।</div>'
+      + apps.map((a, i) => '<div class="card"><b>' + esc(a.name) + '</b> <span class="small">(' + esc(T[a.kind].n) + ')</span><div><button type="button" class="b b2" data-t="' + i + '">টেস্ট</button><button type="button" class="b b2" data-d="' + i + '">মুছুন</button></div></div>').join('')
+      + '<div class="card"><b>নতুন অ্যাপ যোগ করুন</b><select id="kat">' + Object.keys(T).map(k => '<option value="' + k + '">' + T[k].n + '</option>').join('') + '</select><div id="kaf"></div><button type="button" class="b" id="kasv">সংযুক্ত করুন</button></div>'
       + '<div class="card"><b>🤖 Kaira-র AI key কোথায় পাবেন</b><div class="small">Kaira-র নিজের কোনো key নেই, নিজের account থেকে key নিতে হয়। বিনামূল্যে শুরু করা যায়:<br>• <a target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">Gemini</a>: চ্যাট, ভয়েস, মাইক, ছবি এডিট, Google সার্চ সব চলে<br>• <a target="_blank" rel="noopener" href="https://console.groq.com/keys">Groq</a> ও <a target="_blank" rel="noopener" href="https://openrouter.ai/keys">OpenRouter</a>: দ্রুত চ্যাট<br>"আরও" ট্যাবে একটার পর একটা key বসান। একটার ক্রেডিট বা কোটা শেষ হলে Kaira নিজে পরেরটায় চলে যায়। মোট ৬টা পর্যন্ত।</div></div>';
     box.querySelector('#kax').onclick = () => box.classList.remove('on'); box.querySelector('#kat').onchange = fields; fields();
     box.querySelector('#kasv').onclick = () => {
@@ -1350,7 +1355,7 @@ window.Apps = (() => {
 })();
 window.VEdit = (() => {
   const box = document.createElement('div'); box.id = 'kve'; box.className = 'kov'; document.body.appendChild(box);
-  box.innerHTML = '<button class="x" id="kvx">✕</button><h2>🎬 ভিডিও অটো-এডিট</h2><div class="card"><input type="file" id="vef" accept="video/*"><video id="vep" playsinline controls muted></video></div><div class="card"><div class="small">স্টাইল</div><select id="ves"><option value="auto">অটো (Kaira বেছে নেবে)</option><option value="cine">সিনেমাটিক</option><option value="warm">সোনালি গরম</option><option value="vivid">উজ্জ্বল রঙিন</option><option value="bw">সাদা-কালো</option></select><div class="small">গান</div><select id="vem"><option value="kaira">Kaira-র সুর</option><option value="file">আমার গান (ফাইল)</option><option value="none">গান ছাড়া</option></select><input type="file" id="vemf" accept="audio/*" style="display:none"><input id="vec" placeholder="ক্যাপশন (ঐচ্ছিক)"><div class="small">ভিডিওর আসল voice একই থাকে। গান আস্তে বাজে আর কেউ কথা বললে আরও কমে যায়।</div></div><button class="b" id="veg">✨ এডিট শুরু</button><div class="small" id="vet"></div><div id="ver"></div>';
+  box.innerHTML = '<button type="button" class="x" id="kvx">✕</button><h2>🎬 ভিডিও অটো-এডিট</h2><div class="card"><input type="file" id="vef" accept="video/*"><video id="vep" playsinline controls muted></video></div><div class="card"><div class="small">স্টাইল</div><select id="ves"><option value="auto">অটো (Kaira বেছে নেবে)</option><option value="cine">সিনেমাটিক</option><option value="warm">সোনালি গরম</option><option value="vivid">উজ্জ্বল রঙিন</option><option value="bw">সাদা-কালো</option></select><div class="small">গান</div><select id="vem"><option value="kaira">Kaira-র সুর</option><option value="file">আমার গান (ফাইল)</option><option value="none">গান ছাড়া</option></select><input type="file" id="vemf" accept="audio/*" style="display:none"><input id="vec" placeholder="ক্যাপশন (ঐচ্ছিক)"><div class="small">ভিডিওর আসল voice একই থাকে। গান আস্তে বাজে আর কেউ কথা বললে আরও কমে যায়।</div></div><button type="button" class="b" id="veg">✨ এডিট শুরু</button><div class="small" id="vet"></div><div id="ver"></div>';
   const $ = i => box.querySelector('#' + i); let busy = false;
   $('kvx').onclick = () => box.classList.remove('on'); $('vem').onchange = () => { $('vemf').style.display = $('vem').value === 'file' ? 'block' : 'none'; };
   $('vef').onchange = () => { const f = $('vef').files[0]; if (f) { $('vep').src = URL.createObjectURL(f); } };
@@ -1403,7 +1408,7 @@ window.VEdit = (() => {
     try {
       const blob = await make(f, { preset: $('ves').value, music: $('vem').value, musicFile: $('vemf').files[0], caption: $('vec').value.trim() });
       const url = URL.createObjectURL(blob), ext = /mp4/.test(blob.type) ? 'mp4' : 'webm', file = new File([blob], 'kaira-edit.' + ext, { type: blob.type });
-      $('ver').innerHTML = '<div class="card"><video controls playsinline src="' + url + '"></video><button class="b" id="ves2">💾 সেভ / শেয়ার</button></div>';
+      $('ver').innerHTML = '<div class="card"><video controls playsinline src="' + url + '"></video><button type="button" class="b" id="ves2">💾 সেভ / শেয়ার</button></div>';
       $('ves2').onclick = async () => { try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Kaira edit' }); return; } } catch (e) {} const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); };
       $('vet').textContent = 'হয়ে গেছে ✓'; window.__veLast = blob; try { say('আপনার ভিডিও এডিট হয়ে গেছে।', null, 'happy'); } catch (e) {}
     } catch (e) { $('vet').textContent = 'এডিট হয়নি: ' + String(e.message || e).slice(0, 80); }
@@ -2112,7 +2117,7 @@ async function gpuClip(wav) {
 }
 let ttsOK = true, ttsBusy = false, ttsQ = [], curRes = null, lastTtsErr = '', lastTtsInfo = '', lastUrl = '', lastTtsStatus = 0;
 aud.volume = 1; aud.muted = false;
-const cloudOn = () => ttsOK && (!!sess || (store.get('vprov','auto') === 'elevenlabs' && !!String(store.get('vkey','')||'').trim() && !!String(store.get('vvoiceid','cgSgspJ2msm6clMCkdW9')||'').trim()));
+const cloudOn = () => { if (!ttsOK) return false; if (sess) return true; const prov = store.get('vprov','auto'), vk = String(store.get('vkey','')||'').trim(), vid = String(store.get('vvoiceid','cgSgspJ2msm6clMCkdW9')||'').trim(), cfg = store.get('ai', null); if (prov === 'elevenlabs') return !!(vk && vid); if (prov === 'gemini' || prov === 'openai') return !!(vk || (cfg && cfg.key && cfg.p === prov)); return !!(cfg && cfg.key && (cfg.p === 'gemini' || cfg.p === 'openai')); };
 const scrub = e => String(e || '').replace(/(sk[-_]|AIza|AQ\.|xi-api-key|Bearer\s+)[A-Za-z0-9._\-]{8,}/gi, '$1•••');
 const shortErr = e => { e = scrub(e); console.warn('TTS error:', e);
   if (/quota|429|exceed|billing|rate/i.test(e)) return 'ক্লাউড ভয়েসের কোটা শেষ';
@@ -2181,7 +2186,7 @@ async function ttsFetch(text) {
   else if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
   else if (prov === 'gemini') { const k = vk || own('gemini'); if (k) return ttsGemini(text, k); }
   else if (prov === 'gemini' || prov === 'openai') return { ok: false, status: 0, j: { error: 'ভয়েসের API key দিন, অথবা অটো বেছে নিন' } };
-  else { if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
+  else { if (vk && /^sk[_-]/.test(vk)) { const vid = String(store.get('vvoiceid', 'cgSgspJ2msm6clMCkdW9') || 'cgSgspJ2msm6clMCkdW9').trim(); if (vid) return ttsElevenLabs(text, vk, vid); } if (vk && /^(AIza|AQ\.)/.test(vk)) return ttsGemini(text, vk); if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
   if (!sess) return { ok: false, status: 0, j: { error: 'ভয়েস সেট করা নেই। আরও ট্যাবে ElevenLabs key দিন' } };
   return callFn({ tts: text });
 }
@@ -2864,7 +2869,7 @@ let greeted = false;
 function greet() { if (greeted || !sess) return; greeted = true; /* greeting is handled by Greet */ }
 setTimeout(() => { if (sess) { greet(); setTimeout(() => { if (!speechSynthesis.speaking && !talking) greeted = false; }, 1500); } }, 900);
 document.addEventListener('pointerdown', () => setTimeout(greet, 250), { once: true });
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {scope: './'}).catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {scope: './'}).then(r => { try { r.update(); } catch (e) {} }).catch(() => { try { setStatus('অফলাইন মোড চালু হয়নি, তবে Kaira অনলাইনে চলবে।'); } catch (e) {} });
 })();
 
 </script>
@@ -3995,7 +4000,7 @@ box.innerHTML='<b style="font-size:18px">🛍️ ROYAL GIFT BOX SA — কাই
 +'<div id="shopLogin"><p>দোকানের অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। একবার লগইন করলে মনে থাকবে।</p>'
 +'<input id="shEmail" type="email" placeholder="ইমেইল" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
 +'<input id="shPass" type="password" placeholder="পাসওয়ার্ড" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
-+'<button id="shLoginBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:#ec4899;color:#fff;font-weight:700">লগইন</button></div>'
++'<button type="button" id="shLoginBtn" style="width:100%;padding:12px;border:0;border-radius:12px;background:#ec4899;color:#fff;font-weight:700">লগইন</button></div>'
 +'<div id="shopMain" style="display:none">'
 +'<h3>🎁 নতুন প্রোডাক্ট যোগ</h3>'
 +'<input id="shName" placeholder="প্রোডাক্টের নাম" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
@@ -4003,13 +4008,13 @@ box.innerHTML='<b style="font-size:18px">🛍️ ROYAL GIFT BOX SA — কাই
 +'<select id="shCat" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0"><option value="combo">🎁 সারপ্রাইজ গিফট কম্বো</option><option value="anniv">💑 অ্যানিভার্সারি গিফট</option><option value="bday">🎂 বার্থডে গিফট</option><option value="choco">🍫 চকলেট বুকে</option><option value="flower">💐 ফুলের বুকে</option><option value="shirt">👔 শার্ট</option><option value="panjabi">👘 পাঞ্জাবি</option><option value="polo">👕 পোলো টি-শার্ট</option><option value="watch">⌚ ওয়াচ</option><option value="wallet">👛 ওয়ালেট</option><option value="perfume">🧴 পারফিউম</option><option value="sunglass">🕶️ সানগ্লাস</option><option value="hoodie">🧥 হুডি</option><option value="jacket">🧥 জ্যাকেট</option><option value="blazer">🤵 ব্লেজার</option></select>'
 +'<input id="shPhoto" type="file" accept="image/*" style="width:100%;margin:8px 0">'
 +'<textarea id="shDesc" rows="3" placeholder="বিবরণ — কাইরা লিখে দিবে, চাইলে নিজে বদলাতে পারবেন" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0"></textarea>'
-+'<button id="shDescBtn" style="width:49%;padding:12px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-weight:700">✨ কাইরা বিবরণ লিখুক</button> '
-+'<button id="shAddBtn" style="width:49%;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:700">✅ শপে যোগ করুন</button>'
++'<button type="button" id="shDescBtn" style="width:49%;padding:12px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-weight:700">✨ কাইরা বিবরণ লিখুক</button> '
++'<button type="button" id="shAddBtn" style="width:49%;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:700">✅ শপে যোগ করুন</button>'
 +'<h3>🚚 আজকের ডেলিভারি অর্ডার</h3>'
-+'<button id="shRiyadh" style="width:49%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">🏙️ আজ Riyadh</button> '
-+'<button id="shOut" style="width:49%;padding:12px;border:0;border-radius:12px;background:#ea580c;color:#fff;font-weight:700">🚚 Riyadh-এর বাইরে</button>'
++'<button type="button" id="shRiyadh" style="width:49%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">🏙️ আজ Riyadh</button> '
++'<button type="button" id="shOut" style="width:49%;padding:12px;border:0;border-radius:12px;background:#ea580c;color:#fff;font-weight:700">🚚 Riyadh-এর বাইরে</button>'
 +'<div id="shOrders" style="margin-top:12px"></div>'
-+'<button id="shLogout" style="margin-top:14px;padding:9px 14px;border:0;border-radius:12px;background:#444;color:#fff">লগআউট</button></div>'
++'<button type="button" id="shLogout" style="margin-top:14px;padding:9px 14px;border:0;border-radius:12px;background:#444;color:#fff">লগআউট</button></div>'
 +'<p id="shMsg"></p>';
 document.body.append(btn,box);
 var $=function(i){return document.getElementById(i)},msg=function(t){$('shMsg').textContent=t};
@@ -4044,7 +4049,7 @@ var title=riyadh?'🏙️ আজ Riyadh City':'🚚 আজ Riyadh-এর বা�
 var total=list.reduce(function(s,o){return s+(o.total||0)},0);
 var html='<b>'+title+': '+list.length+'টি অর্ডার · মোট ৳'+total+'</b>';
 list.forEach(function(o){html+='<div style="border:1px solid #555;border-radius:14px;padding:10px;margin:10px 0"><b>'+(o.rname||o.name||'')+'</b> · '+(o.city||'')+'<br>📱 '+(o.rphone||o.phone||'')+'<br>📍 '+(o.address||'')+'<br>💰 মোট ৳'+(o.total||0)+' · অগ্রিম ৳'+(o.advance||0)+' · বাকি ৳'+(o.due||0)+' · '+(o.status||'');
-(o.items||[]).forEach(function(it){html+='<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+(it.img?'<img src="'+it.img+'" style="width:56px;height:56px;object-fit:cover;border-radius:10px">':'🎁')+'<span>'+(it.name||'')+' ×'+(it.qty||1)+'<br>৳'+(it.price||0)+'</span></div>'});
+(o.items||[]).forEach(function(it){html+='<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+(it.img?'<img alt="" src="'+it.img+'" style="width:56px;height:56px;object-fit:cover;border-radius:10px">':'🎁')+'<span>'+(it.name||'')+' ×'+(it.qty||1)+'<br>৳'+(it.price||0)+'</span></div>'});
 html+='</div>'});
 if(!list.length)html+='<p>আজ এই এলাকায় কোনো ডেলিভারি অর্ডার নেই।</p>';
 $('shOrders').innerHTML=html;msg('');
@@ -4065,10 +4070,10 @@ box.innerHTML='<b style="font-size:18px">📩 Facebook Page ও WhatsApp মে�
 +'<p>Facebook Page-এর মেসেজ দেখতে Page ID ও Page Access Token দিন। Token শুধু এই ফোনে থাকবে।</p>'
 +'<input id="fbPageId" placeholder="Facebook Page ID" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
 +'<input id="fbToken" type="password" placeholder="Page Access Token" style="width:100%;box-sizing:border-box;padding:11px;border-radius:12px;margin:5px 0">'
-+'<button id="fbList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">👥 কারা মেসেজ করেছে দেখাও</button>'
++'<button type="button" id="fbList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">👥 কারা মেসেজ করেছে দেখাও</button>'
 +'<div id="fbOut" style="margin-top:12px"></div>'
 +'<h3 style="margin-top:16px">💬 WhatsApp মেসেজ</h3><p>Webhook server বসানোর পর WhatsApp-এ যারা মেসেজ করেছে তাদের নাম, নম্বর ও শেষ মেসেজ এখানে দেখাবে। আগে 🛍️ শপ-এ লগইন থাকতে হবে।</p>'
-+'<button id="waList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:700">💬 WhatsApp-এ কারা মেসেজ করেছে দেখাও</button>'
++'<button type="button" id="waList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-weight:700">💬 WhatsApp-এ কারা মেসেজ করেছে দেখাও</button>'
 +'<div id="waOut" style="margin-top:12px"></div>'
 +'<p id="fbMsg"></p>';
 document.body.append(btn,box);
@@ -4156,19 +4161,22 @@ window.KairaNotify={alert:alertBoss,check:tick};
 (function(){
 var css=document.createElement('style');
 css.textContent='@keyframes kFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}'
-+'.kGlass{width:58px!important;height:58px!important;border-radius:50%!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.65)!important;color:#fff!important;animation:kFloat 3.2s ease-in-out infinite;transition:left .18s ease,top .18s ease,transform .25s ease;touch-action:none}'
++'.kGlass{width:58px!important;height:58px!important;border-radius:50%!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;font-size:26px!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.65)!important;color:#fff!important;animation:kFloat 3.2s ease-in-out infinite;transition:transform .25s ease;touch-action:none}'
 +'.kGlass:active{animation:none;transform:scale(1.12)}';
 document.head.appendChild(css);
 function make(el,icon,label,bg,key,delay){
- if(!el)return;el.classList.add('kGlass');el.textContent=icon;el.title=label;el.setAttribute('aria-label',label);
+ if(!el)return;el.type='button';el.classList.add('kGlass');el.textContent=icon;el.title=label;el.setAttribute('aria-label',label);
  el.style.background=bg;el.style.animationDelay=delay;
- try{var pos=JSON.parse(localStorage.getItem(key)||'null');if(pos){el.style.left=pos.x+'px';el.style.top=pos.y+'px';el.style.right='auto';el.style.bottom='auto'}}catch(e){}
+ function clampPos(){if(!el.style.left)return;var x=Math.max(4,Math.min(innerWidth-52,parseInt(el.style.left)||4)),y=Math.max(4,Math.min(innerHeight-52,parseInt(el.style.top)||4));el.style.left=x+'px';el.style.top=y+'px'}
+ try{var pos=JSON.parse(localStorage.getItem(key)||'null');if(pos&&isFinite(pos.x)&&isFinite(pos.y)){el.style.left=pos.x+'px';el.style.top=pos.y+'px';el.style.right='auto';el.style.bottom='auto';clampPos()}}catch(e){}
+ addEventListener('resize',clampPos);addEventListener('orientationchange',function(){setTimeout(clampPos,250)});
  var sx,sy,ox,oy,moved=false;
  el.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;var r=el.getBoundingClientRect();ox=r.left;oy=r.top;moved=false;try{el.setPointerCapture(e.pointerId)}catch(err){}});
  el.addEventListener('pointermove',function(e){if(sx===undefined)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>8)moved=true;
   if(moved){el.style.left=Math.max(4,Math.min(innerWidth-62,ox+dx))+'px';el.style.top=Math.max(4,Math.min(innerHeight-62,oy+dy))+'px';el.style.right='auto';el.style.bottom='auto'}});
  el.addEventListener('pointerup',function(){if(moved){try{localStorage.setItem(key,JSON.stringify({x:parseInt(el.style.left),y:parseInt(el.style.top)}))}catch(err){}
   el.dataset.dragged='1';setTimeout(function(){delete el.dataset.dragged},350)}sx=undefined});
+ el.addEventListener('pointercancel',function(){sx=undefined;moved=false});
  el.addEventListener('click',function(e){if(el.dataset.dragged){e.preventDefault();e.stopPropagation()}},true);
 }
 var shop=document.getElementById('shopBtn');
@@ -4185,7 +4193,7 @@ if(noti){var obs=new MutationObserver(function(){if(noti.textContent.includes('�
 (function(){
 var css=document.createElement('style');
 css.textContent='.kGlass{width:44px!important;height:44px!important;font-size:20px!important;background:rgba(255,255,255,.16)!important;backdrop-filter:blur(16px) saturate(150%)!important;-webkit-backdrop-filter:blur(16px) saturate(150%)!important;border:1px solid rgba(255,255,255,.65)!important}'
-+'#kCaption{position:fixed;left:14px;right:14px;bottom:120px;z-index:10001;max-width:520px;margin:auto;background:rgba(20,10,40,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.65;text-align:center;display:none;box-shadow:0 14px 40px rgba(0,0,0,.45)}'
++'#kCaption{position:fixed;left:14px;right:14px;bottom:120px;z-index:10001;max-width:520px;margin:auto;background:rgba(20,10,40,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:18px;padding:16px 18px;font-size:18px;line-height:1.65;text-align:center;display:none;pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.45)}'
 +'.kClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font-size:16px;cursor:pointer;z-index:2}';
 document.head.appendChild(css);
 /* caption overlay: full reply text, auto remove 4s */
@@ -4194,13 +4202,13 @@ function showCap(t){if(!t)return;cap.textContent=t;cap.style.display='block';cle
 var origSay=window.KairaSay;
 window.KairaSay=function(t){showCap(t);if(origSay)origSay(t)};
 /* close X on shop + message panels */
-['shopBox'].forEach(function(id){var b=document.getElementById(id);if(b&&!b.querySelector('.kClose')){var x=document.createElement('button');x.className='kClose';x.textContent='✕';x.onclick=function(){b.style.display='none'};b.appendChild(x)}});
-document.querySelectorAll('div').forEach(function(d){if(d.textContent&&d.textContent.includes('Facebook Page ও WhatsApp মেসেজ')&&d.style&&d.style.position==='fixed'&&!d.querySelector('.kClose')){var x=document.createElement('button');x.className='kClose';x.textContent='✕';x.onclick=function(){d.style.display='none'};d.appendChild(x)}});
+['shopBox'].forEach(function(id){var b=document.getElementById(id);if(b&&!b.querySelector('.kClose')){var x=document.createElement('button');x.className='kClose';x.type='button';x.setAttribute('aria-label','বন্ধ করুন');x.textContent='✕';x.onclick=function(){b.style.display='none'};b.appendChild(x)}});
+document.querySelectorAll('div').forEach(function(d){if(d.textContent&&d.textContent.includes('Facebook Page ও WhatsApp মেসেজ')&&d.style&&d.style.position==='fixed'&&!d.querySelector('.kClose')){var x=document.createElement('button');x.className='kClose';x.type='button';x.setAttribute('aria-label','বন্ধ করুন');x.textContent='✕';x.onclick=function(){d.style.display='none'};d.appendChild(x)}});
 /* order / message commands from text box */
 var SB='https://yiewhwcobngvscavalrv.supabase.co',KEY='sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH';
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function panel(html){var d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 10px 110px 10px;z-index:10000;max-width:480px;margin:auto;background:rgba(27,16,48,.92);backdrop-filter:blur(16px);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:18px;padding:16px;max-height:66vh;overflow:auto;font-size:15px;line-height:1.65';
-d.innerHTML=html;var x=document.createElement('button');x.className='kClose';x.textContent='✕';x.onclick=function(){d.remove()};d.appendChild(x);document.body.appendChild(d);return d}
+d.innerHTML=html;var x=document.createElement('button');x.className='kClose';x.type='button';x.setAttribute('aria-label','বন্ধ করুন');x.textContent='✕';x.onclick=function(){d.remove()};d.appendChild(x);document.body.appendChild(d);return d}
 async function ordersCmd(riyadh){
  try{var r=await fetch(SB+'/rest/v1/orders?select=*&order=created_at.desc&limit=200',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});
  var list=await r.json();if(!Array.isArray(list))throw new Error('login');
@@ -4209,7 +4217,7 @@ async function ordersCmd(riyadh){
  var title=riyadh===null?'আজকের সব অর্ডার':riyadh?'আজ Riyadh City অর্ডার':'আজ Riyadh-এর বাইরের অর্ডার';
  var html='<b>'+title+': '+list.length+'টি · মোট ৳'+total+'</b>';
  list.forEach(function(o){html+='<div style="border:1px solid #555;border-radius:14px;padding:10px;margin:10px 0"><b>'+(o.rname||o.name||'')+'</b> · '+(o.city||'')+'<br>📱 '+(o.rphone||o.phone||'')+'<br>💰 মোট ৳'+(o.total||0)+' · বাকি ৳'+(o.due||0);
- (o.items||[]).forEach(function(it){html+='<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+(it.img?'<img src="'+it.img+'" style="width:52px;height:52px;object-fit:cover;border-radius:10px">':'🎁')+'<span>'+(it.name||'')+' ×'+(it.qty||1)+'<br>৳'+(it.price||0)+'</span></div>'});
+ (o.items||[]).forEach(function(it){html+='<div style="display:flex;gap:10px;align-items:center;margin-top:8px">'+(it.img?'<img alt="" src="'+it.img+'" style="width:52px;height:52px;object-fit:cover;border-radius:10px">':'🎁')+'<span>'+(it.name||'')+' ×'+(it.qty||1)+'<br>৳'+(it.price||0)+'</span></div>'});
  html+='</div>'});
  if(!list.length)html+='<p>আজ কোনো অর্ডার নেই।</p>';
  panel(html);window.KairaSay(title+' '+list.length+'টি, মোট '+total+' টাকা।');
@@ -4256,17 +4264,12 @@ window.KairaCmd={orders:ordersCmd,fb:fbCmd,handle:handle};
 </script>
 <script>
 (function(){
-var done=false,interacted=false,greetedAt=0;
-document.addEventListener('pointerdown',function(){interacted=true},true);
-document.addEventListener('keydown',function(){interacted=true},true);
-function text(){return 'আসসালামু আলাইকুম।'}
+var done=false,asked=false;
+document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))asked=true},true);
+document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#go,#mic'))asked=true},true);
 function hideCap(){var c=document.getElementById('kCaption');if(c)c.style.display='none'}
-function speaking(){try{var st=document.getElementById('stage');if(st&&st.classList.contains('speak'))return true;if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))return true}catch(e){}return false}
-/* first time: text bubble + voice. replay (voice only, no new bubble) if the browser blocked voice before the first tap */
-function sayOnce(){try{if(window.KairaSay)window.KairaSay(text());hideCap()}catch(e){}}
-function sayVoiceOnly(){var lg=document.getElementById('log'),n=lg?lg.children.length:0;sayOnce();if(lg&&lg.children.length>n)lg.lastChild.remove()}
-function greet(){if(done)return;var lg=document.getElementById('login');if(document.hidden||(lg&&lg.classList.contains('on'))){setTimeout(greet,600);return}done=true;greetedAt=Date.now();var wasInteracted=interacted;sayOnce();
-if(!wasInteracted){var replay=function(e){document.removeEventListener('pointerdown',replay,true);if(Date.now()-greetedAt>120000)return;if(e.target&&e.target.closest&&e.target.closest('button,input,textarea,select,a,label'))return;setTimeout(function(){if(!speaking())sayVoiceOnly()},300)};document.addEventListener('pointerdown',replay,true);setTimeout(function(){document.removeEventListener('pointerdown',replay,true)},121000)}}
+/* open: only one salam, never replayed; if Boss already started asking, do not interrupt */
+function greet(){if(done||asked)return;var lg=document.getElementById('login');if(document.hidden||(lg&&lg.classList.contains('on'))){setTimeout(greet,600);return}done=true;try{if(window.KairaSay)window.KairaSay('আসসালামু আলাইকুম।');hideCap()}catch(e){}}
 setTimeout(greet,1200);
 })();
 </script>
@@ -4275,7 +4278,7 @@ setTimeout(greet,1200);
 (function(){
 var main=document.getElementById('shopMain');if(!main)return;
 var sec=document.createElement('div');
-sec.innerHTML='<h3>💰 প্রোডাক্টের দাম বদলান</h3><button id="shPriceList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">📋 সব প্রোডাক্ট ও দাম দেখাও</button><div id="shPrices" style="margin-top:10px"></div>';
+sec.innerHTML='<h3>💰 প্রোডাক্টের দাম বদলান</h3><button type="button" id="shPriceList" style="width:100%;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700">📋 সব প্রোডাক্ট ও দাম দেখাও</button><div id="shPrices" style="margin-top:10px"></div>';
 main.appendChild(sec);
 var SB='https://yiewhwcobngvscavalrv.supabase.co',KEY='sb_publishable_I4dZabE4EjWbsWW75fZGSA_Ff_2-8VH';
 document.getElementById('shPriceList').onclick=async function(){
@@ -4285,7 +4288,7 @@ document.getElementById('shPriceList').onclick=async function(){
  out.innerHTML='';
  list.forEach(function(p){
   var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;border:1px solid #555;border-radius:14px;padding:8px;margin:8px 0';
-  row.innerHTML=(p.image_url?'<img src="'+p.image_url+'" style="width:48px;height:48px;object-fit:cover;border-radius:10px">':'🎁')
+  row.innerHTML=(p.image_url?'<img alt="" src="'+p.image_url+'" style="width:48px;height:48px;object-fit:cover;border-radius:10px">':'🎁')
    +'<span style="flex:1">'+(p.name_bn||p.name_en||'')+'</span>';
   var inp=document.createElement('input');inp.inputMode='numeric';inp.value=p.price;inp.style.cssText='width:86px;padding:9px;border-radius:10px';
   var btn=document.createElement('button');btn.textContent='সেভ';btn.style.cssText='padding:9px 12px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:700';
@@ -4319,7 +4322,7 @@ descBtn.onclick=async function(){
 </script>
 
 <script>
-(function(){function clearOld(){var log=document.getElementById('log');if(log)log.innerHTML=''}
-clearOld();setTimeout(clearOld,600);})();
+(function(){var log=document.getElementById('log');if(log)log.innerHTML='';})();
 </script>
+<script>/* last-resort error notice: only if the app itself failed to start */(function(){var err=false;addEventListener('error',function(e){if(e&&e.message)err=true});setTimeout(function(){if(err&&!window.KairaSay){var st=document.getElementById('st');if(st)st.textContent='Kaira চালু হতে সমস্যা হয়েছে। পেজটা একবার রিফ্রেশ করুন, আপনার সেভ করা key মুছবে না।'}},3000);})();</script>
 </body></html>
