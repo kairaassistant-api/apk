@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kaira v10 2027-01-01 login pink avatar img visible -->
+<!-- Kaira v11 2027-01-01 body bg avatar visible -->
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* Kaira v9: purano saved avatar/SW override bondho, default pink avatar first paint-ei */
@@ -279,6 +279,18 @@ html.kv9d #kv,html.kv9d #kvi,html.kv9d #kvh,html.kv9d #kvc,html.kv9d #klip,html.
 #login::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent 38%,rgba(10,6,24,.55))}
 #login .box{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){#kv10bg .kv10img,#login .kv10loginimg{animation:none}}
+</style><style id="kaira-v11-body-bg">
+html{background:#201426!important}
+body{background-color:#201426!important;background-image:var(--kv10-avatar)!important;background-size:cover!important;background-position:50% 16%!important;background-repeat:no-repeat!important}
+#kv10bg{display:block!important;background:transparent!important;z-index:1!important}
+#kv10bg .kv10img,#kv10bg .kv10shade{display:none!important}
+#kaira{background:transparent!important}
+#kaira::after{background:linear-gradient(to bottom,rgba(8,6,20,.25),transparent 24%,transparent 55%,rgba(8,6,20,.65))!important}
+#kc,#kbg{opacity:0!important;visibility:hidden!important}
+#login,#login.on{background:transparent!important}
+#login .kv10loginimg{display:none!important}
+#login::after{background:linear-gradient(to bottom,transparent 38%,rgba(10,6,24,.45))!important}
+#login .box{background:rgba(24,14,38,.78)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 </style></head>
 <body id="app" class="kon">
 <div id="kv10bg" aria-hidden="true"><div class="kv10img"></div><span class="kv10blink l"></span><span class="kv10blink r"></span><div class="kv10shade"></div></div><div id="kaira"><canvas id="kbg" width="220" height="195"></canvas><canvas id="kc" width="878" height="780"></canvas></div>
