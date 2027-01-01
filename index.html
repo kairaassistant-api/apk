@@ -2169,7 +2169,8 @@ async function ttsElevenLabs(text, key, voiceId) {
     });
     if (!r.ok) { const j = await r.json().catch(() => ({}));
       const friendly = r.status === 401 || r.status === 403 ? 'ElevenLabs key ঠিক নেই, আবার কপি করে বসান'
-        : r.status === 404 ? 'Voice ID ঠিক নেই, ElevenLabs থেকে আবার কপি করুন'
+        : r.status === 404 ? 'এই ভয়েসটা (Jessica) ৩১ ডিসেম্বর ২০২৬-এ বন্ধ হয়ে গেছে। Gemini key থাকলে কাইরা নিজে সেই ভয়েসে বলবে'
+        : r.status === 402 ? 'এই ভয়েসটা ফ্রি প্ল্যানে API দিয়ে চলবে না, পেইড প্ল্যান লাগবে। Gemini key থাকলে কাইরা নিজে সেই ভয়েসে বলবে'
         : r.status === 429 ? 'ElevenLabs-এর ফ্রি ক্রেডিট শেষ বা বেশি চেষ্টা হয়েছে, একটু পরে আবার দেখুন'
         : (j.detail && (j.detail.message || j.detail.status)) || j.detail || ('ElevenLabs কোড ' + r.status);
       return { ok: false, status: r.status, j: { error: friendly } }; }
@@ -2182,11 +2183,18 @@ async function ttsElevenLabs(text, key, voiceId) {
 async function ttsFetch(text) {
   const cfg = store.get('ai', null), prov = store.get('vprov', 'auto'), vk = String(store.get('vkey', '') || '').trim();
   const own = p => (cfg && cfg.key && cfg.p === p) ? cfg.key : '';
-  if (prov === 'elevenlabs') { const vid = String(store.get('vvoiceid', 'cgSgspJ2msm6clMCkdW9') || 'cgSgspJ2msm6clMCkdW9').trim(); if (vk && vid) return ttsElevenLabs(text, vk, vid); return { ok: false, status: 0, j: { error: 'ElevenLabs API key আর Voice ID দিন' } }; }
+  // Jessica default voice expires 2026-12-31; its Jade replacement is Voice Library (paid API only).
+  // On 404/402 fall back to the free Gemini/OpenAI voice already saved, instead of the robotic phone voice.
+  const elevenOrFallback = async vid => { const r = await ttsElevenLabs(text, vk, vid);
+    if (r.ok || (r.status !== 404 && r.status !== 402)) return r;
+    if (own('gemini')) { const g = await ttsGemini(text, own('gemini')); if (g.ok) return g; }
+    if (own('openai')) { const o = await ttsOpenAI(text, own('openai')); if (o.ok) return o; }
+    return r; };
+  if (prov === 'elevenlabs') { const vid = String(store.get('vvoiceid', 'cgSgspJ2msm6clMCkdW9') || 'cgSgspJ2msm6clMCkdW9').trim(); if (vk && vid) return elevenOrFallback(vid); return { ok: false, status: 0, j: { error: 'ElevenLabs API key আর Voice ID দিন' } }; }
   else if (prov === 'openai') { const k = vk || own('openai'); if (k) return ttsOpenAI(text, k); }
   else if (prov === 'gemini') { const k = vk || own('gemini'); if (k) return ttsGemini(text, k); }
   else if (prov === 'gemini' || prov === 'openai') return { ok: false, status: 0, j: { error: 'ভয়েসের API key দিন, অথবা অটো বেছে নিন' } };
-  else { if (vk && /^sk[_-]/.test(vk)) { const vid = String(store.get('vvoiceid', 'cgSgspJ2msm6clMCkdW9') || 'cgSgspJ2msm6clMCkdW9').trim(); if (vid) return ttsElevenLabs(text, vk, vid); } if (vk && /^(AIza|AQ\.)/.test(vk)) return ttsGemini(text, vk); if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
+  else { if (vk && /^sk[_-]/.test(vk)) { const vid = String(store.get('vvoiceid', 'cgSgspJ2msm6clMCkdW9') || 'cgSgspJ2msm6clMCkdW9').trim(); if (vid) return elevenOrFallback(vid); } if (vk && /^(AIza|AQ\.)/.test(vk)) return ttsGemini(text, vk); if (own('gemini')) return ttsGemini(text, own('gemini')); if (own('openai')) return ttsOpenAI(text, own('openai')); }
   if (!sess) return { ok: false, status: 0, j: { error: 'ভয়েস সেট করা নেই। আরও ট্যাবে ElevenLabs key দিন' } };
   return callFn({ tts: text });
 }
