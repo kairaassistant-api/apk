@@ -1,6 +1,33 @@
-const C='kaira-v5',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','favicon.ico','iphone-icon-180.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).catch(()=>{}));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
- e.respondWith(fetch(r).then(x=>{const y=x.clone();caches.open(C).then(c=>c.put(r,y));return x;}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));});
+/* Kaira v14 kill-switch service worker (?v14)
+   Purano cached index.html (black screen) atke thakle ei SW update hoye
+   sob cache delete + nijeke unregister kore client fresh reload korbe.
+   Erpor kono SW thakbe na, page sobsomoy network theke asbe. */
+self.addEventListener('install', function (e) {
+  self.skipWaiting();
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    try {
+      var keys = await caches.keys();
+      await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+    } catch (err) {}
+    try { await self.registration.unregister(); } catch (err) {}
+    try {
+      var clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      await Promise.all(clients.map(function (client) {
+        try {
+          var u = new URL(client.url);
+          if (u.searchParams.get('v') !== '14') {
+            u.searchParams.set('v', '14');
+            return client.navigate(u.toString());
+          }
+          return client.navigate(client.url);
+        } catch (err) { return null; }
+      }));
+    } catch (err) {}
+  })());
+});
+/* Cache kokhono na: sob request soja network-e */
+self.addEventListener('fetch', function (e) {
+  e.respondWith(fetch(e.request));
+});
